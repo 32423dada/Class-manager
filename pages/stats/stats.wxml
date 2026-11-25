@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="card" wx:if="{{classInfo}}">
+    <view class="card-title">{{classInfo.name}} · 统计</view>
+    <view class="muted">学生 {{classInfo.studentCount}} 人 · 任务 {{rows.length}} 个</view>
+    <view class="btn plain" style="margin-top:20rpx;" bindtap="exportCsv">导出表格（复制到剪贴板）</view>
+  </view>
+
+  <view wx:if="{{!loading && !rows.length}}" class="empty">还没有任务</view>
+
+  <view wx:for="{{rows}}" wx:key="_id" class="card" data-id="{{item._id}}" bindtap="goTask">
+    <view class="row" style="margin-bottom:12rpx;">
+      <view class="row-left">
+        <view class="tag">{{item.typeText}}</view>
+        <view style="margin-left:12rpx;font-weight:600;" class="ellipsis">{{item.title}}</view>
+      </view>
+      <view class="muted">{{item.rate}}%</view>
+    </view>
+    <view class="row">
+      <view class="muted">已交 {{item.submitted}}/{{item.total}} · 均分 {{item.avg}}</view>
+      <view class="muted">{{item.deadlineText}}</view>
+    </view>
+    <view wx:if="{{item.missing.length}}" style="margin-top:12rpx;display:flex;flex-wrap:wrap;gap:10rpx;">
+      <view wx:for="{{item.missing}}" wx:for-item="n" wx:key="*this" class="tag orange">{{n}}</view>
+    </view>
+  </view>
+</view>

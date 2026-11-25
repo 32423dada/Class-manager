@@ -1,0 +1,76 @@
+<view class="page" wx:if="{{detail}}">
+  <view class="card">
+    <view class="card-title">{{detail.name}}</view>
+    <view class="muted">{{detail.school}} {{detail.grade}} · {{detail.memberCount}} 人 · 建于 {{detail.createdText}}</view>
+    <view class="row" style="margin-top:24rpx;">
+      <view>
+        <view class="muted">班级口令</view>
+        <view style="font-size:40rpx;font-weight:700;letter-spacing:6rpx;color:#3a7afe;">{{detail.code}}</view>
+      </view>
+      <view class="btn small plain" bindtap="copyCode">复制口令</view>
+    </view>
+  </view>
+
+  <view class="grid-2" style="margin-bottom:20rpx;">
+    <view class="card">
+      <view class="grid-num">{{teachers.length}}</view>
+      <view class="muted">老师</view>
+    </view>
+    <view class="card">
+      <view class="grid-num">{{parents.length}}</view>
+      <view class="muted">家长/学生</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">老师</view>
+    <view wx:for="{{teachers}}" wx:key="_id" class="row" style="padding:16rpx 0;">
+      <view class="row-left">
+        <view class="avatar">{{item.avatarText}}</view>
+        <view>
+          <view>{{item.name}}</view>
+          <view class="muted">{{item.phone || '未填手机号'}}</view>
+        </view>
+      </view>
+      <button
+        wx:if="{{role === 'teacher' && item.openid !== detail.ownerId}}"
+        class="btn small danger"
+        data-id="{{item._id}}"
+        data-name="{{item.name}}"
+        bindtap="removeMember"
+      >移除</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">家长 / 学生</view>
+    <view wx:if="{{!parents.length}}" class="muted" style="padding:20rpx 0;">还没有人加入，点右下角「邀请」发到班级群</view>
+    <view wx:for="{{parents}}" wx:key="_id" class="row" style="padding:16rpx 0;">
+      <view class="row-left">
+        <view class="avatar">{{item.avatarText}}</view>
+        <view>
+          <view>{{item.studentName || item.name}} <text class="muted" wx:if="{{item.studentNo}}">（{{item.studentNo}} 号）</text></view>
+          <view class="muted">{{item.name}} {{item.role === 'student' ? '· 学生' : '· 家长'}}</view>
+        </view>
+      </view>
+      <button
+        wx:if="{{role === 'teacher'}}"
+        class="btn small danger"
+        data-id="{{item._id}}"
+        data-name="{{item.studentName || item.name}}"
+        bindtap="removeMember"
+      >移除</button>
+    </view>
+  </view>
+
+  <view class="footer-bar" wx:if="{{role === 'teacher'}}">
+    <button class="btn plain" style="flex:1;" bindtap="goStats">统计</button>
+    <button class="btn" style="flex:2;" bindtap="goPublish">发布任务</button>
+  </view>
+  <view class="footer-bar" wx:else>
+    <button class="btn" style="flex:1;" open-type="share">邀请其他家长加入</button>
+  </view>
+</view>
+
+<view wx:if="{{loading}}" class="empty">加载中…</view>
+<view wx:if="{{!loading && !detail}}" class="empty">班级不存在或已被解散</view>

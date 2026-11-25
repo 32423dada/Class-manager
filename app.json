@@ -1,0 +1,30 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/class-create/class-create",
+    "pages/class-join/class-join",
+    "pages/class-detail/class-detail",
+    "pages/task-publish/task-publish",
+    "pages/task-detail/task-detail",
+    "pages/task-submit/task-submit",
+    "pages/stats/stats",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#3a7afe",
+    "navigationBarTitleText": "班级小管家",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6fa"
+  },
+  "tabBar": {
+    "color": "#8a8f99",
+    "selectedColor": "#3a7afe",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "班级" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

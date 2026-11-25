@@ -1,0 +1,126 @@
+<view class="page" wx:if="{{task}}">
+  <view class="card">
+    <view class="row" style="margin-bottom:12rpx;">
+      <view class="tag">{{task.typeText}}</view>
+      <view class="tag {{task.expired ? 'gray' : 'orange'}}">{{task.deadlineText}}</view>
+    </view>
+    <view class="card-title">{{task.title}}</view>
+    <view class="muted" style="white-space:pre-wrap;">{{task.content}}</view>
+    <view wx:if="{{task.images.length}}" style="display:flex;flex-wrap:wrap;gap:12rpx;margin-top:16rpx;">
+      <image
+        wx:for="{{task.images}}"
+        wx:key="index"
+        src="{{item}}"
+        mode="aspectFill"
+        style="width:200rpx;height:200rpx;border-radius:12rpx;background:#f0f1f4;"
+      />
+    </view>
+    <view class="muted" style="margin-top:16rpx;">{{task.ownerName}} 发布于 {{task.timeText}}</view>
+  </view>
+
+  <!-- 老师视角统计 -->
+  <view wx:if="{{role === 'teacher'}}" class="grid-2" style="margin-bottom:20rpx;">
+    <view class="card">
+      <view class="grid-num">{{stat.submitted}}/{{stat.total}}</view>
+      <view class="muted">已提交</view>
+    </view>
+    <view class="card">
+      <view class="grid-num">{{stat.graded}}</view>
+      <view class="muted">已批改 · 均分 {{stat.avg}}</view>
+    </view>
+  </view>
+
+  <!-- 未交名单 -->
+  <view wx:if="{{role === 'teacher'}}" class="card">
+    <view class="row">
+      <view class="card-title" style="margin:0;">未提交（{{missing.length}}）</view>
+      <view class="btn small plain" bindtap="remind">复制名单</view>
+    </view>
+    <view wx:if="{{!missing.length}}" class="muted" style="margin-top:16rpx;">全部已交 ✓</view>
+    <view style="display:flex;flex-wrap:wrap;gap:12rpx;margin-top:16rpx;">
+      <view wx:for="{{missing}}" wx:key="_id" class="tag gray">
+        {{item.name}}{{item.studentNo ? ' ' + item.studentNo + '号' : ''}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 老师：批改列表 -->
+  <block wx:if="{{role === 'teacher'}}">
+    <view class="card-title" style="margin:8rpx 4rpx 16rpx;">提交（{{submissions.length}}）</view>
+    <view wx:if="{{!submissions.length}}" class="empty">还没有人提交</view>
+
+    <view wx:for="{{submissions}}" wx:key="_id" class="card">
+      <view class="row">
+        <view>
+          <view style="font-weight:600;">{{item.studentName || '未署名'}}</view>
+          <view class="muted">{{item.timeText}}</view>
+        </view>
+        <view class="tag {{item.status === 'graded' ? 'green' : ''}}">{{item.statusText}}</view>
+      </view>
+
+      <view wx:if="{{item.content}}" class="muted" style="margin-top:12rpx;white-space:pre-wrap;">{{item.content}}</view>
+
+      <view wx:if="{{item.imageUrls.length}}" style="display:flex;flex-wrap:wrap;gap:12rpx;margin-top:12rpx;">
+        <image
+          wx:for="{{item.imageUrls}}"
+          wx:for-item="img"
+          wx:key="index"
+          src="{{img}}"
+          mode="aspectFill"
+          style="width:160rpx;height:160rpx;border-radius:12rpx;"
+          data-src="{{img}}"
+          data-urls="{{item.imageUrls}}"
+          bindtap="preview"
+        />
+      </view>
+
+      <view wx:if="{{item.hasScore}}" class="muted" style="margin-top:12rpx;">
+        得分 {{item.score}} {{item.comment ? '· ' + item.comment : ''}}
+      </view>
+
+      <view class="row" style="margin-top:16rpx;">
+        <view class="muted">{{item.editing ? '' : '点右侧可打分点评'}}</view>
+        <view class="btn small plain" data-id="{{item._id}}" bindtap="toggleEdit">{{item.editing ? '收起' : '批改'}}</view>
+      </view>
+
+      <view wx:if="{{item.editing}}" style="margin-top:16rpx;border-top:1rpx solid #f0f1f4;padding-top:16rpx;">
+        <view class="field">
+          <view class="label">分数（0-100，可留空）</view>
+          <input class="input" type="digit" value="{{item.editScore}}" data-id="{{item._id}}" data-field="editScore" bindinput="onEditInput" />
+        </view>
+        <view class="field">
+          <view class="label">点评</view>
+          <input class="input" placeholder="如 字迹工整，注意第 3 题单位" value="{{item.editComment}}" data-id="{{item._id}}" data-field="editComment" bindinput="onEditInput" />
+        </view>
+        <button class="btn block" style="margin-top:20rpx;" data-id="{{item._id}}" bindtap="saveGrade">保存批改</button>
+      </view>
+    </view>
+  </block>
+
+  <!-- 家长视角 -->
+  <block wx:else>
+    <view class="card" wx:if="{{mySubmission}}">
+      <view class="row">
+        <view class="card-title" style="margin:0;">我的提交</view>
+        <view class="tag {{mySubmission.status === 'graded' ? 'green' : ''}}">{{mySubmission.statusText}}</view>
+      </view>
+      <view class="muted" style="margin-top:12rpx;">{{mySubmission.timeText}}</view>
+      <view wx:if="{{mySubmission.content}}" style="margin-top:12rpx;white-space:pre-wrap;">{{mySubmission.content}}</view>
+      <view wx:if="{{mySubmission.hasScore}}" class="muted" style="margin-top:12rpx;">
+        老师评分：{{mySubmission.score}} 分
+      </view>
+      <view wx:if="{{mySubmission.comment}}" class="muted" style="margin-top:8rpx;">点评：{{mySubmission.comment}}</view>
+    </view>
+
+    <view class="empty" wx:if="{{!mySubmission}}">还没有提交</view>
+
+    <view class="footer-bar">
+      <button class="btn block" bindtap="goSubmit" disabled="{{task.expired}}">
+        {{task.expired ? '已截止' : (mySubmission ? '修改提交' : '去提交')}}
+      </button>
+    </view>
+  </block>
+</view>
+
+<view wx:if="{{loading}}" class="empty">加载中…</view>
+<view wx:if="{{!loading && !task}}" class="empty">任务不存在或已删除</view>

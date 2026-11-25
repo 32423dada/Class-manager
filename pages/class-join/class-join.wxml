@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="card">
+    <view class="field">
+      <view class="label">班级口令</view>
+      <input
+        class="input"
+        style="font-size:40rpx;letter-spacing:8rpx;font-weight:700;"
+        maxlength="6"
+        placeholder="6 位口令"
+        value="{{code}}"
+        data-key="code"
+        bindinput="onInput"
+      />
+    </view>
+    <view class="field">
+      <view class="label">我是</view>
+      <view class="row" style="justify-content:flex-start;gap:20rpx;">
+        <view class="tag {{role === 'parent' ? '' : 'gray'}}" data-role="parent" bindtap="setRole">家长</view>
+        <view class="tag {{role === 'student' ? '' : 'gray'}}" data-role="student" bindtap="setRole">学生</view>
+      </view>
+    </view>
+    <view class="field">
+      <view class="label">我的姓名 *</view>
+      <input class="input" placeholder="如 张伟" value="{{name}}" data-key="name" bindinput="onInput" />
+    </view>
+    <view class="field" wx:if="{{role === 'parent'}}">
+      <view class="label">孩子姓名 *</view>
+      <input class="input" placeholder="如 张小伟" value="{{studentName}}" data-key="studentName" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <view class="label">学号（选填）</view>
+      <input class="input" type="number" placeholder="如 18" value="{{studentNo}}" data-key="studentNo" bindinput="onInput" />
+    </view>
+  </view>
+
+  <button class="btn block" bindtap="submit" disabled="{{submitting}}">加入班级</button>
+  <view class="muted" style="margin-top:20rpx;text-align:center;">
+    口令由班主任提供；一个孩子可绑定多个家长
+  </view>
+</view>

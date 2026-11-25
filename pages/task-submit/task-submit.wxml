@@ -1,0 +1,79 @@
+<view class="page" wx:if="{{task}}">
+  <view class="card">
+    <view class="row" style="margin-bottom:12rpx;">
+      <view class="tag">{{task.typeText}}</view>
+      <view class="tag {{expired ? 'gray' : 'orange'}}">{{task.deadlineText}}</view>
+    </view>
+    <view class="card-title">{{task.title}}</view>
+    <view class="muted" style="white-space:pre-wrap;">{{task.content}}</view>
+    <view wx:if="{{task.images.length}}" style="display:flex;flex-wrap:wrap;gap:12rpx;margin-top:16rpx;">
+      <image
+        wx:for="{{task.images}}"
+        wx:key="index"
+        src="{{item}}"
+        mode="aspectFill"
+        style="width:200rpx;height:200rpx;border-radius:12rpx;background:#f0f1f4;"
+        data-src="{{item}}"
+        data-urls="{{task.images}}"
+        bindtap="preview"
+      />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">{{submissionId ? '修改我的提交' : '我的提交'}}</view>
+    <view class="field">
+      <textarea
+        placeholder="写下完成情况、遇到的问题…也可以只拍照"
+        value="{{content}}"
+        bindinput="onInput"
+        disabled="{{expired}}"
+      />
+    </view>
+
+    <view style="display:flex;flex-wrap:wrap;gap:16rpx;margin-top:16rpx;">
+      <!-- 已上传的图片 -->
+      <view wx:for="{{existingUrls}}" wx:key="index" style="position:relative;">
+        <image
+          src="{{item}}"
+          mode="aspectFill"
+          style="width:150rpx;height:150rpx;border-radius:12rpx;"
+          data-src="{{item}}"
+          data-urls="{{existingUrls}}"
+          bindtap="preview"
+        />
+        <view
+          wx:if="{{!expired}}"
+          style="position:absolute;top:-10rpx;right:-10rpx;width:40rpx;height:40rpx;border-radius:50%;background:#e5484d;color:#fff;text-align:center;line-height:40rpx;font-size:26rpx;"
+          data-index="{{index}}"
+          bindtap="removeExisting"
+        >×</view>
+      </view>
+
+      <!-- 新选的本地图片 -->
+      <view wx:for="{{localImages}}" wx:key="index" style="position:relative;">
+        <image src="{{item}}" mode="aspectFill" style="width:150rpx;height:150rpx;border-radius:12rpx;" data-src="{{item}}" data-urls="{{localImages}}" bindtap="preview" />
+        <view
+          style="position:absolute;top:-10rpx;right:-10rpx;width:40rpx;height:40rpx;border-radius:50%;background:#e5484d;color:#fff;text-align:center;line-height:40rpx;font-size:26rpx;"
+          data-index="{{index}}"
+          bindtap="removeLocal"
+        >×</view>
+      </view>
+
+      <view
+        wx:if="{{!expired && existingFiles.length + localImages.length < 9}}"
+        style="width:150rpx;height:150rpx;border-radius:12rpx;border:1rpx dashed #c7d8ff;color:#3a7afe;text-align:center;line-height:150rpx;font-size:48rpx;"
+        bindtap="chooseImage"
+      >＋</view>
+    </view>
+  </view>
+
+  <view class="footer-bar">
+    <button class="btn block" bindtap="submit" disabled="{{expired || submitting}}">
+      {{expired ? '已截止' : (submissionId ? '保存修改' : '提交')}}
+    </button>
+  </view>
+</view>
+
+<view wx:if="{{loading}}" class="empty">加载中…</view>
+<view wx:if="{{!loading && !task}}" class="empty">任务不存在或已删除</view>

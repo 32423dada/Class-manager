@@ -1,0 +1,78 @@
+<view class="page">
+  <!-- 班级切换 -->
+  <scroll-view wx:if="{{classes.length}}" class="scroll-x" scroll-x style="margin-bottom: 20rpx;">
+    <view
+      wx:for="{{classes}}"
+      wx:key="_id"
+      class="chip {{item._id === current._id ? 'active' : ''}}"
+      data-id="{{item._id}}"
+      bindtap="switchClass"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 未加入任何班级 -->
+  <block wx:if="{{!loading && !classes.length}}">
+    <view class="card" style="text-align:center;padding:60rpx 28rpx;">
+      <view style="font-size:36rpx;font-weight:600;margin-bottom:12rpx;">还没有加入班级</view>
+      <view class="muted" style="margin-bottom:40rpx;">老师建班后把口令发给你，输入即可加入</view>
+      <button class="btn block" bindtap="goCreate">我是老师，创建班级</button>
+      <button class="btn plain block" style="margin-top:20rpx;" bindtap="goJoin">输入口令加入班级</button>
+    </view>
+  </block>
+
+  <block wx:if="{{current}}">
+    <!-- 当前班级信息 -->
+    <view class="card" bindtap="goClass">
+      <view class="row">
+        <view class="row-left">
+          <view class="avatar">{{current.name[0]}}</view>
+          <view style="overflow:hidden;">
+            <view style="font-size:32rpx;font-weight:600;" class="ellipsis">{{current.name}}</view>
+            <view class="muted ellipsis">{{current.school}} {{current.grade}} · {{current.memberCount}} 人</view>
+          </view>
+        </view>
+        <view class="tag {{role === 'teacher' ? '' : 'gray'}}">{{role === 'teacher' ? '老师' : '家长'}}</view>
+      </view>
+    </view>
+
+    <!-- 老师快捷入口 -->
+    <view wx:if="{{role === 'teacher'}}" class="grid-2" style="margin-bottom:20rpx;">
+      <view class="card" bindtap="goPublish">
+        <view class="grid-num">＋</view>
+        <view class="muted">发布任务</view>
+      </view>
+      <view class="card" bindtap="goClass">
+        <view class="grid-num">{{current.memberCount}}</view>
+        <view class="muted">班级成员</view>
+      </view>
+    </view>
+
+    <!-- 任务列表 -->
+    <view class="card-title" style="margin:8rpx 4rpx 16rpx;">最近任务</view>
+
+    <view wx:if="{{!tasks.length}}" class="empty">还没有任务</view>
+
+    <view
+      wx:for="{{tasks}}"
+      wx:key="_id"
+      class="card"
+      data-id="{{item._id}}"
+      bindtap="goTask"
+    >
+      <view class="row" style="margin-bottom:12rpx;">
+        <view class="row-left">
+          <view class="tag {{item.type === 'homework' ? '' : (item.type === 'checkin' ? 'green' : 'orange')}}">{{item.typeText}}</view>
+          <view style="font-size:30rpx;font-weight:600;margin-left:12rpx;" class="ellipsis">{{item.title}}</view>
+        </view>
+        <view wx:if="{{item.statusText}}" class="tag green">{{item.statusText}}</view>
+      </view>
+      <view class="muted ellipsis" style="margin-bottom:12rpx;">{{item.content}}</view>
+      <view class="row">
+        <view class="muted">{{item.timeText}}</view>
+        <view class="tag {{item.expired ? 'gray' : 'orange'}}">{{item.deadlineText}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+</view>
