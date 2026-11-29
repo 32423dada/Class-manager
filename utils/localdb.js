@@ -125,6 +125,8 @@ function getByIds(col, ids = []) {
 function reset() {
   ALL_COLS.forEach(col => wx.removeStorageSync(PREFIX + col))
   wx.removeStorageSync('bjgj:seeded')
+  wx.removeStorageSync('bjgj:reads')
+  wx.removeStorageSync('bjgj:child')
 }
 
 // ------- 本地版"云函数" -------
@@ -165,8 +167,12 @@ function joinClass(data = {}) {
   const cls = read(C.classes).find(c => c.code === code)
   if (!cls) return { ok: false, msg: '没有找到该口令对应的班级' }
 
-  const member = read(C.members).find(m => m.classId === cls._id && m.openid === openid)
-  if (member) return { ok: true, classId: cls._id, already: true, msg: '你已在该班级中' }
+  const childKey = role === 'parent' ? studentName : name
+  const member = read(C.members).find(m =>
+    m.classId === cls._id && m.openid === openid && m.role === role &&
+    (m.studentName || m.name) === childKey
+  )
+  if (member) return { ok: true, classId: cls._id, already: true, msg: '这个孩子已在该班级中' }
 
   add(C.members, {
     classId: cls._id,
@@ -188,11 +194,13 @@ function taskStats(data = {}) {
 
   const students = read(C.members).filter(m => m.classId === task.classId && m.role !== 'teacher')
   const submissions = read(C.submissions).filter(s => s.taskId === task._id)
+  const studentKeys = m => [m._id, m.studentName || m.name, m.openid].filter(Boolean)
+  const submitKeys = s => [s.memberId, s.studentName, s.openid].filter(Boolean)
   const submitted = {}
-  submissions.forEach(s => { submitted[s.openid] = true })
+  submissions.forEach(s => submitKeys(s).forEach(k => { submitted[k] = true }))
 
   const missing = students
-    .filter(m => !submitted[m.openid])
+    .filter(m => !studentKeys(m).some(k => submitted[k]))
     .map(m => ({ name: m.studentName || m.name, studentNo: m.studentNo || '' }))
 
   const graded = submissions.filter(s => s.status === 'graded' && s.score != null)

@@ -1,12 +1,14 @@
-// pages/task-publish/task-publish.js 发布通知/作业/打卡
+// pages/task-publish/task-publish.js 发布 / 编辑通知、作业、打卡
 const app = getApp()
 const dbm = require('../../utils/db')
 const up = require('../../utils/upload')
 const fmt = require('../../utils/format')
+const readState = require('../../utils/readState')
 
 Page({
   data: {
     classId: '',
+    editingId: '',
     types: [
       { key: 'homework', text: '作业' },
       { key: 'notice', text: '通知' },
@@ -18,18 +20,55 @@ Page({
     needDeadline: true,
     deadlineDate: '',
     deadlineTime: '20:00',
-    images: [],       // 本地临时路径
+    images: [],        // 展示用：已有 + 新选
+    originalImages: [], // 已保存到沙箱的旧图
+    newImages: [],      // 本次新选的临时图片
     today: '',
     submitting: false
   },
 
-  onLoad(query) {
+  async onLoad(query) {
     const d = new Date()
     this.setData({
-      classId: query.classId || app.globalData.classId,
       today: fmt.formatDate(d.getTime()),
       deadlineDate: fmt.formatDate(d.getTime() + 86400000)
     })
+    if (query.id) {
+      wx.showLoading({ title: '加载中' })
+      await this.loadTask(query.id)
+      wx.hideLoading()
+    } else {
+      this.setData({ classId: query.classId || app.globalData.classId })
+    }
+  },
+
+  async loadTask(id) {
+    try {
+      const task = await dbm.get(dbm.C.tasks, id)
+      if (!task) {
+        wx.showToast({ title: '任务不存在', icon: 'none' })
+        return
+      }
+      const index = this.data.types.findIndex(t => t.key === task.type)
+      this.setData({
+        editingId: task._id,
+        classId: task.classId,
+        typeIndex: index > -1 ? index : 0,
+        title: task.title || '',
+        content: task.content || '',
+        needDeadline: !!task.deadline,
+        deadlineDate: task.deadline
+          ? fmt.formatDate(task.deadline)
+          : fmt.formatDate(Date.now() + 86400000),
+        deadlineTime: task.deadline ? fmt.formatClock(task.deadline) : '20:00',
+        images: (task.images || []).slice(),
+        originalImages: (task.images || []).slice(),
+        newImages: []
+      })
+    } catch (e) {
+      console.error(e)
+      wx.showToast({ title: '加载失败', icon: 'none' })
+    }
   },
 
   onType(e) {
@@ -58,19 +97,26 @@ Page({
     try {
       const res = await wx.chooseMedia({ count: left, mediaType: ['image'], sizeType: ['compressed'] })
       const files = res.tempFiles.map(f => f.tempFilePath)
-      this.setData({ images: this.data.images.concat(files) })
+      this.setData({
+        images: this.data.images.concat(files),
+        newImages: this.data.newImages.concat(files)
+      })
     } catch (e) { /* 用户取消 */ }
   },
 
   removeImage(e) {
-    const i = e.currentTarget.dataset.index
+    const i = Number(e.currentTarget.dataset.index)
+    const path = this.data.images[i]
     const images = this.data.images.slice()
     images.splice(i, 1)
-    this.setData({ images })
+    const newImages = this.data.newImages.filter(p => p !== path)
+    const originalImages = this.data.originalImages.filter(p => p !== path)
+    this.setData({ images, newImages, originalImages })
   },
 
   preview(e) {
-    wx.previewImage({ current: e.currentTarget.dataset.src, urls: this.data.images })
+    const src = e.currentTarget.dataset.src
+    wx.previewImage({ current: src, urls: this.data.images })
   },
 
   async submit() {
@@ -81,38 +127,49 @@ Page({
     let deadline = 0
     if (d.needDeadline) {
       const ts = new Date(d.deadlineDate.replace(/-/g, '/') + ' ' + d.deadlineTime + ':00').getTime()
-      if (isNaN(ts) || ts < Date.now()) return wx.showToast({ title: '截止时间要晚于现在', icon: 'none' })
+      if (isNaN(ts) || ts < Date.now()) {
+        return wx.showToast({ title: '截止时间要晚于现在', icon: 'none' })
+      }
       deadline = ts
     }
 
     this.setData({ submitting: true })
-    wx.showLoading({ title: '发布中' })
+    wx.showLoading({ title: d.editingId ? '保存中' : '发布中' })
     try {
-      let fileIDs = []
-      if (d.images.length) fileIDs = await up.uploadImages(d.images, 'task')
-
+      const newFiles = d.newImages.length ? await up.uploadImages(d.newImages, 'task') : []
       const me = app.globalData.me || {}
       const type = d.types[d.typeIndex].key
-      const taskId = await dbm.add(dbm.C.tasks, {
-        classId: d.classId,
+      const patch = {
         type,
         title: d.title.trim(),
         content: d.content.trim(),
-        images: fileIDs,
+        images: d.originalImages.concat(newFiles),
         deadline,
-        ownerId: app.globalData.openid,
-        ownerName: (me.name || '老师')
-      })
+        updatedAt: Date.now(),
+        edited: true
+      }
+
+      let taskId = d.editingId
+      if (taskId) {
+        await dbm.update(dbm.C.tasks, taskId, patch)
+        readState.resetTask(taskId)
+      } else {
+        taskId = await dbm.add(dbm.C.tasks, Object.assign(patch, {
+          classId: d.classId,
+          ownerId: app.globalData.openid,
+          ownerName: me.name || '老师'
+        }))
+      }
 
       wx.hideLoading()
-      wx.showToast({ title: '已发布' })
+      wx.showToast({ title: taskId && d.editingId ? '已保存' : '已发布' })
       setTimeout(() => {
         wx.redirectTo({ url: '/pages/task-detail/task-detail?id=' + taskId })
       }, 600)
     } catch (e) {
       wx.hideLoading()
       console.error(e)
-      wx.showToast({ title: '发布失败，请重试', icon: 'none' })
+      wx.showToast({ title: '保存失败，请重试', icon: 'none' })
       this.setData({ submitting: false })
     }
   }

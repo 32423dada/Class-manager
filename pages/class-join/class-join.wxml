@@ -35,6 +35,6 @@
 
   <button class="btn block" bindtap="submit" disabled="{{submitting}}">加入班级</button>
   <view class="muted" style="margin-top:20rpx;text-align:center;">
-    口令由班主任提供；一个孩子可绑定多个家长
+    口令由班主任提供；同一家长可用不同孩子姓名多次加入
   </view>
 </view>

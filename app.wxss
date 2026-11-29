@@ -90,3 +90,46 @@ textarea { width: 100%; min-height: 180rpx; font-size: 30rpx; }
 .grid-2 { display: flex; gap: 20rpx; }
 .grid-2 > .card { flex: 1; text-align: center; margin-bottom: 0; }
 .grid-num { font-size: 44rpx; font-weight: 700; color: #3a7afe; }
+
+.grid-4 { display: flex; gap: 12rpx; }
+.todo-item { flex: 1; text-align: center; }
+.todo-value { font-size: 40rpx; font-weight: 700; line-height: 1.2; }
+.todo-value.orange { color: #f08c1e; }
+.todo-value.red { color: #e5484d; }
+.todo-value.blue { color: #3a7afe; }
+.todo-value.green { color: #12a854; }
+
+.child-bar {
+  margin-top: 18rpx; padding-top: 16rpx;
+  border-top: 1rpx solid #f0f1f4;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.child-name { color: #3a7afe; font-weight: 600; }
+
+.task-card { position: relative; }
+.unread-dot {
+  width: 14rpx; height: 14rpx; border-radius: 50%;
+  background: #e5484d; margin-left: 10rpx; flex-shrink: 0;
+}
+
+.media-remove {
+  position: absolute; top: -10rpx; right: -10rpx;
+  width: 40rpx; height: 40rpx; border-radius: 50%;
+  background: #e5484d; color: #fff;
+  text-align: center; line-height: 40rpx; font-size: 26rpx;
+}
+.media-add {
+  width: 150rpx; height: 150rpx; border-radius: 12rpx;
+  border: 1rpx dashed #c7d8ff; color: #3a7afe;
+  text-align: center; line-height: 150rpx; font-size: 30rpx;
+}
+.audio-chip {
+  display: flex; align-items: center; gap: 12rpx;
+  padding: 12rpx 20rpx; border-radius: 32rpx;
+  background: #e8f8ef; color: #12a854; font-size: 24rpx;
+}
+.audio-remove {
+  width: 32rpx; height: 32rpx; border-radius: 50%;
+  background: rgba(229, 72, 77, 0.12); color: #e5484d;
+  text-align: center; line-height: 32rpx; font-size: 24rpx;
+}

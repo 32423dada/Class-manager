@@ -45,6 +45,19 @@ const STATUS_TEXT = { submitted: '已提交', graded: '已批改', late: '迟交
 function typeText(t) { return TYPE_TEXT[t] || '任务' }
 function statusText(s) { return STATUS_TEXT[s] || '未提交' }
 
+// 时间戳 -> 20:30
+function formatClock(ts) {
+  if (!ts) return ''
+  const d = new Date(ts)
+  return pad(d.getHours()) + ':' + pad(d.getMinutes())
+}
+
+// 秒 -> 1:23，用于语音/视频时长
+function formatDuration(seconds) {
+  const s = Math.max(0, Math.floor(Number(seconds) || 0))
+  return Math.floor(s / 60) + ':' + pad(s % 60)
+}
+
 // 生成 6 位班级口令（去掉 0/O/1/I 等易混字符）
 function genCode() {
   const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
@@ -64,6 +77,6 @@ function maskName(name) {
 }
 
 module.exports = {
-  pad, formatDate, formatDateTime, fromNow, deadlineText,
+  pad, formatDate, formatDateTime, formatClock, formatDuration, fromNow, deadlineText,
   typeText, statusText, genCode, maskName
 }

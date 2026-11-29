@@ -3,6 +3,9 @@ const app = getApp()
 const dbm = require('../../utils/db')
 const fmt = require('../../utils/format')
 
+const studentKeys = m => [m._id, m.studentName || m.name, m.openid].filter(Boolean)
+const submitKeys = s => [s.memberId, s.studentName, s.openid].filter(Boolean)
+
 Page({
   data: {
     classId: '',
@@ -30,10 +33,15 @@ Page({
 
       const rows = []
       for (const t of tasks) {
-        const subs = await dbm.list(dbm.C.submissions, { taskId: t._id }, 'submitTime', true, 200)
-        const submitted = {}
-        subs.forEach(s => { submitted[s.openid] = true })
-        const missing = students.filter(m => !submitted[m.openid]).map(m => m.studentName || m.name)
+        const subs = await dbm.list(dbm.C.submissions, { taskId: t._id }, 'submitTime', true, 300)
+        const submittedKeys = {}
+        subs.forEach(s => submitKeys(s).forEach(k => { submittedKeys[k] = true }))
+        const submittedStudents = students.filter(m =>
+          studentKeys(m).some(k => submittedKeys[k])
+        )
+        const missing = students
+          .filter(m => !studentKeys(m).some(k => submittedKeys[k]))
+          .map(m => m.studentName || m.name)
         const graded = subs.filter(s => s.status === 'graded' && s.score != null)
         rows.push({
           _id: t._id,
@@ -41,8 +49,8 @@ Page({
           typeText: fmt.typeText(t.type),
           deadlineText: fmt.deadlineText(t.deadline),
           total: students.length,
-          submitted: subs.length,
-          rate: students.length ? Math.round(subs.length / students.length * 100) : 0,
+          submitted: submittedStudents.length,
+          rate: students.length ? Math.round(submittedStudents.length / students.length * 100) : 0,
           avg: graded.length
             ? (graded.reduce((sum, s) => sum + Number(s.score), 0) / graded.length).toFixed(1)
             : '-',

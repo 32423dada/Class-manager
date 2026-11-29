@@ -33,6 +33,24 @@
         </view>
         <view class="tag {{role === 'teacher' ? '' : 'gray'}}">{{role === 'teacher' ? '老师' : '家长'}}</view>
       </view>
+      <view wx:if="{{role !== 'teacher' && activeChild}}" class="child-bar" catchtap="switchChild">
+        <view class="muted">当前孩子：<text class="child-name">{{activeChild.studentName || activeChild.name}}</text></view>
+        <view class="tag gray">切换 ›</view>
+      </view>
+    </view>
+
+    <!-- 待办中心 -->
+    <view wx:if="{{todo.length}}" class="card todo-card">
+      <view class="row" style="margin-bottom:20rpx;">
+        <view class="card-title" style="margin:0;">{{role === 'teacher' ? '教学待办' : '我的待办'}}</view>
+        <view class="muted">实时更新</view>
+      </view>
+      <view class="grid-4">
+        <view wx:for="{{todo}}" wx:key="label" class="todo-item">
+          <view class="todo-value {{item.tone}}">{{item.value}}</view>
+          <view class="muted">{{item.label}}</view>
+        </view>
+      </view>
     </view>
 
     <!-- 老师快捷入口 -->
@@ -47,24 +65,41 @@
       </view>
     </view>
 
-    <!-- 任务列表 -->
-    <view class="card-title" style="margin:8rpx 4rpx 16rpx;">最近任务</view>
+    <!-- 任务筛选 -->
+    <scroll-view class="scroll-x" scroll-x style="margin:8rpx 0 16rpx;">
+      <view
+        wx:for="{{filters}}"
+        wx:key="*this"
+        class="chip {{filterIndex === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="setFilter"
+      >{{item}}</view>
+    </scroll-view>
 
-    <view wx:if="{{!tasks.length}}" class="empty">还没有任务</view>
+    <view class="card-title" style="margin:8rpx 4rpx 16rpx;">任务列表</view>
+
+    <view wx:if="{{!tasks.length}}" class="empty">
+      {{filterIndex === 3 ? '还没有归档任务' : '这里还没有任务'}}
+    </view>
 
     <view
       wx:for="{{tasks}}"
       wx:key="_id"
-      class="card"
+      class="card task-card"
       data-id="{{item._id}}"
       bindtap="goTask"
     >
       <view class="row" style="margin-bottom:12rpx;">
         <view class="row-left">
           <view class="tag {{item.type === 'homework' ? '' : (item.type === 'checkin' ? 'green' : 'orange')}}">{{item.typeText}}</view>
+          <view wx:if="{{item.pinned}}" class="tag orange" style="margin-left:10rpx;">置顶</view>
+          <view wx:if="{{item.archived}}" class="tag gray" style="margin-left:10rpx;">已归档</view>
           <view style="font-size:30rpx;font-weight:600;margin-left:12rpx;" class="ellipsis">{{item.title}}</view>
+          <view wx:if="{{item.unread}}" class="unread-dot"></view>
         </view>
-        <view wx:if="{{item.statusText}}" class="tag green">{{item.statusText}}</view>
+        <view wx:if="{{item.statusText}}" class="tag {{item.late ? 'orange' : 'green'}}">
+          {{item.late ? '迟交' : item.statusText}}
+        </view>
       </view>
       <view class="muted ellipsis" style="margin-bottom:12rpx;">{{item.content}}</view>
       <view class="row">

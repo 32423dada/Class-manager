@@ -27,9 +27,29 @@ async function uploadImages(paths = [], dir = 'task') {
   return out
 }
 
-// 本地路径可直接给 <image> 用
+// 语音/视频：保存到沙箱目录，返回带元信息的对象
+async function uploadMedias(items = [], dir = 'submit') {
+  const out = []
+  for (const it of items) {
+    const saved = Object.assign({}, it, { path: saveLocal(it.path, dir) })
+    if (it.thumb) saved.thumb = saveLocal(it.thumb, dir + '-thumb')
+    out.push(saved)
+  }
+  return out
+}
+
+// 本地文件大小（字节），超出限制时页面会拦截
+function fileSize(filePath) {
+  try {
+    return wx.getFileSystemManager().getFileInfoSync(filePath).size || 0
+  } catch (e) {
+    return 0
+  }
+}
+
+// 本地路径可直接给 <image>/<video> 用
 async function tempUrls(fileIDs = []) {
   return fileIDs.slice()
 }
 
-module.exports = { uploadImage, uploadImages, tempUrls }
+module.exports = { uploadImage, uploadImages, uploadMedias, fileSize, tempUrls }

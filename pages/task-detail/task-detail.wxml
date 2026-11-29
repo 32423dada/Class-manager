@@ -1,7 +1,11 @@
 <view class="page" wx:if="{{task}}">
   <view class="card">
     <view class="row" style="margin-bottom:12rpx;">
-      <view class="tag">{{task.typeText}}</view>
+      <view class="row-left">
+        <view class="tag">{{task.typeText}}</view>
+        <view wx:if="{{task.pinned}}" class="tag orange" style="margin-left:10rpx;">置顶</view>
+        <view wx:if="{{task.archived}}" class="tag gray" style="margin-left:10rpx;">已归档</view>
+      </view>
       <view class="tag {{task.expired ? 'gray' : 'orange'}}">{{task.deadlineText}}</view>
     </view>
     <view class="card-title">{{task.title}}</view>
@@ -13,9 +17,27 @@
         src="{{item}}"
         mode="aspectFill"
         style="width:200rpx;height:200rpx;border-radius:12rpx;background:#f0f1f4;"
+        data-src="{{item}}"
+        data-urls="{{task.images}}"
+        bindtap="preview"
       />
     </view>
-    <view class="muted" style="margin-top:16rpx;">{{task.ownerName}} 发布于 {{task.timeText}}</view>
+    <view class="muted" style="margin-top:16rpx;">{{task.ownerName}} 发布于 {{task.timeText}}{{task.editedText}}</view>
+    <view wx:if="{{role !== 'teacher' && activeChild}}" class="muted" style="margin-top:8rpx;">
+      当前提交身份：{{activeChild.studentName || activeChild.name}}
+    </view>
+  </view>
+
+  <!-- 老师：任务管理 -->
+  <view wx:if="{{role === 'teacher'}}" class="card">
+    <view class="card-title" style="margin-bottom:0;">任务管理</view>
+    <view style="display:flex;gap:12rpx;flex-wrap:wrap;margin-top:16rpx;">
+      <view class="btn small plain" bindtap="goEdit">编辑</view>
+      <view class="btn small plain" bindtap="togglePin">{{task.pinned ? '取消置顶' : '置顶'}}</view>
+      <view class="btn small plain" bindtap="toggleArchive">{{task.archived ? '恢复' : '归档'}}</view>
+      <view wx:if="{{!task.archived}}" class="btn small danger" bindtap="removeTask">删除</view>
+      <view class="btn small plain" bindtap="goStats">统计</view>
+    </view>
   </view>
 
   <!-- 老师视角统计 -->
@@ -55,10 +77,13 @@
           <view style="font-weight:600;">{{item.studentName || '未署名'}}</view>
           <view class="muted">{{item.timeText}}</view>
         </view>
-        <view class="tag {{item.status === 'graded' ? 'green' : ''}}">{{item.statusText}}</view>
+        <view class="tag {{item.status === 'graded' ? 'green' : (item.isLate ? 'orange' : '')}}">
+          {{item.status === 'graded' ? item.statusText : (item.isLate ? '迟交' : item.statusText)}}
+        </view>
       </view>
 
       <view wx:if="{{item.content}}" class="muted" style="margin-top:12rpx;white-space:pre-wrap;">{{item.content}}</view>
+      <view wx:if="{{item.note}}" class="muted" style="margin-top:8rpx;white-space:pre-wrap;">补充说明：{{item.note}}</view>
 
       <view wx:if="{{item.imageUrls.length}}" style="display:flex;flex-wrap:wrap;gap:12rpx;margin-top:12rpx;">
         <image
@@ -72,6 +97,49 @@
           data-urls="{{item.imageUrls}}"
           bindtap="preview"
         />
+      </view>
+
+      <view wx:if="{{item.videos.length}}" style="margin-top:12rpx;">
+        <video
+          wx:for="{{item.videos}}"
+          wx:for-item="v"
+          wx:key="path"
+          src="{{v.path}}"
+          poster="{{v.thumb}}"
+          duration="{{v.duration}}"
+          controls
+          style="width:100%;height:360rpx;border-radius:12rpx;margin-bottom:12rpx;background:#000;"
+        ></video>
+      </view>
+
+      <view wx:if="{{item.audios.length}}" style="display:flex;flex-wrap:wrap;gap:12rpx;margin-top:12rpx;">
+        <view
+          wx:for="{{item.audios}}"
+          wx:for-item="a"
+          wx:key="path"
+          class="tag green"
+          data-src="{{a.path}}"
+          bindtap="playAudio"
+        >播放语音 {{a.durationText}}</view>
+      </view>
+
+      <view wx:if="{{item.history.length}}" style="margin-top:12rpx;">
+        <view class="muted" data-id="{{item._id}}" bindtap="toggleHistory">
+          {{item.historyOpen ? '收起历史版本' : '查看历史版本（' + item.history.length + '）'}}
+        </view>
+        <view wx:if="{{item.historyOpen}}" style="margin-top:12rpx;">
+          <view
+            wx:for="{{item.history}}"
+            wx:for-item="h"
+            wx:key="submitTime"
+            style="padding:16rpx;background:#f7f8fa;border-radius:12rpx;margin-bottom:12rpx;"
+          >
+            <view class="muted">{{h.timeText}}</view>
+            <view wx:if="{{h.content}}" style="margin-top:8rpx;white-space:pre-wrap;">{{h.content}}</view>
+            <view wx:if="{{h.note}}" class="muted" style="margin-top:8rpx;">补充说明：{{h.note}}</view>
+            <view class="muted" style="margin-top:8rpx;">图片 {{h.imageCount}} · 媒体 {{h.mediaCount}}</view>
+          </view>
+        </view>
       </view>
 
       <view wx:if="{{item.hasScore}}" class="muted" style="margin-top:12rpx;">
@@ -102,10 +170,69 @@
     <view class="card" wx:if="{{mySubmission}}">
       <view class="row">
         <view class="card-title" style="margin:0;">我的提交</view>
-        <view class="tag {{mySubmission.status === 'graded' ? 'green' : ''}}">{{mySubmission.statusText}}</view>
+        <view class="tag {{mySubmission.status === 'graded' ? 'green' : (mySubmission.isLate ? 'orange' : '')}}">
+          {{mySubmission.status === 'graded' ? mySubmission.statusText : (mySubmission.isLate ? '迟交' : mySubmission.statusText)}}
+        </view>
       </view>
       <view class="muted" style="margin-top:12rpx;">{{mySubmission.timeText}}</view>
       <view wx:if="{{mySubmission.content}}" style="margin-top:12rpx;white-space:pre-wrap;">{{mySubmission.content}}</view>
+      <view wx:if="{{mySubmission.note}}" class="muted" style="margin-top:8rpx;white-space:pre-wrap;">补充说明：{{mySubmission.note}}</view>
+
+      <view wx:if="{{mySubmission.imageUrls.length}}" style="display:flex;flex-wrap:wrap;gap:12rpx;margin-top:12rpx;">
+        <image
+          wx:for="{{mySubmission.imageUrls}}"
+          wx:for-item="img"
+          wx:key="index"
+          src="{{img}}"
+          mode="aspectFill"
+          style="width:160rpx;height:160rpx;border-radius:12rpx;"
+          data-src="{{img}}"
+          data-urls="{{mySubmission.imageUrls}}"
+          bindtap="preview"
+        />
+      </view>
+      <view wx:if="{{mySubmission.videos.length}}" style="margin-top:12rpx;">
+        <video
+          wx:for="{{mySubmission.videos}}"
+          wx:for-item="v"
+          wx:key="path"
+          src="{{v.path}}"
+          poster="{{v.thumb}}"
+          duration="{{v.duration}}"
+          controls
+          style="width:100%;height:360rpx;border-radius:12rpx;margin-bottom:12rpx;background:#000;"
+        ></video>
+      </view>
+      <view wx:if="{{mySubmission.audios.length}}" style="display:flex;flex-wrap:wrap;gap:12rpx;margin-top:12rpx;">
+        <view
+          wx:for="{{mySubmission.audios}}"
+          wx:for-item="a"
+          wx:key="path"
+          class="tag green"
+          data-src="{{a.path}}"
+          bindtap="playAudio"
+        >播放语音 {{a.durationText}}</view>
+      </view>
+
+      <view wx:if="{{mySubmission.history.length}}" style="margin-top:12rpx;">
+        <view class="muted" data-id="{{mySubmission._id}}" bindtap="toggleHistory">
+          {{mySubmission.historyOpen ? '收起历史版本' : '查看历史版本（' + mySubmission.history.length + '）'}}
+        </view>
+        <view wx:if="{{mySubmission.historyOpen}}" style="margin-top:12rpx;">
+          <view
+            wx:for="{{mySubmission.history}}"
+            wx:for-item="h"
+            wx:key="submitTime"
+            style="padding:16rpx;background:#f7f8fa;border-radius:12rpx;margin-bottom:12rpx;"
+          >
+            <view class="muted">{{h.timeText}}</view>
+            <view wx:if="{{h.content}}" style="margin-top:8rpx;white-space:pre-wrap;">{{h.content}}</view>
+            <view wx:if="{{h.note}}" class="muted" style="margin-top:8rpx;">补充说明：{{h.note}}</view>
+            <view class="muted" style="margin-top:8rpx;">图片 {{h.imageCount}} · 媒体 {{h.mediaCount}}</view>
+          </view>
+        </view>
+      </view>
+
       <view wx:if="{{mySubmission.hasScore}}" class="muted" style="margin-top:12rpx;">
         老师评分：{{mySubmission.score}} 分
       </view>
@@ -115,8 +242,8 @@
     <view class="empty" wx:if="{{!mySubmission}}">还没有提交</view>
 
     <view class="footer-bar">
-      <button class="btn block" bindtap="goSubmit" disabled="{{task.expired}}">
-        {{task.expired ? '已截止' : (mySubmission ? '修改提交' : '去提交')}}
+      <button class="btn block" bindtap="goSubmit" disabled="{{task.archived}}">
+        {{task.archived ? '任务已归档' : (mySubmission ? '修改提交' : (task.expired ? '迟交补交' : '去提交'))}}
       </button>
     </view>
   </block>

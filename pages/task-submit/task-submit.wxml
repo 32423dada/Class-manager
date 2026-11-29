@@ -20,19 +20,42 @@
     </view>
   </view>
 
+  <view wx:if="{{activeChild}}" class="card">
+    <view class="row">
+      <view>
+        <view style="font-weight:600;">提交身份：{{activeChild.studentName || activeChild.name}}</view>
+        <view class="muted">可在首页班级卡片切换孩子</view>
+      </view>
+      <view class="tag gray">{{activeChild.studentNo ? activeChild.studentNo + '号' : '学生'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{expired}}" class="tag orange" style="margin-bottom:20rpx;">已过截止时间，本次提交将标记为「迟交」</view>
+  <view wx:if="{{archived}}" class="tag gray" style="margin-bottom:20rpx;">任务已归档，不能提交</view>
+
   <view class="card">
     <view class="card-title">{{submissionId ? '修改我的提交' : '我的提交'}}</view>
     <view class="field">
+      <view class="label">完成情况</view>
       <textarea
         placeholder="写下完成情况、遇到的问题…也可以只拍照"
         value="{{content}}"
+        data-key="content"
         bindinput="onInput"
-        disabled="{{expired}}"
+      />
+    </view>
+    <view class="field">
+      <view class="label">补充说明（选填）</view>
+      <textarea
+        placeholder="如：第 3 题请老师再看一眼"
+        value="{{note}}"
+        data-key="note"
+        bindinput="onInput"
+        style="min-height:120rpx;"
       />
     </view>
 
     <view style="display:flex;flex-wrap:wrap;gap:16rpx;margin-top:16rpx;">
-      <!-- 已上传的图片 -->
       <view wx:for="{{existingUrls}}" wx:key="index" style="position:relative;">
         <image
           src="{{item}}"
@@ -42,35 +65,69 @@
           data-urls="{{existingUrls}}"
           bindtap="preview"
         />
-        <view
-          wx:if="{{!expired}}"
-          style="position:absolute;top:-10rpx;right:-10rpx;width:40rpx;height:40rpx;border-radius:50%;background:#e5484d;color:#fff;text-align:center;line-height:40rpx;font-size:26rpx;"
-          data-index="{{index}}"
-          bindtap="removeExisting"
-        >×</view>
+        <view class="media-remove" data-index="{{index}}" bindtap="removeExisting">×</view>
       </view>
 
-      <!-- 新选的本地图片 -->
       <view wx:for="{{localImages}}" wx:key="index" style="position:relative;">
-        <image src="{{item}}" mode="aspectFill" style="width:150rpx;height:150rpx;border-radius:12rpx;" data-src="{{item}}" data-urls="{{localImages}}" bindtap="preview" />
-        <view
-          style="position:absolute;top:-10rpx;right:-10rpx;width:40rpx;height:40rpx;border-radius:50%;background:#e5484d;color:#fff;text-align:center;line-height:40rpx;font-size:26rpx;"
-          data-index="{{index}}"
-          bindtap="removeLocal"
-        >×</view>
+        <image
+          src="{{item}}"
+          mode="aspectFill"
+          style="width:150rpx;height:150rpx;border-radius:12rpx;"
+          data-src="{{item}}"
+          data-urls="{{localImages}}"
+          bindtap="preview"
+        />
+        <view class="media-remove" data-index="{{index}}" bindtap="removeLocal">×</view>
       </view>
 
-      <view
-        wx:if="{{!expired && existingFiles.length + localImages.length < 9}}"
-        style="width:150rpx;height:150rpx;border-radius:12rpx;border:1rpx dashed #c7d8ff;color:#3a7afe;text-align:center;line-height:150rpx;font-size:48rpx;"
-        bindtap="chooseImage"
-      >＋</view>
+      <view wx:if="{{existingFiles.length + localImages.length < 9}}" class="media-add" bindtap="chooseImage">＋</view>
+    </view>
+  </view>
+
+  <!-- 打卡任务：语音 / 视频 -->
+  <view wx:if="{{isCheckin}}" class="card">
+    <view class="card-title">打卡附件</view>
+    <view class="muted" style="margin-bottom:16rpx;">视频单个不超过 20MB，录音不超过 5MB；本地版请控制大小。</view>
+
+    <view style="display:flex;flex-wrap:wrap;gap:16rpx;">
+      <view wx:for="{{existingVideos}}" wx:key="path" style="position:relative;">
+        <video
+          src="{{item.path}}"
+          poster="{{item.thumb}}"
+          controls
+          style="width:220rpx;height:170rpx;border-radius:12rpx;background:#000;"
+        ></video>
+        <view class="media-remove" data-group="existing" data-index="{{index}}" bindtap="removeVideo">×</view>
+      </view>
+      <view wx:for="{{newVideos}}" wx:key="path" style="position:relative;">
+        <video
+          src="{{item.path}}"
+          poster="{{item.thumb}}"
+          controls
+          style="width:220rpx;height:170rpx;border-radius:12rpx;background:#000;"
+        ></video>
+        <view class="media-remove" data-group="new" data-index="{{index}}" bindtap="removeVideo">×</view>
+      </view>
+      <view wx:if="{{existingVideos.length + newVideos.length < 9}}" class="media-add" bindtap="chooseVideo">视频</view>
+    </view>
+
+    <view style="display:flex;flex-wrap:wrap;gap:16rpx;margin-top:20rpx;">
+      <view wx:for="{{existingAudios}}" wx:key="path" class="audio-chip">
+        <text data-src="{{item.path}}" bindtap="playAudio">▶ {{item.durationText}}</text>
+        <text class="audio-remove" data-group="existing" data-index="{{index}}" bindtap="removeAudio">×</text>
+      </view>
+      <view wx:for="{{newAudios}}" wx:key="path" class="audio-chip">
+        <text data-src="{{item.path}}" bindtap="playAudio">▶ {{item.durationText}}</text>
+        <text class="audio-remove" data-group="new" data-index="{{index}}" bindtap="removeAudio">×</text>
+      </view>
+      <view wx:if="{{recording}}" class="btn small danger" bindtap="stopRecord">停止录音 {{recordSeconds}}s</view>
+      <view wx:elif="{{existingAudios.length + newAudios.length < 9}}" class="btn small plain" bindtap="startRecord">录制语音</view>
     </view>
   </view>
 
   <view class="footer-bar">
-    <button class="btn block" bindtap="submit" disabled="{{expired || submitting}}">
-      {{expired ? '已截止' : (submissionId ? '保存修改' : '提交')}}
+    <button class="btn block" bindtap="submit" disabled="{{submitting || archived}}">
+      {{archived ? '任务已归档' : (submissionId ? (expired ? '保存迟交修改' : '保存修改') : (expired ? '迟交提交' : '提交'))}}
     </button>
   </view>
 </view>
