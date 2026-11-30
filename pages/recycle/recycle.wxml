@@ -1,0 +1,3 @@
+<view class="page"><view class="chips"><text class="{{selected==='全部'?'on':''}}" data-v="全部" bindtap="choose">全部</text><text wx:for="{{types}}" wx:key="*this" class="{{selected===item?'on':''}}" data-v="{{item}}" bindtap="choose">{{item}}</text><text class="expand" bindtap="toggleMore">{{more?'⌃':'⌄'}}</text></view>
+<view wx:if="{{more}}" class="chips extra"><text wx:for="{{extra}}" wx:key="*this" class="{{selected===item?'on':''}}" data-v="{{item}}" bindtap="choose">{{item}}</text></view>
+<view class="empty"><view class="paper"><view></view><view></view><view></view></view><text>暂无内容</text></view></view>

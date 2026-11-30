@@ -1,0 +1,46 @@
+<view class="identity-page">
+  <view class="custom-nav" style="padding-top:{{statusBarHeight}}px;height:{{navHeight}}px;">
+    <view class="nav-inner">
+      <view class="home-btn" bindtap="goHome"><image src="/assets/identity-home.png" mode="aspectFit"></image></view>
+      <text class="nav-title">创建身份</text>
+      <view class="nav-space"></view>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="identity-card">
+      <view class="choose-title">选择身份</view>
+      <view class="role-row teacher {{activeRole==='教师'?'active':''}}" bindtap="chooseRole" data-role="教师" data-name="林老师">
+        <image class="role-avatar" src="/assets/avatar-teacher.png" mode="aspectFit"></image>
+        <text class="role-name">老师</text>
+        <text wx:if="{{activeRole==='教师'}}" class="current-tag">当前</text>
+        <view class="chevron"><view></view></view>
+      </view>
+      <view class="role-row parent {{activeRole==='家长/学生'?'active':''}}" bindtap="chooseRole" data-role="家长/学生" data-name="学生用户">
+        <image class="role-avatar" src="/assets/avatar-student.png" mode="aspectFit"></image>
+        <text class="role-name">家长/学生</text>
+        <text wx:if="{{activeRole==='家长/学生'}}" class="current-tag">当前</text>
+        <view class="chevron"><view></view></view>
+      </view>
+      <view class="role-row committee {{activeRole==='班委/家委'?'active':''}}" bindtap="chooseRole" data-role="班委/家委" data-name="班级管理员">
+        <image class="role-avatar" src="/assets/avatar-committee.png" mode="aspectFit"></image>
+        <text class="role-name">班委/家委</text>
+        <text wx:if="{{activeRole==='班委/家委'}}" class="current-tag">当前</text>
+        <view class="chevron"><view></view></view>
+      </view>
+      <view class="school-link" bindtap="schoolVersion">小管家学校版 <text>›</text></view>
+    </view>
+
+    <view class="learn-area">
+      <view class="learn-title">了解小管家</view>
+      <view class="learn-buttons">
+        <view class="learn-btn video" bindtap="introVideo">
+          <image class="learn-icon" src="/assets/identity-video.png" mode="aspectFit"></image><text>介绍视频</text>
+        </view>
+        <view class="learn-btn more" bindtap="learnMore">
+          <image class="grid-icon" src="/assets/identity-more.png" mode="aspectFit"></image><text>了解更多</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

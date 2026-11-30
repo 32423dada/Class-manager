@@ -1,0 +1,9 @@
+<view class="page">
+  <view class="title">消息</view><view class="sub-title intro">班级通知与任务提醒都在这里</view>
+  <view class="tabs"><text class="{{tab==='all'?'active':''}}" data-tab="all" bindtap="switchTab">全部</text><text class="{{tab==='task'?'active':''}}" data-tab="task" bindtap="switchTab">作业</text><text class="{{tab==='notice'?'active':''}}" data-tab="notice" bindtap="switchTab">通知</text><text class="{{tab==='system'?'active':''}}" data-tab="system" bindtap="switchTab">系统</text></view>
+  <view class="message card" wx:for="{{shown}}" wx:key="id" data-id="{{item.id}}" bindtap="openMsg">
+    <view class="msg-icon {{item.kind}}">{{item.icon}}</view>
+    <view class="msg-main"><view class="row between"><text class="msg-title">{{item.title}}</text><text class="time">{{item.time}}</text></view><view class="msg-desc">{{item.desc}}</view><view class="msg-foot">{{item.from}} <text wx:if="{{item.unread}}" class="unread">未读</text></view></view>
+  </view>
+  <view class="empty" wx:if="{{shown.length===0}}">暂无消息</view>
+</view>

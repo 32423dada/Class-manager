@@ -1,0 +1,8 @@
+<view class="discover-page">
+  <view class="nav-title">发现</view>
+  <view class="tools-card">
+    <view class="tool-row" bindtap="openTool" data-name="口算检查助手"><text class="tool-icon coral">☷</text><text>口算检查助手</text><text class="arrow">›</text></view>
+    <view class="tool-row" bindtap="openTool" data-name="拍照识字"><text class="tool-icon orange">◎</text><text>拍照识字</text><text class="arrow">›</text></view>
+    <view class="tool-row" bindtap="openTool" data-name="拍照翻译"><text class="tool-icon violet">A</text><text>拍照翻译</text><text class="arrow">›</text></view>
+  </view>
+</view>

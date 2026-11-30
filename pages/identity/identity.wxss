@@ -1,0 +1,28 @@
+page{background:#F5F6F8}
+.identity-page{min-height:100vh;background:#F5F6F8}
+.custom-nav{background:#fff;box-sizing:content-box}
+.nav-inner{height:88rpx;display:flex;align-items:center;justify-content:center;position:relative;padding:0 34rpx}
+.nav-title{font-size:34rpx;font-weight:600;color:#111}
+.home-btn{position:absolute;left:30rpx;top:50%;width:56rpx;height:56rpx;transform:translateY(-50%)}
+.home-btn image{width:100%;height:100%}
+.nav-space{position:absolute;right:180rpx;width:1rpx}
+.content{padding:0 34rpx 60rpx}
+.identity-card{background:#fff;border-radius:38rpx;margin-top:90rpx;padding:66rpx 34rpx 78rpx;box-shadow:0 14rpx 50rpx rgba(35,55,80,.025)}
+.choose-title{font-size:48rpx;font-weight:700;color:#353535;margin:0 0 48rpx 0}
+.role-row{height:150rpx;border-radius:36rpx;margin-bottom:42rpx;display:flex;align-items:center;position:relative;overflow:hidden}
+.role-row.teacher,.role-row.committee{background:#E7F3FD}
+.role-row.parent{background:#FDEEEF}
+.role-avatar{position:absolute;left:20rpx;bottom:0;width:205rpx;height:190rpx}
+.role-name{font-size:39rpx;font-weight:600;color:#315572;margin-left:36%;white-space:nowrap}
+.chevron{position:absolute;right:39rpx;top:50%;width:23rpx;height:23rpx;transform:translateY(-50%) rotate(45deg);border-top:5rpx solid #333;border-right:5rpx solid #333}
+.role-row.active{box-shadow:0 0 0 4rpx #258FF0 inset}
+.current-tag{position:absolute;right:96rpx;top:50%;transform:translateY(-50%);padding:6rpx 16rpx;border-radius:22rpx;background:#258FF0;color:#fff;font-size:22rpx;font-weight:600}
+.school-link{text-align:center;color:#2196F8;font-size:34rpx;font-weight:700;margin-top:62rpx}
+.school-link .school-arrow{font-size:48rpx;vertical-align:-3rpx;margin-left:6rpx;font-weight:400}
+.learn-area{margin-top:178rpx}
+.learn-title{font-size:46rpx;font-weight:700;color:#353535;margin:0 0 58rpx 34rpx}
+.learn-buttons{display:flex;gap:20rpx}
+.learn-btn{height:132rpx;flex:1;border-radius:38rpx;display:flex;align-items:center;justify-content:center;gap:18rpx;font-size:34rpx;font-weight:600;color:#315572}
+.learn-btn.video{background:#E7F3FD}.learn-btn.more{background:#FDEEEF}
+.learn-icon{width:82rpx;height:82rpx;flex:none}
+.grid-icon{width:72rpx;height:72rpx;flex:none}

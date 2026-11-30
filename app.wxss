@@ -1,0 +1,17 @@
+page{background:#F5F7FB;color:#202A3A;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:28rpx}
+view,text,button{box-sizing:border-box}
+button{margin:0;padding:0;line-height:normal;background:transparent}
+button::after{border:0}
+.page{padding:24rpx 28rpx 40rpx}
+.muted{color:#8A94A6}.small{font-size:22rpx}.bold{font-weight:600}
+.card{background:#fff;border-radius:22rpx;padding:26rpx;margin-bottom:22rpx;box-shadow:0 6rpx 24rpx rgba(31,55,90,.035)}
+.row{display:flex;align-items:center}.between{justify-content:space-between}
+.title{font-size:34rpx;font-weight:700;color:#1F2A3D}
+.sub-title{font-size:25rpx;color:#7D8798}
+.pill{padding:8rpx 16rpx;border-radius:30rpx;background:#EEF4FF;color:#3478F6;font-size:22rpx}
+.primary-btn{background:#3478F6;color:#fff;border-radius:14rpx;padding:22rpx 28rpx;text-align:center;font-size:28rpx;font-weight:600}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28rpx 2rpx 18rpx}
+.section-head .name{font-size:30rpx;font-weight:700}
+.section-head .more{font-size:23rpx;color:#8A94A6}
+.divider{height:1rpx;background:#F0F2F6;margin:22rpx 0}
+.badge{background:#FF6B62;color:#fff;border-radius:20rpx;padding:3rpx 10rpx;font-size:18rpx}

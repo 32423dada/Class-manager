@@ -1,0 +1,22 @@
+<view class="class-page">
+  <view class="top-space" style="height:{{topHeight}}px"></view>
+  <view class="role-line"><view class="role-pill">老师</view><view class="top-tools"><text class="dots">•••</text><text class="circle">◎</text></view></view>
+  <view class="action-cards">
+    <view class="action-card create" bindtap="openCreateJoin"><view class="hint">我是老师、代课老师</view><view class="action-content"><view class="class-icon">✚</view><view class="action-text">创建班级<br/>加入班级</view></view></view>
+    <view class="action-card school" bindtap="chooseSchoolRole"><view class="hint purple">我是校长/年级主任...</view><view class="action-content"><view class="school-icon">♟</view><view class="action-text">学校版</view></view></view>
+  </view>
+  <view class="empty-class"><view class="empty-illustration"><view class="paper"><view></view><view></view><view></view></view><view class="tray"><view></view></view><view class="plant left">♠</view><view class="plant right">♠</view></view><text>还没有创建班级</text></view>
+  <view wx:if="{{sheet}}" class="mask" bindtap="closeSheet">
+    <view class="sheet" catchtap="stop">
+      <view class="sheet-head"><text bindtap="closeSheet">取消</text><text>{{sheetTitle}}</text><text></text></view>
+      <view wx:if="{{sheet==='createJoin'}}" class="sheet-option blue-option" bindtap="createClass"><text class="sheet-icon">✚</text><view><view class="opt-title">创建班级</view><view class="opt-desc">管理员可转让</view></view><text class="opt-arrow">›</text></view>
+      <view wx:if="{{sheet==='createJoin'}}" class="sheet-option yellow-option" bindtap="joinClass"><text class="sheet-icon">➜</text><view><view class="opt-title">加入班级</view><view class="opt-desc">加入已存在的班级</view></view><text class="opt-arrow">›</text></view>
+      <view wx:if="{{sheet==='role'}}" class="role-options">
+        <view bindtap="setRole" data-role="老师">我是老师</view><view bindtap="setRole" data-role="班委/家委">我是班委/家委</view>
+      </view>
+      <view wx:if="{{sheet==='schoolRole'}}" class="role-options">
+        <view bindtap="setRole" data-role="学生/家长">学生/家长</view><view bindtap="setRole" data-role="普通老师">普通老师</view><view bindtap="setRole" data-role="学校管理员">学校管理员<text class="opt-desc">校长、副校长、教导主任、年级主任、后勤主任等</text></view>
+      </view>
+    </view>
+  </view>
+</view>

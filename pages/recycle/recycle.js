@@ -1,0 +1,1 @@
+Page({data:{types:['作业','打卡','通知'],extra:['填表','成绩','收款','在线测验','接龙','报名'],selected:'全部',more:false},choose(e){this.setData({selected:e.currentTarget.dataset.v});},toggleMore(){this.setData({more:!this.data.more});}});

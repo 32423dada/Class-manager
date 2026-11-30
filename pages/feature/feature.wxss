@@ -1,0 +1,88 @@
+.hero {
+  text-align: center;
+  padding: 42rpx 25rpx
+}
+
+.big-icon {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 32rpx;
+  background: #EAF2FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  margin: 0 auto 20rpx
+}
+
+.hero .title {
+  margin-bottom: 10rpx
+}
+
+.entries {
+  padding: 0 24rpx
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F1F3F6
+}
+
+.entry:last-child {
+  border: 0
+}
+
+.entry-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 18rpx;
+  background: #F1F5FC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  margin-right: 18rpx
+}
+
+.entry-main {
+  flex: 1
+}
+
+.entry-title {
+  font-size: 25rpx;
+  font-weight: 600
+}
+
+.entry-desc {
+  font-size: 21rpx;
+  color: #929BAB;
+  margin-top: 8rpx
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #A5AEBA
+}
+
+.recent {
+  padding: 24rpx
+}
+
+.recent-title {
+  font-size: 25rpx;
+  font-weight: 600
+}
+
+.recent-desc {
+  font-size: 22rpx;
+  color: #7E899A;
+  margin-top: 10rpx
+}
+
+.recent-time {
+  font-size: 20rpx;
+  color: #AAB2BE;
+  margin-top: 14rpx
+}

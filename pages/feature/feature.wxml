@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="hero card">
+    <view class="big-icon">{{icon}}</view>
+    <view class="title">{{name}}</view>
+    <view class="sub-title">{{desc}}</view>
+  </view>
+  <view class="section-head"><text class="name">功能入口</text></view>
+  <view class="card entries">
+    <view class="entry" wx:for="{{entries}}" wx:key="label" data-label="{{item.label}}" bindtap="openEntry">
+      <view class="entry-icon">{{item.icon}}</view>
+      <view class="entry-main">
+        <view class="entry-title">{{item.label}}</view>
+        <view class="entry-desc">{{item.desc}}</view>
+      </view><text class="arrow">›</text>
+    </view>
+  </view>
+  <view class="section-head"><text class="name">最近记录</text><text class="more">演示数据</text></view>
+  <view class="card recent">
+    <view class="recent-title">{{recentTitle}}</view>
+    <view class="recent-desc">{{recentDesc}}</view>
+    <view class="recent-time">今天 14:20</view>
+  </view>
+</view>

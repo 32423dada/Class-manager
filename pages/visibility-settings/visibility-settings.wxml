@@ -1,0 +1,9 @@
+<view class="page">
+ <view class="group">
+  <view class="row"><view><view class="title">允许家长查看我的个人信息</view><view class="desc">控制班级成员查看教师资料的范围</view></view><switch checked="{{profileVisible}}" color="#258CF0" data-key="profileVisible" bindchange="toggle"/></view>
+  <view class="row"><view><view class="title">允许家长查看手机号</view><view class="desc">手机号是否向班级家长展示</view></view><switch checked="{{phoneVisible}}" color="#258CF0" data-key="phoneVisible" bindchange="toggle"/></view>
+  <view class="row"><view><view class="title">允许其他老师查看班级任务</view><view class="desc">用于协同管理和查看任务</view></view><switch checked="{{taskVisible}}" color="#258CF0" data-key="taskVisible" bindchange="toggle"/></view>
+  <view class="row"><view><view class="title">允许协同老师批改作业</view><view class="desc">开启后，相关老师可参与作业批改</view></view><switch checked="{{canCorrect}}" color="#258CF0" data-key="canCorrect" bindchange="toggle"/></view>
+ </view>
+ <view class="note">以上为本地演示开关，实际权限范围需要后端与班级成员关系共同控制。</view>
+</view>

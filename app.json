@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/identity/identity",
+    "pages/home/home",
+    "pages/class/class",
+    "pages/discover/discover",
+    "pages/mine/mine",
+    "pages/message/message",
+    "pages/task/task",
+    "pages/publish/publish",
+    "pages/feature/feature",
+    "pages/detail/detail",
+    "pages/recycle/recycle",
+    "pages/personal/personal",
+    "pages/settings/settings",
+    "pages/help/help",
+    "pages/profile-detail/profile-detail",
+    "pages/wechat-auth/wechat-auth",
+    "pages/reminder-settings/reminder-settings",
+    "pages/visibility-settings/visibility-settings",
+    "pages/account-management/account-management"
+  ],
+  "window": {
+    "navigationBarTitleText": "班级小管家",
+    "navigationBarBackgroundColor": "#F6F8FC",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F6F8FC",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8B93A3",
+    "selectedColor": "#3478F6",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/class/class",
+        "text": "班级",
+        "iconPath": "assets/tab-class.png",
+        "selectedIconPath": "assets/tab-class-active.png"
+      },
+      {
+        "pagePath": "pages/discover/discover",
+        "text": "发现",
+        "iconPath": "assets/tab-discover.png",
+        "selectedIconPath": "assets/tab-discover-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tab-mine.png",
+        "selectedIconPath": "assets/tab-mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

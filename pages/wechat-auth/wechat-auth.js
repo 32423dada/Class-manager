@@ -1,0 +1,1 @@
+Page({data:{profile:true,phoneState:'按需申请',locationState:'未授权'},onLoad(){const v=wx.getStorageSync('wxProfileAuth');if(v!==''&&v!==undefined)this.setData({profile:v});},toggle(e){const v=e.detail.value;this.setData({profile:v});wx.setStorageSync('wxProfileAuth',v);wx.showToast({title:v?'已开启本地模拟状态':'已关闭本地模拟状态',icon:'none'});}});

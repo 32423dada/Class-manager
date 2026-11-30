@@ -1,0 +1,103 @@
+const {
+  features
+} = require('../../utils/data');
+const config = {
+  homework: [
+    ['发布作业', '创建新的作业任务', '＋'],
+    ['作业列表', '查看全部作业与提交情况', '📝'],
+    ['批改作业', '查看待批改的学生提交', '✓'],
+    ['作业统计', '按学生查看完成情况', '📊']
+  ],
+  notice: [
+    ['发布通知', '向班级成员发布重要通知', '＋'],
+    ['通知列表', '查看已发布通知', '📢'],
+    ['阅读统计', '查看已读与未读成员', '👁']
+  ],
+  checkin: [
+    ['发起打卡', '创建每日或周期打卡', '＋'],
+    ['今日打卡', '查看今日打卡情况', '📅'],
+    ['打卡统计', '查看连续打卡与完成率', '📈']
+  ],
+  survey: [
+    ['创建问卷', '新建问卷、投票或报名', '＋'],
+    ['问卷列表', '查看已发布问卷', '📋'],
+    ['结果统计', '查看并导出填写结果', '📊']
+  ],
+  exam: [
+    ['创建测验', '组卷并设置答题时间', '＋'],
+    ['题库管理', '管理选择题和填空题', '📚'],
+    ['测验记录', '查看答题和判分结果', '📝']
+  ],
+  score: [
+    ['录入成绩', '新增考试成绩', '＋'],
+    ['成绩列表', '查看历史成绩', '📊'],
+    ['成绩分析', '查看平均分与分布', '📈']
+  ],
+  drive: [
+    ['文件列表', '浏览班级共享文件', '📁'],
+    ['上传文件', '添加学习资料', '⬆'],
+    ['班级相册', '查看班级照片', '🖼']
+  ],
+  flower: [
+    ['奖励记录', '查看红花发放记录', '🌸'],
+    ['奖励学生', '给学生发放奖励', '＋'],
+    ['排行榜', '查看班级积分排行', '🏆']
+  ],
+  reading: [
+    ['发布跟读', '创建跟读任务', '＋'],
+    ['发布听写', '创建听写任务', '🎧'],
+    ['提交记录', '查看学生录音与内容', '📄']
+  ],
+  toolbox: [
+    ['随机点名', '随机抽取班级成员', '🎲'],
+    ['口算练习', '生成口算练习', '➗'],
+    ['拍照识字', '识别图片中的文字', '🔎']
+  ],
+  calendar: [
+    ['班级课程表', '查看每周课程安排', '🗓'],
+    ['编辑课程', '调整课程安排', '＋']
+  ],
+  payment: [
+    ['费用项目', '创建班级费用项目', '＋'],
+    ['缴费记录', '查看登记与统计', '💳']
+  ]
+};
+Page({
+  data: {
+    name: '',
+    desc: '',
+    icon: '📚',
+    entries: [],
+    recentTitle: '暂无记录',
+    recentDesc: '创建内容后，最近记录会显示在这里。'
+  },
+  onLoad(o) {
+    const id = o.id || 'homework';
+    const f = features.find(x => x.id === id) || features[0];
+    this.setData({
+      name: decodeURIComponent(o.name || f.name),
+      desc: f.desc,
+      icon: f.icon,
+      entries: (config[id] || config.homework).map(x => ({
+        label: x[0],
+        desc: x[1],
+        icon: x[2]
+      })),
+      recentTitle: id === 'homework' ? '数学练习册第 32 页' : '最近一次班级活动',
+      recentDesc: '演示数据 · 三年级（2）班'
+    })
+  },
+  openEntry(e) {
+    const label = e.currentTarget.dataset.label;
+    if (label.indexOf('发布') >= 0 || label.indexOf('创建') >= 0 || label.indexOf('发起') >= 0 || label.indexOf('录入') >= 0 || label.indexOf('上传') >= 0 || label.indexOf('奖励学生') >= 0) {
+      wx.navigateTo({
+        url: '/pages/publish/publish?type=homework'
+      });
+      return
+    }
+    wx.showToast({
+      title: label + '页面待细化',
+      icon: 'none'
+    })
+  }
+});

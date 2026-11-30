@@ -1,0 +1,18 @@
+page{background:#F6F7F9}
+.mine-page{min-height:100vh;background:#F6F7F9;padding-bottom:35rpx}
+.blue-header{height:390rpx;background:#E3F2FF;border-radius:0 0 75rpx 75rpx}
+.nav-title{height:105rpx;display:flex;align-items:center;justify-content:center;font-size:34rpx;color:#111}
+.profile-line{display:flex;align-items:center;justify-content:space-between;padding:26rpx 56rpx}
+.role-name{font-size:52rpx;font-weight:600;color:#222}.profile-link{font-size:27rpx;color:#A2AAB4}
+.app-card,.menu-card{background:#fff;border-radius:38rpx;margin:0 28rpx 28rpx;padding:0 30rpx;position:relative}
+.app-card{margin-top:-65rpx}
+.menu-card{padding-top:8rpx;padding-bottom:8rpx}
+.menu-row{height:142rpx;display:flex;align-items:center;font-size:34rpx;color:#333;gap:24rpx}
+.round-icon{width:68rpx;height:68rpx;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:33rpx;box-shadow:0 8rpx 18rpx rgba(55,150,220,.15)}
+.round-icon.blue{background:linear-gradient(135deg,#86E3FF,#279DEB)}
+.round-icon.mint{background:linear-gradient(135deg,#9CF1DA,#43CDAF)}
+.round-icon.orange{background:linear-gradient(135deg,#FFC7A9,#F78B65)}
+.round-icon.yellow{background:linear-gradient(135deg,#FFE79A,#F8B93E)}
+.round-icon.purple{background:linear-gradient(135deg,#D4C7F0,#9982C8)}
+.arrow{margin-left:auto;color:#999;font-size:56rpx;font-weight:300}
+.settings-card{margin-top:0}

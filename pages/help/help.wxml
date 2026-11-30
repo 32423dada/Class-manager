@@ -1,0 +1,13 @@
+<view class="page">
+  <view class="group">
+    <view class="help-title">常见问题</view>
+    <view class="link" wx:for="{{faq}}" wx:key="*this" data-name="{{item}}" bindtap="open">{{item}} <text>›</text></view>
+  </view>
+  <view class="group">
+    <view class="help-title">问题分类</view>
+    <view class="grid">
+      <view wx:for="{{categories}}" wx:key="name" data-name="{{item.name}}" bindtap="open"><text class="ico {{item.color}}">{{item.icon}}</text><text>{{item.name}}</text></view>
+    </view>
+  </view>
+  <view class="bottom"><button bindtap="feedback">反馈建议</button><button class="blue" bindtap="service">人工客服</button></view>
+</view>

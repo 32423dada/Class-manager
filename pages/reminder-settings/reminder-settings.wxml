@@ -1,0 +1,9 @@
+<view class="page">
+ <view class="group">
+  <view class="row"><view><view class="title">作业反馈提醒</view><view class="desc">学生提交作业或反馈时提醒</view></view><switch checked="{{homework}}" color="#258CF0" data-key="homework" bindchange="toggle"/></view>
+  <view class="row"><view><view class="title">班级通知提醒</view><view class="desc">收到班级通知时提醒</view></view><switch checked="{{notice}}" color="#258CF0" data-key="notice" bindchange="toggle"/></view>
+  <view class="row"><view><view class="title">打卡与接龙提醒</view><view class="desc">收到打卡、接龙动态时提醒</view></view><switch checked="{{checkin}}" color="#258CF0" data-key="checkin" bindchange="toggle"/></view>
+  <view class="row"><view><view class="title">系统消息提醒</view><view class="desc">服务状态和系统消息提醒</view></view><switch checked="{{system}}" color="#258CF0" data-key="system" bindchange="toggle"/></view>
+ </view>
+ <view class="note">本地版本仅保存开关状态，不会发送真实微信订阅消息。</view>
+</view>

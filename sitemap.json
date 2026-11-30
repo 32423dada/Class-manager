@@ -1,0 +1,9 @@
+{
+  "desc": "本地前端原型",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

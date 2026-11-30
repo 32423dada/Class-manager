@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="title">{{pageTitle}}</view><view class="sub-title intro">填写内容后即可在本地原型中模拟发布</view>
+  <view class="card form">
+    <view class="label">标题 <text class="required">*</text></view><input placeholder="请输入标题" value="{{title}}" bindinput="inputTitle"/>
+    <view class="divider"></view>
+    <view class="label">内容说明</view><textarea placeholder="请输入详细内容、要求或注意事项" value="{{content}}" bindinput="inputContent" maxlength="500"/>
+    <view class="divider"></view>
+    <view class="label">所属班级</view><view class="select" bindtap="chooseClass">三年级（2）班 <text>⌄</text></view>
+    <view class="divider"></view>
+    <view class="label">截止时间</view><picker mode="date" bindchange="dateChange"><view class="select">{{date||'选择日期'}} <text>›</text></view></picker>
+    <view class="divider"></view>
+    <view class="label">附件与补充</view><view class="upload" bindtap="addAttachment">＋ 添加图片或文件</view>
+  </view>
+  <view class="tips">提示：当前为纯前端演示，发布内容仅保存在本次页面状态中，尚未连接后端。</view>
+  <button class="primary-btn submit" bindtap="submit">发布</button>
+</view>

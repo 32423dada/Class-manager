@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="group first">
+    <view class="row" bindtap="open" data-page="profile-detail"><text>个人信息</text><text class="arrow">›</text></view>
+    <view class="row" bindtap="open" data-page="account-management"><text>账户管理</text><text class="arrow">›</text></view>
+  </view>
+  <view class="group second">
+    <view class="row" bindtap="open" data-page="wechat-auth"><text>微信授权设置</text><text class="arrow">›</text></view>
+    <view class="row" bindtap="open" data-page="reminder-settings"><text>消息提醒设置</text><text class="arrow">›</text></view>
+    <view class="row" bindtap="open" data-page="visibility-settings"><text>他人可见性及可批改设置</text><text class="arrow">›</text></view>
+  </view>
+  <button class="primary" bindtap="switchIdentity">切换(添加)身份</button>
+  <button class="plain" bindtap="exitMini">退出小程序(修复白屏)</button>
+  <button class="plain" bindtap="switchPlayer">切换播放器</button>
+</view>

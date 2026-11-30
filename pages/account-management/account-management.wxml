@@ -1,0 +1,8 @@
+<view class="page">
+ <view class="card" bindtap="cancel">
+  <view class="title">注销账号</view>
+  <view class="desc">注销后，数据会永久删除不可恢复，请谨慎操作</view>
+  <text class="arrow">›</text>
+ </view>
+ <view class="notice">账号注销涉及个人数据及身份信息。当前本地演示版不会执行真实注销。</view>
+</view>
