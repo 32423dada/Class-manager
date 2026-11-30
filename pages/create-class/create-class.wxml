@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="section">
+    <view class="sec-title">选择学段</view>
+    <view class="grid3">
+      <view wx:for="{{stages}}" wx:key="*this" class="chip {{stage===item?'on':''}}"
+            data-v="{{item}}" bindtap="pickStage">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="sec-title">选择年级</view>
+    <view class="grid3">
+      <view wx:for="{{grades}}" wx:key="*this" class="chip {{grade===item?'on':''}}"
+            data-v="{{item}}" bindtap="pickGrade">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="sec-title">选择班级<text class="sec-hint">(可选择多个班级)</text></view>
+    <view class="grid4">
+      <view wx:for="{{classes}}" wx:key="name" class="chip {{item.on?'on':''}}"
+            data-idx="{{index}}" bindtap="toggleClass">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+  <view class="bottom-bar">
+    <text class="picked">已选班级({{count}}个)</text>
+    <button class="done-btn" bindtap="next">我选完了</button>
+  </view>
+</view>

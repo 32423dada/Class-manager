@@ -1,0 +1,33 @@
+const ROLES = [
+  { key: 'student', name: '我是学生', icon: '学', tone: 'blue' },
+  { key: 'parent', name: '我是家长', icon: '家', tone: 'pink' },
+  { key: 'teacher', name: '我是老师', icon: '师', tone: 'green' }
+];
+
+Page({
+  data: { className: '', owner: '', banner: '', roles: ROLES },
+  onLoad(o) {
+    const className = decodeURIComponent(o.className || '本班');
+    const owner = decodeURIComponent(o.owner || '老师');
+    const me = (getApp().globalData.user || {}).name || '您';
+    this.setData({
+      className,
+      owner,
+      banner: me + '刚刚加入了小管家，目前已加入3人'
+    });
+  },
+  choose(e) {
+    const key = e.currentTarget.dataset.key;
+    wx.navigateTo({
+      url: '/pages/join-info/join-info?role=' + key +
+           '&className=' + encodeURIComponent(this.data.className) +
+           '&owner=' + encodeURIComponent(this.data.owner)
+    });
+  },
+  openHelp() {
+    wx.navigateTo({ url: '/pages/help/help' });
+  },
+  goHome() {
+    wx.switchTab({ url: '/pages/home/home' });
+  }
+});

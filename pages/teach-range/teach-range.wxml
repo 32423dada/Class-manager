@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="section">
+    <view class="sec-title">教授的学段</view>
+    <view class="grid">
+      <view wx:for="{{stages}}" wx:key="*this" class="chip {{stage===item?'on':''}}"
+            data-v="{{item}}" bindtap="pickStage">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="sec-title">教授的年级</view>
+    <view class="grid">
+      <view wx:for="{{grades}}" wx:key="name" class="chip {{item.on?'on':''}}"
+            data-list="grades" data-idx="{{index}}" bindtap="toggle">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="sec-title">教授的科目</view>
+    <view class="grid">
+      <view wx:for="{{subjects}}" wx:key="name" class="chip {{item.on?'on':''}}"
+            data-list="subjects" data-idx="{{index}}" bindtap="toggle">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+  <view class="footer">
+    <button class="done-btn" bindtap="finish">完成</button>
+  </view>
+</view>

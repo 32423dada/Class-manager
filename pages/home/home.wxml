@@ -1,10 +1,20 @@
 <view class="dashboard">
-  <view class="searchbar" style="margin-top:{{topHeight}}px">
+  <!-- 顶部身份（点按可切换） -->
+  <view class="home-top" style="margin-top:{{topHeight}}px">
+    <view class="identity-chip" bindtap="tapAvatar">
+      <text class="chip-name">{{identityLabel}}</text>
+      <view class="chip-badge">☺</view>
+    </view>
+    <view wx:if="{{tipVisible}}" class="identity-tip">这里可以切换身份</view>
+  </view>
+
+  <view wx:if="{{!showTasks && !isStudent}}" class="searchbar">
     <input placeholder="输入想要发布的内容" value="{{keyword}}" bindinput="onKeyword"/>
     <button bindtap="search">搜索</button>
-    <text class="mini-menu">•••　◎</text>
+    <text class="mini-menu" bindtap="openMessage">消息</text>
   </view>
-  <view wx:if="{{!showTasks}}">
+
+  <view wx:if="{{!showTasks && !isStudent}}">
     <view class="group-card">
       <view class="group-head"><text>学科常用</text><text class="switch-link" bindtap="switchSubject">切换 ⇄</text></view>
       <view class="grid">
@@ -30,10 +40,37 @@
       </view>
     </view>
   </view>
+
   <view wx:else class="task-view">
-    <view class="task-tabs"><text class="{{taskTab==='all'?'active':''}}" data-tab="all" bindtap="switchTaskTab">全部</text><text class="{{taskTab==='mine'?'active':''}}" data-tab="mine" bindtap="switchTaskTab">我发布的</text><text class="filter" bindtap="filterTasks">▽　●●●</text></view>
-    <view class="empty-task">您还没有发布过任务 <text bindtap="goPublish">去发布 ›</text></view>
-    <button class="publish-btn" bindtap="goPublish">＋ 发布</button>
+    <view class="task-tabs"><text class="{{taskTab==='all'?'active':''}}" data-tab="all" bindtap="switchTaskTab">全部</text><text class="{{taskTab==='mine'?'active':''}}" data-tab="mine" bindtap="switchTaskTab">我发布的</text><text class="filter" bindtap="filterTasks">▽</text></view>
+
+    <view wx:if="{{unread>0}}" class="msg-bar" bindtap="openMessage"><view class="msg-dot"></view>{{unread}}条新消息 ›</view>
+
+    <view class="empty-task">{{isStudent?'没有任务':'您还没有发布过任务 '}}<text wx:if="{{!isStudent}}" bindtap="goPublish">去发布 ›</text></view>
+
+    <view class="welcome-card">
+      <view class="wc-head">
+        <view class="wc-avatar">☺</view>
+        <view class="wc-meta">
+          <view class="wc-title">致用户的一封信</view>
+          <view class="wc-sub">小管家团队发布</view>
+        </view>
+        <text class="wc-more">···</text>
+      </view>
+      <view wx:if="{{isStudent}}" class="wc-body">您好！欢迎使用小管家！如何开启作业打卡提醒，如何提交作业、打卡、填表以及查看成绩等功能点击这里。</view>
+      <view wx:else class="wc-body">老师您好，很高兴您选择使用班级小管家。初次使用的老师/家委，小管家强烈建议您，先点击观看下方的<text class="wc-link">【快速入门视频】</text>，可以让您最快最直观的了解到小管家能为您和家长带来的便捷服务。</view>
+
+      <view wx:if="{{isStudent}}" class="wc-links">
+        <text bindtap="openFaq">常见问题</text><text class="wc-sep">|</text><text bindtap="openService">在线客服</text>
+      </view>
+      <view wx:else class="wc-actions">
+        <view class="wc-btn" bindtap="openVideo"><text class="wc-ico">▶</text>快速入门视频</view>
+        <view class="wc-btn" bindtap="openHelp"><text class="wc-ico">▦</text>更多使用帮助</view>
+      </view>
+    </view>
+
+    <button wx:if="{{!isStudent}}" class="publish-btn" bindtap="toggleMode">＋ 发布</button>
   </view>
-  <view class="mode-toggle" bindtap="toggleMode">{{showTasks?'×':'＋'}}</view>
+
+  <view wx:if="{{!isStudent && !showTasks}}" class="mode-toggle" bindtap="toggleMode">×</view>
 </view>

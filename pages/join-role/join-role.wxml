@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="banner">{{banner}}</view>
+
+  <view class="title">选择您在{{className}}中的身份</view>
+  <view class="sub">加入班级小管家，让教育更方便</view>
+
+  <view class="role" wx:for="{{roles}}" wx:key="key" data-key="{{item.key}}" bindtap="choose">
+    <view class="avatar {{item.tone}}">{{item.icon}}</view>
+    <text class="role-name">{{item.name}}</text>
+    <text class="chevron">›</text>
+  </view>
+
+  <view class="footer">
+    <text bindtap="openHelp">使用帮助</text>
+    <text class="sep">|</text>
+    <text bindtap="goHome">回到主页</text>
+  </view>
+</view>

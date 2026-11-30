@@ -17,7 +17,7 @@ App({
   // 页面保存身份后统一回写全局，页面不再直接改 globalData.user
   applyIdentity(identity) {
     if (!identity || !identity.role) return;
-    this.globalData.user = { name: identity.name, role: identity.role, school: identity.school };
+    this.globalData.user = { name: identity.name, role: identity.role, school: identity.school, relation: identity.relation || '', className: identity.className || '' };
     this.globalData.currentClass = identity.className || this.globalData.currentClass;
     this.globalData.hasIdentity = true;
   }

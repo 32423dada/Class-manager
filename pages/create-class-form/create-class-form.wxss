@@ -1,0 +1,15 @@
+page{background:#fff}
+.page{min-height:100vh;padding:4rpx 30rpx 60rpx;background:#fff}
+.card{padding:20rpx 0 10rpx}
+.title{font-size:40rpx;font-weight:700;color:#222;margin:20rpx 0 18rpx}
+.field{display:flex;align-items:center;min-height:104rpx;border-bottom:1rpx solid #F0F2F5;gap:16rpx}
+.field.last{border-bottom:0}
+.label{width:150rpx;font-size:27rpx;color:#6B7280;flex-shrink:0}
+.value{flex:1;font-size:27rpx;color:#222}
+.picker{flex:1}
+.picker-text{font-size:27rpx;color:#222}
+.picker-text.placeholder{color:#B4BAC4}
+.chevron{color:#C9D0DA;font-size:34rpx}
+.primary{height:88rpx;line-height:88rpx;background:#2F7CF6;color:#fff;font-size:30rpx;
+         font-weight:600;border-radius:44rpx;margin-top:40rpx}
+.help{text-align:center;color:#9AA3AF;font-size:24rpx;padding:28rpx 0}

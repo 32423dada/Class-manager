@@ -1,0 +1,13 @@
+page{background:#F5F6F8}
+.page{min-height:100vh;padding:10rpx 30rpx 0;background:#F5F6F8}
+.section{margin-bottom:36rpx}
+.sec-title{font-size:32rpx;font-weight:700;color:#222;margin:16rpx 0 22rpx}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18rpx}
+.chip{height:68rpx;line-height:68rpx;text-align:center;background:#F1F2F4;color:#333;
+      font-size:24rpx;border-radius:16rpx;border:1rpx solid transparent;overflow:hidden}
+.chip.on{background:#fff;border-color:#3B7DF6;color:#3B7DF6;font-weight:600}
+.footer-space{height:170rpx}
+.footer{position:fixed;left:0;right:0;bottom:0;background:#F5F6F8;
+        padding:16rpx 30rpx calc(16rpx + env(safe-area-inset-bottom))}
+.done-btn{height:92rpx;line-height:92rpx;background:#2F7CF6;color:#fff;
+          font-size:32rpx;font-weight:600;border-radius:46rpx}

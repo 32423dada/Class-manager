@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="banner">{{banner}}</view>
+
+  <view class="title">输入您的信息</view>
+  <view class="sub">{{subText}}</view>
+
+  <view class="form">
+    <view class="field">
+      <text class="label">学生姓名</text>
+      <input class="value" placeholder="请填写学生姓名" value="{{name}}" bindinput="onName"/>
+      <text class="hint">多个小孩(双胞胎)?</text>
+    </view>
+
+    <view wx:if="{{isParent}}" class="field">
+      <text class="label">关系</text>
+      <picker class="picker" mode="selector" range="{{relations}}" bindchange="onRelation">
+        <view class="picker-text {{relation?'':'placeholder'}}">{{relation || '请选择关系'}}</view>
+      </picker>
+      <text class="chevron">›</text>
+    </view>
+
+    <view class="field">
+      <text class="label">手机号码</text>
+      <input class="value" type="number" maxlength="11" placeholder="请填写手机号码"
+             value="{{phone}}" bindinput="onPhone"/>
+    </view>
+
+    <view class="field last">
+      <text class="label">所在学校</text>
+      <picker mode="selector" range="{{schools}}" bindchange="onSchool" class="picker">
+        <view class="picker-text {{school?'':'placeholder'}}">{{school || '选择学校(非必填)'}}</view>
+      </picker>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <button class="primary {{agreed?'':'disabled'}}" bindtap="save">保存身份信息</button>
+
+  <view class="agree" bindtap="toggleAgree">
+    <view class="box {{agreed?'checked':''}}">{{agreed?'✓':''}}</view>
+    <text>我已阅读并同意</text>
+    <text class="link" catchtap="openPrivacy">《用户隐私协议》</text>
+  </view>
+
+  <view class="footer">
+    <text bindtap="openHelp">使用帮助</text>
+    <text class="sep">|</text>
+    <text bindtap="goHome">回到主页</text>
+  </view>
+</view>

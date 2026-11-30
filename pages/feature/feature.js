@@ -62,8 +62,25 @@ const config = {
     ['缴费记录', '查看登记与统计', '💳']
   ]
 };
+// 首页入口只带 name，这里把中文名映射回模块 id
+const NAME_TO_ID = {
+  '普通作业': 'homework', '打卡': 'checkin', '发成绩': 'score', '测验': 'exam',
+  '成绩分析': 'score', '签到': 'checkin', '快速登记': 'survey', '填表统计': 'survey',
+  '收退款': 'payment', '通知': 'notice', '接龙': 'survey', '家长签': 'survey',
+  '展开更多': 'toolbox', '作业反馈统计': 'homework', '学生表现记录': 'flower',
+  '班级通知': 'notice', '班级相册': 'drive'
+};
+// 各模块「发布/创建」跳发布页时使用的 type
+const PUBLISH_TYPE = {
+  homework: 'homework',
+  notice: 'notice',
+  checkin: 'checkin',
+  survey: 'survey',
+  score: 'score'
+};
 Page({
   data: {
+    id: 'homework',
     name: '',
     desc: '',
     icon: '📚',
@@ -72,9 +89,10 @@ Page({
     recentDesc: '创建内容后，最近记录会显示在这里。'
   },
   onLoad(o) {
-    const id = o.id || 'homework';
+    const id = o.id || NAME_TO_ID[decodeURIComponent(o.name || '')] || 'homework';
     const f = features.find(x => x.id === id) || features[0];
     this.setData({
+      id,
       name: decodeURIComponent(o.name || f.name),
       desc: f.desc,
       icon: f.icon,
@@ -91,7 +109,7 @@ Page({
     const label = e.currentTarget.dataset.label;
     if (label.indexOf('发布') >= 0 || label.indexOf('创建') >= 0 || label.indexOf('发起') >= 0 || label.indexOf('录入') >= 0 || label.indexOf('上传') >= 0 || label.indexOf('奖励学生') >= 0) {
       wx.navigateTo({
-        url: '/pages/publish/publish?type=homework'
+        url: '/pages/publish/publish?type=' + (PUBLISH_TYPE[this.data.id] || 'homework')
       });
       return
     }

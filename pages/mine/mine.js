@@ -1,5 +1,7 @@
-Page({
- data:{topHeight:20,roleLabel:'老师',items:[
+const {getNav}=require('../../utils/nav');
+const {label}=require('../../utils/identity-label');
+
+const TEACHER_ITEMS=[
  {name:'我的打印订单',icon:'▤',color:'blue'},
  {name:'帮助与客服',icon:'?',color:'mint'},
  {name:'推荐给其他老师',icon:'➤',color:'orange'},
@@ -8,15 +10,46 @@ Page({
  {name:'清除缓存',icon:'▥',color:'mint'},
  {name:'打开作业反馈提醒',icon:'!',color:'orange'},
  {name:'教育部备案公示',icon:'✦',color:'mint'}
- ]},
- onLoad(){const i=wx.getSystemInfoSync();this.setData({topHeight:i.statusBarHeight||20});},
- onShow(){const u=getApp().globalData.user||{};this.setData({roleLabel:u.role==='教师'?'老师':(u.role||'老师')});},
+];
+
+const STUDENT_ITEMS=[
+ {name:'我的积分',icon:'★',color:'orange',dot:true},
+ {name:'帮助与客服',icon:'?',color:'mint'},
+ {name:'推荐给其他老师',icon:'➤',color:'orange'},
+ {name:'添加到我的小程序',icon:'∞',color:'yellow'},
+ {name:'清除缓存',icon:'▥',color:'mint'},
+ {name:'打开作业提醒',icon:'!',color:'orange'}
+];
+
+const COMMITTEE_ITEMS=[
+ {name:'我的积分',icon:'★',color:'orange',dot:true}
+].concat(TEACHER_ITEMS);
+
+Page({
+ data:{topHeight:20,roleLabel:'老师',displayName:'老师',isStudent:false,items:TEACHER_ITEMS,version:'0.6.0'},
+ onLoad(){const {statusBarHeight}=getNav();this.setData({topHeight:statusBarHeight});},
+ onShow(){
+   const u=getApp().globalData.user||{};
+   const isStudent=u.role==='家长/学生';
+   const isCommittee=u.role==='班委/家委';
+   const teacherLabel=u.role==='教师'?'老师':(u.role||'老师');
+   this.setData({
+     isStudent,
+     roleLabel:teacherLabel,
+     displayName:label(u)||teacherLabel,
+     items:isStudent?STUDENT_ITEMS:(isCommittee?COMMITTEE_ITEMS:TEACHER_ITEMS)
+   });
+ },
  openProfile(){wx.navigateTo({url:'/pages/personal/personal'});},
  openMenu(e){const n=e.currentTarget.dataset.name;
  if(n==='回收站'){wx.navigateTo({url:'/pages/recycle/recycle'});return;}
  if(n==='帮助与客服'){wx.navigateTo({url:'/pages/help/help'});return;}
  if(n==='清除缓存'){wx.showModal({title:'清除缓存',content:'确定清除本地临时缓存吗？',success:r=>{if(r.confirm)wx.showToast({title:'缓存已清理',icon:'success'});}});return;}
  if(n==='我的打印订单'){wx.showToast({title:'打印订单页面可在后续扩展',icon:'none'});return;}
+ if(n==='设置'){wx.navigateTo({url:'/pages/settings/settings'});return;}
+ if(n==='打开作业反馈提醒'||n==='打开作业提醒'){wx.navigateTo({url:'/pages/reminder-settings/reminder-settings'});return;}
+ if(n==='推荐给其他老师'){wx.showToast({title:'请点击右上角分享给同事',icon:'none'});return;}
+ if(n==='我的积分'){wx.showToast({title:'积分明细待接入',icon:'none'});return;}
  wx.showToast({title:n+'功能待接入',icon:'none'});
  }
 });

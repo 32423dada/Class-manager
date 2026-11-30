@@ -1,11 +1,46 @@
 <view class="class-page">
   <view class="top-space" style="height:{{topHeight}}px"></view>
-  <view class="role-line"><view class="role-pill">老师</view><view class="top-tools"><text class="dots">•••</text><text class="circle">◎</text></view></view>
-  <view class="action-cards">
-    <view class="action-card create" bindtap="openCreateJoin"><view class="hint">我是老师、代课老师</view><view class="action-content"><view class="class-icon">✚</view><view class="action-text">创建班级<br/>加入班级</view></view></view>
-    <view class="action-card school" bindtap="chooseSchoolRole"><view class="hint purple">我是校长/年级主任...</view><view class="action-content"><view class="school-icon">♟</view><view class="action-text">学校版</view></view></view>
+
+  <view class="role-line">
+    <view class="identity-chip" bindtap="openProfile">
+      <text class="chip-name">{{identityLabel}}</text>
+      <view class="chip-badge">☺</view>
+    </view>
+    <view class="add-btn" style="margin-right:{{capsuleWidth}}px" bindtap="openCreateJoin">＋</view>
   </view>
-  <view class="empty-class"><view class="empty-illustration"><view class="paper"><view></view><view></view><view></view></view><view class="tray"><view></view></view><view class="plant left">♠</view><view class="plant right">♠</view></view><text>还没有创建班级</text></view>
+
+  <block wx:if="{{joined}}">
+    <!-- 老师/班委：仍保留创建、加入、学校版入口 -->
+    <view wx:if="{{showCreateCards}}" class="action-cards">
+      <view class="action-card create" bindtap="openCreateJoin"><view class="hint">我是老师、代课老师</view><view class="action-content"><view class="class-icon">✚</view><view class="action-text">创建班级<br/>加入班级</view></view></view>
+      <view class="action-card school" bindtap="chooseSchoolRole"><view class="hint purple">我是校长/年级主任...</view><view class="action-content"><view class="school-icon">♟</view><view class="action-text">学校版</view></view></view>
+    </view>
+
+    <view class="class-card" bindtap="openClass">
+      <text class="class-name">{{joined.name}}</text>
+      <text wx:if="{{showMgr}}" class="class-mgr" catchtap="openClassMgr">班级管理 ›</text>
+      <text class="class-chevron">›</text>
+    </view>
+
+    <view class="tools-card">
+      <view wx:if="{{!collapsed}}" class="tools-grid">
+        <view class="tool" wx:for="{{tools}}" wx:key="key" data-name="{{item.name}}" bindtap="openTool">
+          <view class="tool-icon">{{item.icon}}</view>
+          <text class="tool-name">{{item.name}}</text>
+        </view>
+      </view>
+      <view class="collapse" bindtap="toggleTools">{{collapsed ? '▼ 展开' : '▲ 收起'}}</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="action-cards">
+      <view class="action-card create" bindtap="openCreateJoin"><view class="hint">我是老师、代课老师</view><view class="action-content"><view class="class-icon">✚</view><view class="action-text">创建班级<br/>加入班级</view></view></view>
+      <view class="action-card school" bindtap="chooseSchoolRole"><view class="hint purple">我是校长/年级主任...</view><view class="action-content"><view class="school-icon">♟</view><view class="action-text">学校版</view></view></view>
+    </view>
+    <view class="empty-class"><view class="empty-illustration"><view class="paper"><view></view><view></view><view></view></view><view class="tray"><view></view></view><view class="plant left">♠</view><view class="plant right">♠</view></view><text>还没有创建班级</text></view>
+  </block>
+
   <view wx:if="{{sheet}}" class="mask" bindtap="closeSheet">
     <view class="sheet" catchtap="stop">
       <view class="sheet-head"><text bindtap="closeSheet">取消</text><text>{{sheetTitle}}</text><text></text></view>

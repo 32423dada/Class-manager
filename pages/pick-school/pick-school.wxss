@@ -1,0 +1,23 @@
+page{background:#fff}
+.page{min-height:100vh;padding:0 0 220rpx;background:#fff}
+.search{display:flex;align-items:center;gap:12rpx;margin:20rpx 30rpx;background:#F5F6F8;
+        border-radius:16rpx;padding:0 22rpx;height:76rpx}
+.search-icon{color:#B4BAC4;font-size:30rpx}
+.search input{flex:1;font-size:26rpx;height:76rpx}
+.near{display:flex;align-items:center;justify-content:space-between;padding:10rpx 30rpx 18rpx}
+.near-title{font-size:24rpx;color:#9AA3AF}
+.city{font-size:22rpx;color:#9AA3AF}
+.list{padding:0 30rpx}
+.school{display:flex;align-items:flex-start;gap:16rpx;padding:24rpx 0;border-bottom:1rpx solid #F2F4F7}
+.s-main{flex:1;min-width:0}
+.s-name{font-size:28rpx;color:#222}
+.s-addr{font-size:21rpx;color:#9AA3AF;margin-top:8rpx;line-height:1.5;
+        overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.check{width:40rpx;height:40rpx;border-radius:50%;border:2rpx solid #DDE2E9;color:#fff;
+       font-size:22rpx;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.check.on{background:#2F7CF6;border-color:#2F7CF6}
+.empty{text-align:center;color:#9AA3AF;font-size:24rpx;padding:60rpx 0}
+.skip{text-align:center;color:#2F7CF6;font-size:24rpx;padding:36rpx 0}
+.footer{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:20rpx 30rpx calc(24rpx + env(safe-area-inset-bottom))}
+.next{height:88rpx;line-height:88rpx;background:#2F7CF6;color:#fff;font-size:30rpx;font-weight:600;border-radius:44rpx}
+.next.disabled{background:#DCE4EE;color:#fff}

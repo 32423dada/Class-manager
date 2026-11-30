@@ -1,6 +1,13 @@
 {
   "pages": [
     "pages/identity/identity",
+    "pages/teach-range/teach-range",
+    "pages/join-class/join-class",
+    "pages/join-role/join-role",
+    "pages/join-info/join-info",
+    "pages/create-class/create-class",
+    "pages/pick-school/pick-school",
+    "pages/create-class-form/create-class-form",
     "pages/home/home",
     "pages/class/class",
     "pages/discover/discover",

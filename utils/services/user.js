@@ -12,6 +12,7 @@ function normalize(raw) {
     role: raw.role,
     school: raw.school || DEFAULT_ACCOUNT.school,
     className: raw.className || DEFAULT_ACCOUNT.className,
+    relation: raw.relation || '',
     createTime: raw.createTime || 0
   };
 }

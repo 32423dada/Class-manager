@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="search">
+    <text class="search-icon">⌕</text>
+    <input placeholder="请输入学校名称" value="{{keyword}}" bindinput="onInput"/>
+  </view>
+
+  <view class="near">
+    <text class="near-title">附近的学校</text>
+    <text class="city">◎ {{city}}</text>
+  </view>
+
+  <view class="list">
+    <view class="school" wx:for="{{shown}}" wx:key="id" data-id="{{item.id}}" bindtap="pick">
+      <view class="s-main">
+        <view class="s-name">{{item.name}}</view>
+        <view class="s-addr">{{item.addr}}</view>
+      </view>
+      <view class="check {{selectedId===item.id?'on':''}}">{{selectedId===item.id?'✓':''}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{shown.length===0}}" class="empty">没有找到相关学校</view>
+
+  <view class="skip" bindtap="skip">没有找到学校，继续下一步 ›</view>
+
+  <view class="footer">
+    <button class="next {{selectedId?'':'disabled'}}" bindtap="next">下一步</button>
+  </view>
+</view>

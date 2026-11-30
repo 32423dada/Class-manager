@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="steps">
+    <view class="step on"><view class="dot">1</view><text>查找班级</text></view>
+    <text class="step-arrow">›</text>
+    <view class="step"><view class="dot">2</view><text>完善信息</text></view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <view class="card-title">查找并加入班级</view>
+      <text class="card-link" bindtap="createClass">我是老师，创建班级</text>
+    </view>
+    <view class="card-sub">请输入班级口令或老师手机号</view>
+
+    <view class="seg">
+      <view class="seg-item {{tab==='code'?'on':''}}" data-tab="code" bindtap="switchTab">班级口令</view>
+      <view class="seg-item {{tab==='phone'?'on':''}}" data-tab="phone" bindtap="switchTab">老师手机号</view>
+    </view>
+
+    <input class="input" value="{{keyword}}" bindinput="onInput"
+           type="{{tab==='phone'?'number':'text'}}"
+           placeholder="{{tab==='code'?'请输入班级口令':'请输入老师手机号'}}"/>
+
+    <view class="tip-link" bindtap="noCode">不知道班级口令？</view>
+    <button class="primary" bindtap="search">查找班级</button>
+  </view>
+
+  <view class="result" wx:if="{{result}}">
+    <view class="r-main">
+      <view class="r-name">{{result.name}}</view>
+      <view class="r-meta">管理员：{{result.owner}}</view>
+      <view class="r-meta">创建日期：{{result.dateText}}</view>
+    </view>
+    <button class="join-btn" bindtap="join">加入</button>
+  </view>
+
+  <view class="footer"><text bindtap="openHelp">帮助与客服</text></view>
+</view>

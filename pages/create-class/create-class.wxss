@@ -1,0 +1,17 @@
+page{background:#F5F6F8}
+.page{min-height:100vh;padding:6rpx 30rpx 0;background:#F5F6F8}
+.section{margin-bottom:30rpx}
+.sec-title{font-size:30rpx;font-weight:700;color:#222;margin:16rpx 0 18rpx}
+.sec-hint{font-size:22rpx;color:#9AA3AF;font-weight:400}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16rpx}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14rpx}
+.chip{height:64rpx;line-height:64rpx;text-align:center;background:#F1F2F4;color:#333;
+      font-size:23rpx;border-radius:16rpx;border:1rpx solid transparent;overflow:hidden}
+.chip.on{background:#fff;border-color:#3B7DF6;color:#3B7DF6;font-weight:600}
+.footer-space{height:180rpx}
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;
+            justify-content:space-between;padding:16rpx 30rpx calc(20rpx + env(safe-area-inset-bottom));
+            background:#fff;box-shadow:0 -4rpx 20rpx rgba(31,45,61,.05)}
+.picked{font-size:24rpx;color:#6B7280}
+.done-btn{width:300rpx;height:80rpx;line-height:80rpx;background:#2F7CF6;color:#fff;
+          font-size:28rpx;font-weight:600;border-radius:40rpx;margin:0}

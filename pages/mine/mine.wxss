@@ -16,3 +16,7 @@ page{background:#F6F7F9}
 .round-icon.purple{background:linear-gradient(135deg,#D4C7F0,#9982C8)}
 .arrow{margin-left:auto;color:#999;font-size:56rpx;font-weight:300}
 .settings-card{margin-top:0}
+.menu-card.first{margin-top:-65rpx}
+.red-dot{width:12rpx;height:12rpx;border-radius:50%;background:#FF4D4F;margin-left:auto;margin-right:8rpx}
+.menu-row .arrow{margin-left:0}
+.version{text-align:center;font-size:22rpx;color:#B4BAC4;padding:14rpx 0 30rpx}
