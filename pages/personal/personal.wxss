@@ -1,10 +1,108 @@
-page{background:#F6F6F6}
-.page{min-height:100vh;padding:28rpx 28rpx 60rpx;box-sizing:border-box;background:#F6F6F6}
-.group{background:#fff;border-radius:22rpx;overflow:hidden;box-shadow:0 7rpx 18rpx rgba(0,0,0,.035)}
-.first{margin-bottom:28rpx}.second{margin-bottom:55rpx}
-.row{height:120rpx;padding:0 38rpx;display:flex;align-items:center;justify-content:space-between;border-bottom:1rpx solid #F1F1F1;font-size:29rpx;color:#333}
-.row:last-child{border-bottom:0}
-.arrow{font-size:48rpx;color:#333;font-weight:300}
-.page button{height:88rpx;line-height:88rpx;border-radius:17rpx;margin:0 0 27rpx;font-size:26rpx}
-.primary{background:#258CF0;color:#fff}
-.plain{background:#fff;color:#444;border:1rpx solid #E8E8E8}
+page { background: #F5F5F5; }
+
+.ps {
+  min-height: 100vh;
+  background: #F5F5F5;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 信息卡 ===== */
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 0 28rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 108rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F2F4F8;
+  box-sizing: border-box;
+}
+.row:last-child { border-bottom: none; }
+.row.static { border-bottom: none; }
+
+.label {
+  font-size: 30rpx;
+  color: #1F2A3D;
+  flex-shrink: 0;
+}
+
+.v-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #6F7B8D;
+  text-align: right;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 380rpx;
+}
+.value.ph { color: #B4BAC4; }
+
+.chev {
+  color: #C4CCD9;
+  font-size: 38rpx;
+  line-height: 1;
+  margin-left: 10rpx;
+}
+
+.dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #F04438;
+  margin-left: 10rpx;
+  flex-shrink: 0;
+}
+
+.sw { transform: scale(.9); }
+
+/* ===== 身份按钮 ===== */
+.actions {
+  margin-top: 120rpx;
+}
+
+.btn-primary {
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  border-radius: 48rpx;
+  background: #428AF6;
+  color: #fff;
+  font-size: 31rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 20rpx rgba(66, 138, 246, .25);
+}
+
+.btn-danger {
+  margin-top: 24rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  border-radius: 48rpx;
+  background: #F5736F;
+  color: #fff;
+  font-size: 31rpx;
+  font-weight: 600;
+}
+
+/* ===== 隐私 ===== */
+.policy {
+  margin-top: 60rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #9AA3B2;
+  padding-bottom: 40rpx;
+}

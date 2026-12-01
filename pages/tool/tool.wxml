@@ -1,0 +1,83 @@
+<view class="tool">
+
+  <view class="tip">{{conf.tip}}</view>
+
+  <!-- ===== 上传区 ===== -->
+  <view class="upload" bindtap="chooseImage">
+    <block wx:if="{{image}}">
+      <image class="shot" src="{{image}}" mode="aspectFill" />
+      <view class="reshoot">重新选择</view>
+    </block>
+    <block wx:else>
+      <view class="plus">＋</view>
+      <view class="upload-text">拍照 / 从相册选择</view>
+    </block>
+  </view>
+
+  <view wx:if="{{ocrTip}}" class="ocr-tip">{{ocrTip}}</view>
+
+  <!-- ===== 口算：使用建议 ===== -->
+  <view wx:if="{{type === 'calc'}}" class="guide">
+    <view class="guide-title">三种输入方式</view>
+    <view class="guide-line">· 拍照：配置 OCR 后自动识别填入</view>
+    <view class="guide-line">· 粘贴：微信长按图片「提取文字」→ 复制 → 粘贴</view>
+    <view class="guide-line">· 手写：每行一条，直接输入</view>
+  </view>
+
+  <!-- ===== 口算：识别内容可编辑 + 检查结果 ===== -->
+  <block wx:if="{{type === 'calc'}}">
+
+    <view class="editor">
+      <view class="card-head">
+        <text class="card-title">识别内容</text>
+        <view class="head-actions">
+          <text class="sample-btn" bindtap="tidy">整理</text>
+          <text class="sample-btn" bindtap="pasteText">粘贴</text>
+          <text class="sample-btn" bindtap="fillSample">示例</text>
+        </view>
+      </view>
+
+      <textarea
+        class="calc-input"
+        value="{{text}}"
+        bindinput="onText"
+        placeholder="三种方式任选：&#10;· 拍照后自动填入&#10;· 点「粘贴」从剪贴板提取&#10;· 直接手写，每行一条"
+        placeholder-class="ph"
+        maxlength="2000"
+      />
+
+      <view class="editor-tip">识别不准可以直接改；电子题目建议用「粘贴」，不依赖识别服务。</view>
+    </view>
+
+    <view class="run-btn" bindtap="run">{{loading ? '识别中…' : conf.action}}</view>
+
+    <view class="result" wx:if="{{stats}}">
+      <view class="result-title">检查结果</view>
+
+      <view class="stats">
+        共 {{stats.total}} 题 · 正确 {{stats.right}} · 错误 {{stats.wrong}}<text wx:if="{{stats.computed}}"> · 计算 {{stats.computed}}</text><text wx:if="{{stats.invalid}}"> · 无效 {{stats.invalid}}</text>
+      </view>
+
+      <view
+        class="line {{item.computed ? 'calc' : (item.ok ? 'ok' : (item.error ? 'warn' : 'bad'))}}"
+        wx:for="{{results}}"
+        wx:key="raw"
+      >{{item.display}}</view>
+    </view>
+
+  </block>
+
+  <!-- ===== 识字 / 翻译 ===== -->
+  <block wx:else>
+
+    <view class="run-btn" bindtap="run">{{loading ? '识别中…' : conf.action}}</view>
+
+    <view class="result" wx:if="{{lines.length}}">
+      <view class="result-title">识别结果</view>
+      <view class="line" wx:for="{{lines}}" wx:key="*this">{{item}}</view>
+      <view class="result-tip" wx:if="{{type === 'trans'}}">翻译能力待接入，以上为识别出的原文。</view>
+    </view>
+
+  </block>
+
+</view>

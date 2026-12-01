@@ -1,14 +1,47 @@
-<view class="page">
-  <view class="group first">
-    <view class="row" bindtap="open" data-page="profile-detail"><text>个人信息</text><text class="arrow">›</text></view>
-    <view class="row" bindtap="open" data-page="account-management"><text>账户管理</text><text class="arrow">›</text></view>
+<view class="ps">
+
+  <!-- ===== 信息卡 ===== -->
+  <view class="card">
+
+    <view class="row" bindtap="editName">
+      <text class="label">姓名</text>
+      <view class="v-wrap">
+        <text class="value {{name ? '' : 'ph'}}">{{name || '请填写姓名'}}</text>
+        <text class="chev">›</text>
+      </view>
+    </view>
+
+    <view class="row" bindtap="editPhone">
+      <text class="label">手机号</text>
+      <view class="v-wrap">
+        <text class="value {{phone ? '' : 'ph'}}">{{phone || '请填写手机号'}}</text>
+        <text class="chev">›</text>
+      </view>
+    </view>
+
+    <view class="row" bindtap="editSchool">
+      <text class="label">所在学校</text>
+      <view class="v-wrap">
+        <text class="value {{school ? '' : 'ph'}}">{{school || '请选择学校'}}</text>
+        <text wx:if="{{!school}}" class="dot"></text>
+        <text class="chev">›</text>
+      </view>
+    </view>
+
+    <view class="row static">
+      <text class="label">手机号对家长可见</text>
+      <switch class="sw" checked="{{phoneVisible}}" color="#428AF6" bindchange="onVisible" />
+    </view>
+
   </view>
-  <view class="group second">
-    <view class="row" bindtap="open" data-page="wechat-auth"><text>微信授权设置</text><text class="arrow">›</text></view>
-    <view class="row" bindtap="open" data-page="reminder-settings"><text>消息提醒设置</text><text class="arrow">›</text></view>
-    <view class="row" bindtap="open" data-page="visibility-settings"><text>他人可见性及可批改设置</text><text class="arrow">›</text></view>
+
+  <!-- ===== 身份操作 ===== -->
+  <view class="actions">
+    <view class="btn-primary" bindtap="switchIdentity">切换(添加)身份</view>
+    <view class="btn-danger" bindtap="deleteIdentity">删除该身份</view>
   </view>
-  <button class="primary" bindtap="switchIdentity">切换(添加)身份</button>
-  <button class="plain" bindtap="exitMini">退出小程序(修复白屏)</button>
-  <button class="plain" bindtap="switchPlayer">切换播放器</button>
+
+  <!-- ===== 隐私 ===== -->
+  <view class="policy" bindtap="policy">《隐私保护指引》</view>
+
 </view>

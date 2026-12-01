@@ -1,0 +1,200 @@
+page { background: #F5F7FB; }
+
+.tool {
+  min-height: 100vh;
+  background: #F5F7FB;
+  padding: 28rpx 24rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.tip {
+  font-size: 26rpx;
+  color: #8A94A6;
+  padding: 0 8rpx 24rpx;
+  line-height: 1.6;
+}
+
+/* ===== 上传区 ===== */
+.upload {
+  position: relative;
+  background: #fff;
+  border: 2rpx dashed #D8DEE8;
+  border-radius: 20rpx;
+  height: 420rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.shot {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.reshoot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64rpx;
+  line-height: 64rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #fff;
+  background: rgba(0, 0, 0, .45);
+}
+
+.plus {
+  font-size: 84rpx;
+  color: #C4CCD9;
+  line-height: 1;
+  font-weight: 200;
+}
+
+.upload-text {
+  margin-top: 18rpx;
+  font-size: 26rpx;
+  color: #9AA3B2;
+}
+
+/* ===== 操作按钮 ===== */
+.run-btn {
+  margin-top: 32rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border-radius: 46rpx;
+  background: #428AF6;
+  color: #fff;
+  font-size: 31rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 20rpx rgba(66, 138, 246, .25);
+}
+.run-btn.dis {
+  background: #A9C3F2;
+  box-shadow: none;
+}
+
+/* ===== 结果 ===== */
+.result {
+  margin-top: 32rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 18rpx rgba(31, 55, 90, .04);
+}
+
+.result-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2A3D;
+  margin-bottom: 18rpx;
+}
+
+.line {
+  font-size: 26rpx;
+  color: #33405A;
+  line-height: 2;
+}
+
+.result-tip {
+  margin-top: 20rpx;
+  font-size: 21rpx;
+  color: #B4BAC4;
+  line-height: 1.6;
+}
+
+/* ===== 口算：识别内容编辑 ===== */
+.editor {
+  margin-top: 24rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 18rpx rgba(31, 55, 90, .04);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2A3D;
+}
+.sample-btn {
+  font-size: 24rpx;
+  color: #428AF6;
+  padding: 6rpx 0 6rpx 20rpx;
+}
+
+.head-actions {
+  display: flex;
+  align-items: center;
+}
+
+.calc-input {
+  width: 100%;
+  height: 220rpx;
+  background: #F7F8FA;
+  border-radius: 14rpx;
+  padding: 18rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  color: #202A3A;
+  line-height: 1.7;
+}
+.ph { color: #B4BAC4; }
+
+.editor-tip {
+  margin-top: 14rpx;
+  font-size: 21rpx;
+  color: #B4BAC4;
+  line-height: 1.6;
+}
+
+/* ===== 检查结果 ===== */
+.stats {
+  font-size: 24rpx;
+  color: #6F7B8D;
+  margin-bottom: 14rpx;
+}
+.line.ok { color: #2E9E6B; }
+.line.bad { color: #E85555; }
+.line.warn { color: #B0B5BF; }
+.line.calc { color: #428AF6; }
+
+/* ===== OCR 不可用提示 ===== */
+.ocr-tip {
+  margin-top: 20rpx;
+  font-size: 22rpx;
+  color: #E08A2E;
+  background: #FFF7EC;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  line-height: 1.6;
+}
+
+/* ===== 使用建议 ===== */
+.guide {
+  margin-top: 20rpx;
+  background: #EEF4FF;
+  border-radius: 12rpx;
+  padding: 20rpx 22rpx;
+}
+.guide-title {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #2B6BD6;
+  margin-bottom: 8rpx;
+}
+.guide-line {
+  font-size: 22rpx;
+  color: #4A6FA5;
+  line-height: 1.8;
+}

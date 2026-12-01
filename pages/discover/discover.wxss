@@ -1,29 +1,65 @@
-page{background:#F5F6F8}
-.discover-page{min-height:100vh;padding:8rpx 28rpx 40rpx;background:#F5F6F8}
-.section-title{font-size:28rpx;font-weight:700;color:#222;margin:28rpx 4rpx 16rpx}
-.card{background:#fff;border-radius:26rpx;padding:0 26rpx}
+page { background: #F5F7FB; }
 
-/* 服务 */
-.svc{display:flex;align-items:center;gap:22rpx;height:140rpx;border-bottom:1rpx solid #F2F4F7}
-.svc:last-child{border-bottom:0}
-.svc-icon{width:76rpx;height:76rpx;border-radius:22rpx;display:flex;align-items:center;
-          justify-content:center;font-size:34rpx;font-weight:700}
-.svc-icon.orange{background:#FFF0E6;color:#F08A3C}
-.svc-main{flex:1}
-.svc-line{display:flex;align-items:center;gap:12rpx}
-.svc-name{font-size:29rpx;color:#222;font-weight:600}
-.svc-badge{background:#FF5A5F;color:#fff;font-size:18rpx;padding:2rpx 10rpx;border-radius:10rpx}
-.svc-sub{font-size:22rpx;color:#9AA3AF;margin-top:6rpx}
-.arrow{color:#C9D0DA;font-size:34rpx}
+.discover-page {
+  min-height: 100vh;
+  background: #F5F7FB;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
 
-/* 工具箱 */
-.tools{display:grid;grid-template-columns:1fr 1fr;column-gap:18rpx;padding:20rpx 26rpx}
-.tool{display:flex;align-items:center;gap:16rpx;padding:18rpx 0}
-.tool-icon{width:72rpx;height:72rpx;border-radius:20rpx;display:flex;align-items:center;
-           justify-content:center;font-size:30rpx;font-weight:600;flex-shrink:0}
-.tool-icon.teal{background:#E5F7F4;color:#2BB3A3}
-.tool-icon.purple{background:#F1ECFF;color:#8B6BE8}
-.tool-icon.orange{background:#FFF0E6;color:#F08A3C}
-.tool-main{flex:1;min-width:0}
-.tool-name{font-size:26rpx;color:#222}
-.tool-sub{font-size:20rpx;color:#9AA3AF;margin-top:6rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 0 28rpx;
+  box-shadow: 0 4rpx 18rpx rgba(31, 55, 90, .03);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  min-height: 132rpx;
+  border-bottom: 1rpx solid #F2F4F8;
+}
+.item:last-child { border-bottom: none; }
+
+.ico {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.ico.red {
+  color: #EB5B5B;
+  background: #FFF0F0;
+  border: 2rpx solid #FFD2D2;
+}
+.ico.orange {
+  color: #E8A33A;
+  background: #FFF6E8;
+  border: 2rpx solid #FFE0B8;
+}
+.ico.purple {
+  color: #7A5AF8;
+  background: #F3EEFF;
+  border: 2rpx solid #DDD2FF;
+}
+
+.name {
+  flex: 1;
+  font-size: 32rpx;
+  color: #1F2A3D;
+}
+
+.arrow {
+  color: #C4CCD9;
+  font-size: 40rpx;
+  line-height: 1;
+}

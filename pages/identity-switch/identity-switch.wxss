@@ -1,0 +1,96 @@
+page { background: #F5F5F5; }
+
+.is {
+  min-height: 100vh;
+  background: #F5F5F5;
+  padding: 32rpx 24rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.tip {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1F2A3D;
+  padding: 8rpx 8rpx 28rpx;
+}
+
+.list { display: block; }
+
+.id-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+  margin-bottom: 22rpx;
+  box-shadow: 0 4rpx 18rpx rgba(31, 55, 90, .04);
+}
+
+.avatar {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  background: #F4F7FC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.avatar.plus {
+  background: #EEF4FF;
+  color: #428AF6;
+  font-size: 40rpx;
+  font-weight: 300;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.name {
+  font-size: 32rpx;
+  color: #1F2A3D;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 340rpx;
+}
+
+.tag {
+  margin-left: 14rpx;
+  font-size: 21rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+.tag.teacher { color: #E08A2E; background: #FFF3E3; }
+.tag.parent { color: #428AF6; background: #EAF2FF; }
+.tag.committee { color: #7A5AF8; background: #F0EBFF; }
+.tag.admin { color: #2E9E6B; background: #E8F8F1; }
+
+.active-tag {
+  margin-left: 12rpx;
+  font-size: 20rpx;
+  color: #2E9E6B;
+  background: #E8F8F1;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.add-text { color: #4A5568; }
+
+.chev {
+  color: #C4CCD9;
+  font-size: 40rpx;
+  line-height: 1;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
