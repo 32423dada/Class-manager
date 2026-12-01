@@ -56,8 +56,13 @@ function smsRecognize(filePath) {
         resolve({ lines, source: 'serviceMarket' });
       },
       fail: err => {
-        const msg = (err && (err.errMsg || err.message)) || '识别失败';
-        reject(new Error(msg));
+        let msg = '识别失败';
+        try {
+          if (err && err.errMsg) msg = err.errMsg;
+          else if (typeof err === 'string') msg = err;
+          else msg = JSON.stringify(err);
+        } catch (e) { /* ignore */ }
+        reject(new Error('服务市场：' + msg));
       }
     });
   });

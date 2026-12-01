@@ -59,13 +59,15 @@ function readBase64(filePath) {
   });
 }
 
-// 图片太大（百度限制 4MB）先压一下
+// 百度要求 base64 后不超过 4MB，先压缩
+const MAX_BASE64 = 4 * 1024 * 1024;
+
 function compress(filePath) {
   return new Promise(resolve => {
     if (!wx.compressImage) return resolve(filePath);
     wx.compressImage({
       src: filePath,
-      quality: 80,
+      quality: 70,
       success: r => resolve(r.tempFilePath || filePath),
       fail: () => resolve(filePath)
     });
@@ -81,7 +83,12 @@ function recognize(filePath) {
 
   return compress(filePath)
     .then(p => readBase64(p))
-    .then(base64 => getToken().then(token => ({ base64, token })))
+    .then(base64 => {
+      if (base64.length > MAX_BASE64) {
+        throw new Error('图片太大，请换一张或裁剪后再试');
+      }
+      return getToken().then(token => ({ base64, token }));
+    })
     .then(({ base64, token }) => new Promise((resolve, reject) => {
       wx.request({
         url: OCR_URL + '?access_token=' + token,
@@ -103,4 +110,4 @@ function recognize(filePath) {
     }));
 }
 
-module.exports = { configured, recognize };
+module.exports = { configured, recognize, getToken, compress };

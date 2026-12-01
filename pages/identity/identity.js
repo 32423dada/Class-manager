@@ -37,5 +37,5 @@ Page({
   goHome(){wx.switchTab({url:'/pages/home/home'});},
   schoolVersion(){wx.showToast({title:'学校版入口暂未接入',icon:'none'});},
   introVideo(){wx.showToast({title:'介绍视频暂未接入',icon:'none'});},
-  learnMore(){wx.showToast({title:'介绍页面暂未接入',icon:'none'});}
+  learnMore(){wx.navigateTo({url:'/pages/help/help'});}
 });

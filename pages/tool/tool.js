@@ -1,6 +1,7 @@
 // pages/tool/tool.js 口算检查 / 拍照识字 / 拍照翻译
 const calc = require('../../utils/services/calc-check');
 const ocr = require('../../utils/services/ocr');
+const translate = require('../../utils/services/translate');
 
 const CONF = {
   calc: {
@@ -10,18 +11,15 @@ const CONF = {
     sample: '12+8=20\n35-7=28\n6×7=42\n48÷6=7'
   },
   ocr: {
-    title: '拍照识字',
-    tip: '拍下书本或作业，自动识别文字',
-    action: '重新识别'
+    title: '拍照识别获取文字'
   },
   trans: {
-    title: '拍照翻译',
-    tip: '拍下英文，自动识别文字',
-    action: '重新识别'
+    title: '拍照识别翻译文字'
   }
 };
 
 const OPERATOR_RE = /[+\-×÷*/＝=]/;
+const BLUE = '#1E7BF6';
 
 Page({
   data: {
@@ -32,6 +30,7 @@ Page({
     results: [],
     stats: null,
     lines: [],
+    pairs: [],
     loading: false,
     ocrTip: ''
   },
@@ -40,32 +39,85 @@ Page({
     const type = (q && CONF[q.type]) ? q.type : 'calc';
     this.setData({ type, conf: CONF[type] });
     wx.setNavigationBarTitle({ title: CONF[type].title });
+
+    // 识字 / 翻译用蓝色导航栏，和参考图一致
+    if (type !== 'calc') {
+      wx.setNavigationBarColor({
+        frontColor: '#ffffff',
+        backgroundColor: BLUE
+      });
+    }
   },
 
-  /* ===== 选图 → 自动识别 ===== */
-  chooseImage() {
+  // 通用选图
+  chooseImage(onPicked) {
     wx.chooseMedia({
       count: 1,
       mediaType: ['image'],
       sourceType: ['camera', 'album'],
       success: res => {
         const f = (res.tempFiles || [])[0];
-        if (!f) return;
-        this.setData({
-          image: f.tempFilePath,
-          results: [],
-          stats: null,
-          lines: [],
-          ocrTip: ''
-        });
-        this.doOcr(f.tempFilePath);
+        if (f) onPicked(f.tempFilePath);
       },
       fail: () => {}
     });
   },
 
-  /* ===== 调 OCR ===== */
-  doOcr(path) {
+  /* ================= 口算检查 ================= */
+  onText(e) {
+    this.setData({ text: e.detail.value });
+  },
+
+  pasteText() {
+    wx.getClipboardData({
+      success: res => {
+        const list = calc.extractEquations(res.data || '');
+        if (!list.length) {
+          return wx.showToast({ title: '剪贴板里没找到算式', icon: 'none' });
+        }
+        this.setData({ text: list.join('\n'), results: [], stats: null });
+      },
+      fail: () => wx.showToast({ title: '读取剪贴板失败', icon: 'none' })
+    });
+  },
+
+  tidy() {
+    const list = calc.extractEquations(this.data.text || '');
+    if (!list.length) {
+      return wx.showToast({ title: '没找到可整理的算式', icon: 'none' });
+    }
+    this.setData({ text: list.join('\n'), results: [], stats: null });
+  },
+
+  fillSample() {
+    this.setData({ text: this.data.conf.sample, results: [], stats: null });
+  },
+
+  runCalc() {
+    const t = (this.data.text || '').trim();
+    if (!t) {
+      return wx.showToast({ title: '请先拍照识别，或手动输入算式', icon: 'none' });
+    }
+    const { results, stats } = calc.checkText(t);
+    this.setData({ results, stats });
+  },
+
+  pickForCalc() {
+    this.chooseImage(path => {
+      this.setData({ image: path, results: [], stats: null });
+      this.doOcr(path, 'calc');
+    });
+  },
+
+  /* ================= 拍照识字 ================= */
+  pickForOcr() {
+    this.chooseImage(path => {
+      this.setData({ image: path, lines: [], ocrTip: '' });
+      this.doOcr(path, 'ocr');
+    });
+  },
+
+  doOcr(path, type) {
     if (!ocr.supported()) {
       this.setData({ ocrTip: '未配置识别服务，可先用「粘贴」或手动输入' });
       wx.showModal({
@@ -82,21 +134,15 @@ Page({
     ocr.recognize(path).then(res => {
       this.setData({ loading: false });
 
-      if (this.data.type === 'calc') {
-        // 只保留像算式的行
+      if (type === 'calc') {
         const eqs = res.lines.filter(l => OPERATOR_RE.test(l) && /\d/.test(l));
         const use = eqs.length ? eqs : res.lines.filter(l => /\d/.test(l));
         this.setData({ text: use.join('\n') });
-        wx.showToast({ title: '识别到 ' + use.length + ' 行', icon: 'none' });
       } else {
         this.setData({ lines: res.lines });
-        wx.showToast({ title: '识别到 ' + res.lines.length + ' 行', icon: 'none' });
       }
     }).catch(err => {
-      this.setData({
-        loading: false,
-        ocrTip: '识别失败：' + err.message + '，可改用「粘贴」或手动输入'
-      });
+      this.setData({ loading: false, ocrTip: '识别失败：' + err.message });
       wx.showModal({
         title: '识别失败',
         content: err.message,
@@ -106,56 +152,53 @@ Page({
     });
   },
 
-  /* ===== 口算 ===== */
-  onText(e) {
-    this.setData({ text: e.detail.value });
+  /* ================= 拍照翻译 ================= */
+  translateZh2En() {
+    this.pickForTrans('zh', 'en');
   },
 
-  // 从剪贴板粘贴，自动提取算式
-  pasteText() {
-    wx.getClipboardData({
-      success: res => {
-        const list = calc.extractEquations(res.data || '');
-        if (!list.length) {
-          return wx.showToast({ title: '剪贴板里没找到算式', icon: 'none' });
-        }
-        this.setData({ text: list.join('\n'), results: [], stats: null });
-        wx.showToast({ title: '已提取 ' + list.length + ' 条算式', icon: 'none' });
-      },
-      fail: () => wx.showToast({ title: '读取剪贴板失败', icon: 'none' })
+  translateEn2Zh() {
+    this.pickForTrans('en', 'zh');
+  },
+
+  pickForTrans(from, to) {
+    this.chooseImage(path => {
+      this.setData({ image: path, pairs: [], ocrTip: '', loading: true });
+
+      translate.translateImage(path, from, to).then(r => {
+        this.setData({ loading: false, pairs: r.pairs });
+      }).catch(err => {
+        this.setData({ loading: false, ocrTip: '翻译失败：' + err.message });
+        wx.showModal({
+          title: '翻译失败',
+          content: err.message,
+          showCancel: false,
+          confirmText: '知道了'
+        });
+      });
     });
   },
 
-  // 整理当前内容：去序号、统一符号、按行拆分
-  tidy() {
-    const list = calc.extractEquations(this.data.text || '');
-    if (!list.length) {
-      return wx.showToast({ title: '没找到可整理的算式', icon: 'none' });
-    }
-    this.setData({ text: list.join('\n'), results: [], stats: null });
-    wx.showToast({ title: '已整理 ' + list.length + ' 条', icon: 'none' });
-  },
-
-  fillSample() {
-    this.setData({ text: this.data.conf.sample, results: [], stats: null });
-  },
-
-  runCalc() {
-    const t = (this.data.text || '').trim();
-    if (!t) {
-      return wx.showToast({ title: '请先拍照识别，或手动输入算式', icon: 'none' });
-    }
-    const { results, stats } = calc.checkText(t);
-    this.setData({ results, stats });
-  },
-
-  /* ===== 统一入口 ===== */
+  /* ================= 公共 ================= */
   run() {
     if (this.data.type === 'calc') return this.runCalc();
+  },
 
-    if (!this.data.image) {
-      return wx.showToast({ title: '请先拍照或选择图片', icon: 'none' });
+  copyText() {
+    let s = '';
+    if (this.data.type === 'ocr') {
+      s = (this.data.lines || []).join('\n');
+    } else {
+      s = (this.data.pairs || []).map(p => p.src + '\n' + p.dst).join('\n\n');
     }
-    this.doOcr(this.data.image);
+    if (!s) return wx.showToast({ title: '没有可复制的内容', icon: 'none' });
+    wx.setClipboardData({
+      data: s,
+      success: () => wx.showToast({ title: '已复制', icon: 'success' })
+    });
+  },
+
+  contactService() {
+    wx.navigateTo({ url: '/pages/service/service' });
   }
 });

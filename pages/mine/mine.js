@@ -13,7 +13,6 @@ const TEACHER_ITEMS=[
 ];
 
 const STUDENT_ITEMS=[
- {name:'我的积分',icon:'★',color:'orange',dot:true},
  {name:'帮助与客服',icon:'?',color:'mint'},
  {name:'推荐给其他老师',icon:'➤',color:'orange'},
  {name:'添加到我的小程序',icon:'∞',color:'yellow'},
