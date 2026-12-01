@@ -1,0 +1,16 @@
+<view class="nd">
+
+  <view class="nd-label">{{conf.label}}</view>
+
+  <textarea
+    class="nd-input"
+    value="{{link}}"
+    bindinput="onInput"
+    placeholder="{{conf.placeholder}}"
+    placeholder-class="ph"
+    maxlength="1000"
+  />
+
+  <view class="nd-btn" bindtap="next">下一步</view>
+
+</view>

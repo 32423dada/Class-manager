@@ -1,0 +1,77 @@
+page { background: #F6F7F9; }
+
+.filing { min-height: 100vh; background: #F6F7F9; padding-bottom: 60rpx; }
+
+/* ===== 顶部浅蓝头 ===== */
+.hero {
+  background: #E3F2FF;
+  border-radius: 0 0 75rpx 75rpx;
+  padding: 44rpx 44rpx 96rpx;
+}
+.hero-label { font-size: 24rpx; color: #5E93D8; letter-spacing: 1rpx; }
+.hero-title { font-size: 56rpx; font-weight: 700; color: #11233C; margin-top: 10rpx; letter-spacing: 1rpx; }
+.hero-meta { display: flex; align-items: center; gap: 12rpx; margin-top: 22rpx; font-size: 25rpx; color: #2E9E6B; }
+.dot { width: 12rpx; height: 12rpx; border-radius: 50%; background: #2E9E6B; }
+
+/* ===== 卡片 ===== */
+.card {
+  background: #fff;
+  border-radius: 38rpx;
+  margin: 0 28rpx 24rpx;
+  overflow: hidden;
+  box-shadow: 0 6rpx 24rpx rgba(31, 55, 90, .035);
+}
+.card.pull { margin-top: -60rpx; }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 32rpx 16rpx;
+}
+.card-title { font-size: 32rpx; font-weight: 700; color: #1F2A3D; }
+
+.badge { font-size: 22rpx; padding: 7rpx 18rpx; border-radius: 20rpx; }
+.badge.green { color: #2E9E6B; background: #E8F8F1; }
+.badge.blue { color: #3478F6; background: #EEF4FF; }
+.badge.gray { color: #8A94A6; background: #F2F4F8; }
+
+/* ===== 信息行 ===== */
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28rpx;
+  padding: 22rpx 32rpx;
+  font-size: 27rpx;
+}
+.info-row + .info-row { border-top: 1rpx solid #F2F4F8; }
+
+.k { color: #8A94A6; flex-shrink: 0; }
+.v { color: #202A3A; text-align: right; }
+
+.tags { display: flex; gap: 16rpx; padding: 12rpx 32rpx 30rpx; }
+.tag { font-size: 22rpx; color: #3478F6; background: #EEF4FF; padding: 8rpx 20rpx; border-radius: 16rpx; }
+
+/* ===== 备案截图（静态） ===== */
+.shot { padding: 4rpx 32rpx 0; }
+.shot-img {
+  display: block;
+  width: 100%;
+  border-radius: 20rpx;
+  background: #F6F7F9;
+}
+.shot-tip {
+  font-size: 22rpx;
+  color: #9AA3B2;
+  text-align: center;
+  padding: 18rpx 0 26rpx;
+}
+
+/* ===== 底部说明 ===== */
+.note {
+  margin: 12rpx 44rpx 0;
+  font-size: 22rpx;
+  color: #9AA3B2;
+  line-height: 1.75;
+}

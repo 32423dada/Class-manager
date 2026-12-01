@@ -1,0 +1,46 @@
+page { background: #fff; }
+
+.ul { padding: 40rpx 36rpx; background: #fff; min-height: 100vh; box-sizing: border-box; }
+
+/* ===== 操作步骤 ===== */
+.steps-title { font-size: 28rpx; color: #4A5568; }
+.step {
+  font-size: 28rpx;
+  color: #4A5568;
+  line-height: 1.9;
+  margin-top: 6rpx;
+}
+
+.warn {
+  margin-top: 24rpx;
+  font-size: 27rpx;
+  color: #E5484D;
+  line-height: 1.8;
+}
+
+.divider {
+  height: 20rpx;
+  background: #F5F6F8;
+  margin: 36rpx -36rpx;
+}
+
+/* ===== 限制说明 + 按钮 ===== */
+.limit {
+  margin-top: 36rpx;
+  font-size: 26rpx;
+  color: #8A94A6;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.upload-btn {
+  margin-top: 28rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border-radius: 12rpx;
+  background: #2B7FFF;
+  color: #fff;
+  font-size: 31rpx;
+  font-weight: 600;
+}

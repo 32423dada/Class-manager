@@ -1,0 +1,36 @@
+<view class="pv">
+
+  <scroll-view class="stage" scroll-y scroll-x>
+    <view class="paper {{landscape ? 'land' : ''}}">
+
+      <image
+        wx:if="{{item.path}}"
+        class="shot"
+        src="{{item.path}}"
+        mode="aspectFit"
+        style="transform: rotate({{angle}}deg)"
+      />
+
+      <view wx:else class="ph">
+        <view class="ph-icon">PDF</view>
+        <view class="ph-name">{{item.name}}</view>
+        <view class="ph-tip">该文件需服务端解析后才能预览</view>
+      </view>
+
+    </view>
+
+    <view class="stage-tip">{{landscape ? '横版' : '竖版'}} · 已旋转 {{angle}}°</view>
+  </scroll-view>
+
+  <view class="ctrl">
+    <view class="seg">
+      <view class="seg-item {{landscape ? '' : 'on'}}" bindtap="setPortrait">竖版</view>
+      <view class="seg-item {{landscape ? 'on' : ''}}" bindtap="setLandscape">横版</view>
+    </view>
+
+    <view class="rot" bindtap="rotate">⟳</view>
+
+    <view class="ok" bindtap="confirm">确定</view>
+  </view>
+
+</view>

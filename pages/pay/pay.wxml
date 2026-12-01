@@ -1,0 +1,67 @@
+<view class="pay">
+
+  <!-- ===== 收货地址 ===== -->
+  <view class="card addr" bindtap="editAddress">
+    <view class="addr-main">
+      <view class="addr-name" wx:if="{{address}}">
+        {{address.name}}
+        <text class="addr-phone">{{address.phone}}</text>
+      </view>
+      <view class="addr-name" wx:else>请添加收货地址</view>
+
+      <view class="addr-tip">{{address ? address.detail : '打印好的资料将寄到这里'}}</view>
+    </view>
+    <view class="chev">›</view>
+  </view>
+
+  <!-- ===== 打印内容 ===== -->
+  <view class="card">
+    <view class="card-title">打印内容（{{count}} 个文件）</view>
+
+    <view class="goods" wx:for="{{items}}" wx:key="id">
+      <view class="file-icon">PDF</view>
+      <view class="goods-main">
+        <view class="goods-name">{{item.name}}</view>
+        <view class="goods-sub">{{item.settingText || 'A3 · 双面 · 黑白 · 普通纸 · 1份'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 费用明细 ===== -->
+  <view class="card">
+    <view class="line">
+      <text class="k">打印费</text>
+      <text class="v">¥{{printFee}}</text>
+    </view>
+    <view class="line">
+      <text class="k">运费</text>
+      <text class="v">{{freeShip ? '包邮' : '¥' + shipFee}}</text>
+    </view>
+    <view class="line amount-line">
+      <text class="k">合计</text>
+      <text class="amount">¥{{amount}}</text>
+    </view>
+  </view>
+
+  <!-- ===== 支付方式 ===== -->
+  <view class="card">
+    <view class="line">
+      <text class="k">支付方式</text>
+      <view class="payway">
+        <text class="wx-dot"></text>
+        <text class="wx-text">微信支付</text>
+        <text class="checked">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 底部 ===== -->
+  <view class="bottom-bar">
+    <view class="total-col">
+      <text class="total-label">合计：</text>
+      <text class="amount">¥{{amount}}</text>
+    </view>
+    <view class="pay-btn {{paying ? 'dis' : ''}}" bindtap="pay">立即支付</view>
+  </view>
+
+</view>

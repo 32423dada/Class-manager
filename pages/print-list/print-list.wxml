@@ -1,0 +1,112 @@
+<view class="pl">
+
+  <!-- ===== 空状态 ===== -->
+  <view wx:if="{{!items.length}}" class="empty">
+    <view class="art">
+      <view class="pcard p1"></view>
+      <view class="pcard p2"></view>
+      <view class="pcard p3"></view>
+      <view class="base"></view>
+      <view class="badge">✓</view>
+    </view>
+    <view class="empty-title">还没有要打印的文件</view>
+    <view class="empty-tip">点右下角「＋」从微信聊天里选文件</view>
+  </view>
+
+  <!-- ===== 文件列表 ===== -->
+  <view wx:else class="list">
+    <view class="item" wx:for="{{items}}" wx:key="id">
+
+      <view wx:if="{{!item.configured}}" class="ribbon"></view>
+
+      <view class="item-head">
+        <view class="check {{item.selected ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggleItem"></view>
+
+        <view class="file-icon pdf">PDF</view>
+
+        <view class="file-main">
+          <view class="file-name">{{item.name}}</view>
+          <view class="file-sub">{{item.configured ? (item.settingText || item.sizeText) : '请设置打印参数'}}</view>
+        </view>
+
+        <view class="close" data-id="{{item.id}}" catchtap="removeItem">×</view>
+      </view>
+
+      <view class="item-foot">
+        <view class="btn-ghost" data-id="{{item.id}}" catchtap="previewItem">预览</view>
+        <view class="btn-line" data-id="{{item.id}}" catchtap="settingsItem">打印设置</view>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- ===== 悬浮添加 ===== -->
+  <view class="fab" bindtap="openSheet">＋</view>
+
+  <!-- ===== 底部工具栏 + 结算条 ===== -->
+  <view class="bottom-wrap">
+
+    <view class="toolbar">
+      <view class="tool" bindtap="batchSetting">批量设置</view>
+      <view class="tool" bindtap="mergeOrSort">合并/排序</view>
+      <view class="tool" bindtap="batchDelete">批量删除</view>
+    </view>
+
+    <view class="bar">
+      <view class="select-all" bindtap="toggleAll">
+        <view class="check {{allSelected ? 'on' : ''}}"></view>
+        <text class="select-text">全选</text>
+      </view>
+
+      <view class="total">
+        <text class="total-label">合计：</text>
+        <text class="total-num">¥{{total}}</text>
+        <text class="total-help">?</text>
+      </view>
+
+      <view class="next-btn" bindtap="nextStep">下一步</view>
+    </view>
+
+  </view>
+
+  <!-- ===== 上传方式弹层 ===== -->
+  <view wx:if="{{sheetVisible}}" class="sheet-mask" bindtap="closeSheet">
+    <view class="sheet" catchtap="noop">
+
+      <view class="sheet-title">请选择上传方式</view>
+
+      <view class="sheet-grid">
+
+        <view class="sheet-cell" bindtap="pickChatFile">
+          <view class="sheet-icon ic-wechat">💬</view>
+          <view class="sheet-name">微信聊天文件</view>
+        </view>
+
+        <view class="sheet-cell" bindtap="goLocal">
+          <view class="sheet-icon ic-folder">📁</view>
+          <view class="sheet-name">本机文件</view>
+          <view class="sheet-sub">最大500M文件</view>
+        </view>
+
+        <view class="sheet-cell" bindtap="goImage">
+          <view class="sheet-icon ic-image">🖼</view>
+          <view class="sheet-name">图片上传</view>
+        </view>
+
+        <view class="sheet-cell" bindtap="goBaidu">
+          <view class="sheet-icon ic-baidu">百</view>
+          <view class="sheet-name">百度网盘</view>
+          <view class="sheet-sub">最大500M</view>
+        </view>
+
+        <view class="sheet-cell" bindtap="goQuark">
+          <view class="sheet-icon ic-quark">夸</view>
+          <view class="sheet-name">夸克网盘</view>
+          <view class="sheet-sub">最大50M</view>
+        </view>
+
+      </view>
+    </view>
+  </view>
+
+</view>

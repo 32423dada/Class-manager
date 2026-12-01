@@ -1,0 +1,23 @@
+<view class="page service">
+
+  <view class="qr-card">
+    <view class="qr-badge">企业微信</view>
+    <view class="qr-title">专属人工客服</view>
+    <view class="qr-sub">微信扫码或长按识别，添加客服</view>
+
+    <image
+      class="qr-img"
+      src="/assets/service-qr.png"
+      mode="widthFix"
+      show-menu-by-longpress
+    />
+
+    <button class="save-btn" bindtap="saveQr">保存二维码到相册</button>
+  </view>
+
+  <view class="tips">
+    <view class="tip-item">· 添加后可直接咨询班级管理、作业发布等使用问题</view>
+    <view class="tip-item">· 也可以回到上一页，在「反馈建议」里留言</view>
+  </view>
+
+</view>

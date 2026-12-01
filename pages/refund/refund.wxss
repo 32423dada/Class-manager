@@ -1,0 +1,118 @@
+page { background: #F6F6F6; }
+
+.rf {
+  min-height: 100vh;
+  background: #F6F6F6;
+  padding: 24rpx 24rpx calc(200rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+/* ===== 金额卡 ===== */
+.amount-card {
+  background: linear-gradient(135deg, #5C9BFF 0%, #428AF6 100%);
+  border-radius: 20rpx;
+  padding: 40rpx 32rpx;
+  margin-bottom: 20rpx;
+  color: #fff;
+}
+.amount-label { font-size: 26rpx; opacity: .9; }
+.amount-num {
+  font-size: 60rpx;
+  font-weight: 700;
+  margin-top: 12rpx;
+  letter-spacing: 1rpx;
+}
+.amount-tip { font-size: 22rpx; opacity: .85; margin-top: 12rpx; }
+
+/* ===== 卡片 ===== */
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2A3D;
+  margin-bottom: 8rpx;
+}
+
+/* ===== 原因行 ===== */
+.reason {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F2F4F8;
+}
+.reason:last-child { border-bottom: none; }
+.reason-text { font-size: 27rpx; color: #33405A; }
+
+.radio {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  border: 2rpx solid #CBD2DC;
+  box-sizing: border-box;
+  position: relative;
+  flex-shrink: 0;
+}
+.radio.on {
+  border-color: #428AF6;
+  background: #428AF6;
+}
+.radio.on::after {
+  content: '✓';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  color: #fff;
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+/* ===== 说明输入 ===== */
+.note {
+  width: 100%;
+  height: 160rpx;
+  margin-top: 20rpx;
+  background: #F7F8FA;
+  border-radius: 14rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  font-size: 26rpx;
+  color: #202A3A;
+  line-height: 1.6;
+}
+.ph { color: #B4BAC4; }
+
+/* ===== 提示 ===== */
+.tip {
+  font-size: 22rpx;
+  color: #9AA3B2;
+  line-height: 1.7;
+  padding: 0 12rpx;
+}
+
+/* ===== 提交 ===== */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 16rpx rgba(31, 55, 90, .05);
+}
+.submit {
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border-radius: 46rpx;
+  background: #428AF6;
+  color: #fff;
+  font-size: 31rpx;
+  font-weight: 600;
+}

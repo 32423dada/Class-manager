@@ -1,0 +1,108 @@
+<view class="ps">
+
+  <!-- ===== 文件 ===== -->
+  <view class="card file-card">
+    <view class="file-icon">PDF</view>
+    <view class="file-name">{{headerText}}</view>
+  </view>
+
+  <!-- ===== 基本设置 ===== -->
+  <view class="card">
+
+    <!-- 份数 -->
+    <view class="row">
+      <text class="label">份数</text>
+      <view class="stepper">
+        <view class="step-btn {{copies <= 1 ? 'dis' : ''}}" bindtap="minus">−</view>
+        <text class="step-num">{{copies}}</text>
+        <view class="step-btn plus" bindtap="plus">＋</view>
+      </view>
+    </view>
+
+    <!-- 大小 -->
+    <view class="row">
+      <text class="label">大小</text>
+      <view class="chips">
+        <view
+          class="chip {{size === opt ? 'on' : ''}}"
+          wx:for="{{sizes}}" wx:for-item="opt" wx:key="*this"
+          data-v="{{opt}}" bindtap="pickSize"
+        >{{opt}}</view>
+      </view>
+    </view>
+
+    <!-- 单双面 -->
+    <view class="row no-line">
+      <text class="label">单双面</text>
+      <view class="chips">
+        <view
+          class="chip {{duplex === opt ? 'on' : ''}}"
+          wx:for="{{duplexes}}" wx:for-item="opt" wx:key="*this"
+          data-v="{{opt}}" bindtap="pickDuplex"
+        >{{opt}}</view>
+      </view>
+    </view>
+    <view class="hint">文件默认为左侧翻页，当前纸张方向为 <text class="underline">竖版</text></view>
+
+  </view>
+
+  <!-- ===== 彩印提示 ===== -->
+  <view class="tip-banner">学习资料建议彩印，利于大脑记忆，提高学习效率！</view>
+
+  <!-- ===== 色彩 / 纸张 / 装订 ===== -->
+  <view class="card">
+
+    <!-- 色彩 -->
+    <view class="row">
+      <view class="label-row">
+        <text class="label">色彩</text>
+        <text class="q">?</text>
+      </view>
+      <view class="chips">
+        <view
+          class="chip {{color === opt ? 'on' : ''}}"
+          wx:for="{{colors}}" wx:for-item="opt" wx:key="*this"
+          data-v="{{opt}}" bindtap="pickColor"
+        >{{opt}}</view>
+      </view>
+    </view>
+    <view class="sub-note">* 激光打印</view>
+
+    <!-- 纸张 -->
+    <view class="row">
+      <view class="label-row">
+        <text class="label">纸张</text>
+        <text class="q">?</text>
+      </view>
+      <view class="chips">
+        <view class="chip-wrap" wx:for="{{papers}}" wx:for-item="opt" wx:key="*this">
+          <view class="chip {{paper === opt ? 'on' : ''}}" data-v="{{opt}}" bindtap="pickPaper">{{opt}}</view>
+          <view wx:if="{{opt === '高端纸'}}" class="rec">👍推荐</view>
+        </view>
+      </view>
+    </view>
+    <view class="sub-note">* 普通70g打印纸</view>
+
+    <!-- 装订方式 -->
+    <view class="row">
+      <view class="label-row">
+        <view class="label multi"><text>装订</text><text>方式</text></view>
+        <text class="q">?</text>
+      </view>
+      <view class="chips">
+        <view
+          class="chip {{bind === opt ? 'on' : ''}}"
+          wx:for="{{binds}}" wx:for-item="opt" wx:key="*this"
+          data-v="{{opt}}" bindtap="pickBind"
+        >{{opt}}</view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- ===== 底部：设置完成 ===== -->
+  <view class="bottom-bar single">
+    <view class="done-btn" bindtap="confirm">设置完成</view>
+  </view>
+
+</view>

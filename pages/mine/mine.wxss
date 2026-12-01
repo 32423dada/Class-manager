@@ -20,3 +20,19 @@ page{background:#F6F7F9}
 .red-dot{width:12rpx;height:12rpx;border-radius:50%;background:#FF4D4F;margin-left:auto;margin-right:8rpx}
 .menu-row .arrow{margin-left:0}
 .version{text-align:center;font-size:22rpx;color:#B4BAC4;padding:14rpx 0 30rpx}
+
+/* ===== 添加到我的小程序：引导浮层 ===== */
+.guide-mask{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:999}
+.guide-capsule{position:absolute;right:24rpx;padding:10rpx 26rpx;border:2rpx solid rgba(255,255,255,.92);border-radius:40rpx;color:#fff;font-size:24rpx;background:rgba(255,255,255,.16);letter-spacing:2rpx}
+.guide-card{position:absolute;left:56rpx;right:56rpx;top:34%;background:#fff;border-radius:36rpx;padding:44rpx 40rpx 32rpx;box-shadow:0 20rpx 60rpx rgba(0,0,0,.18)}
+.guide-title{font-size:34rpx;font-weight:700;color:#1F2A3D;text-align:center;margin-bottom:34rpx}
+.guide-step{display:flex;align-items:center;gap:18rpx;font-size:28rpx;color:#33405A;padding:14rpx 0}
+.step-num{width:40rpx;height:40rpx;border-radius:50%;background:#EAF2FF;color:#3478F6;font-size:22rpx;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.guide-tip{font-size:23rpx;color:#8A94A6;line-height:1.65;margin:24rpx 0 36rpx}
+.guide-btn{height:86rpx;line-height:86rpx;text-align:center;background:#3478F6;color:#fff;border-radius:43rpx;font-size:29rpx;font-weight:600;box-shadow:0 10rpx 24rpx rgba(52,120,246,.28)}
+
+/* ===== 推荐给其他老师：分享引导 ===== */
+.guide-desc{font-size:26rpx;color:#5C6A80;line-height:1.75;margin:0 0 36rpx}
+.guide-btn-share{width:100%;padding:0;margin:0}
+.guide-cancel{text-align:center;font-size:27rpx;color:#8A94A6;padding:30rpx 0 6rpx}
+

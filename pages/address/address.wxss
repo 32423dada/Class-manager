@@ -1,0 +1,61 @@
+page { background: #F6F6F6; }
+
+.addr-page {
+  min-height: 100vh;
+  background: #F6F6F6;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 0 28rpx;
+}
+
+.field {
+  display: flex;
+  align-items: flex-start;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #F2F4F8;
+}
+.field:last-child { border-bottom: none; }
+
+.label {
+  width: 150rpx;
+  flex-shrink: 0;
+  font-size: 28rpx;
+  color: #1F2A3D;
+  line-height: 1.6;
+}
+
+.input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #202A3A;
+  height: 44rpx;
+  line-height: 44rpx;
+}
+
+.textarea {
+  flex: 1;
+  height: 140rpx;
+  font-size: 28rpx;
+  color: #202A3A;
+  line-height: 1.6;
+}
+
+.ph { color: #B4BAC4; }
+
+.save-btn {
+  margin-top: 40rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border-radius: 46rpx;
+  background: #428AF6;
+  color: #fff;
+  font-size: 31rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 20rpx rgba(66, 138, 246, .28);
+}

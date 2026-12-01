@@ -1,0 +1,247 @@
+page { background: #F6F6F6; }
+
+.ps {
+  min-height: 100vh;
+  background: #F6F6F6;
+  padding: 24rpx 24rpx calc(250rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 0 28rpx;
+  margin-bottom: 20rpx;
+}
+
+/* ===== 文件行 ===== */
+.file-card {
+  display: flex;
+  align-items: center;
+  padding: 28rpx;
+}
+.file-icon-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 22rpx;
+}
+.file-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 10rpx;
+  background: #EA605A;
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.file-tip {
+  font-size: 18rpx;
+  color: #9AA3B2;
+  margin-top: 6rpx;
+}
+.file-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1F2A3D;
+  word-break: break-all;
+}
+
+/* ===== 设置行 ===== */
+.row {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #F2F4F8;
+}
+.card .row:last-child { border-bottom: none; }
+.row.no-line { border-bottom: none; }
+
+.label {
+  font-size: 28rpx;
+  color: #1F2A3D;
+  width: 132rpx;
+  flex-shrink: 0;
+}
+.label.multi {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+.label-row {
+  display: flex;
+  align-items: center;
+  width: 132rpx;
+  flex-shrink: 0;
+}
+.label-row .label { width: auto; }
+
+.q {
+  width: 26rpx;
+  height: 26rpx;
+  line-height: 26rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #E4E7EC;
+  color: #8A94A6;
+  font-size: 18rpx;
+  margin-left: 8rpx;
+  flex-shrink: 0;
+}
+
+.chips {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  justify-content: flex-end;
+}
+
+.chip {
+  padding: 14rpx 28rpx;
+  border-radius: 14rpx;
+  border: 2rpx solid #E3E7EE;
+  background: #fff;
+  font-size: 26rpx;
+  color: #4A5568;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+.chip.on {
+  border-color: #428AF6;
+  background: #EAF2FF;
+  color: #428AF6;
+}
+.chip.arrow {
+  border-color: #C9D6F5;
+  color: #428AF6;
+}
+
+.chip-wrap { position: relative; }
+.rec {
+  position: absolute;
+  top: -14rpx;
+  right: -8rpx;
+  background: #428AF6;
+  color: #fff;
+  font-size: 16rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  transform: scale(.92);
+  white-space: nowrap;
+}
+
+/* ===== 份数 ===== */
+.stepper {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+.step-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #F0F2F6;
+  color: #4A5568;
+  font-size: 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-btn.plus { background: #428AF6; color: #fff; }
+.step-btn.dis { color: #C4CCD9; }
+.step-num {
+  width: 84rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: #428AF6;
+}
+
+/* ===== 行内提示 ===== */
+.hint {
+  font-size: 24rpx;
+  color: #428AF6;
+  text-align: right;
+  padding: 0 0 22rpx;
+  border-bottom: 1rpx solid #F2F4F8;
+}
+.hint .underline { text-decoration: underline; }
+
+.sub-note {
+  font-size: 22rpx;
+  color: #E08A2E;
+  text-align: right;
+  padding: 0 0 22rpx;
+}
+
+/* ===== 彩印提示条 ===== */
+.tip-banner {
+  background: #FFF7EC;
+  color: #E08A2E;
+  font-size: 26rpx;
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+
+/* ===== 高级设置 ===== */
+.advanced {
+  text-align: center;
+  font-size: 24rpx;
+  color: #8A94A6;
+  padding: 16rpx 0 40rpx;
+}
+
+/* ===== 底部结算 ===== */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 18rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 16rpx rgba(31, 55, 90, .05);
+}
+
+.total-col { flex: 1; }
+.total-row { display: flex; align-items: baseline; }
+.total-label { font-size: 28rpx; color: #1F2A3D; }
+.total-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #E08A2E;
+  margin-left: 6rpx;
+}
+.total-help {
+  width: 26rpx;
+  height: 26rpx;
+  line-height: 26rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #E9ECF1;
+  color: #8A94A6;
+  font-size: 18rpx;
+  margin-left: 10rpx;
+}
+.ship-tip {
+  font-size: 20rpx;
+  color: #9AA3B2;
+  margin-top: 6rpx;
+}
+
+.ok-btn {
+  width: 280rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  background: #428AF6;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+}

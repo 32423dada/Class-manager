@@ -1,0 +1,20 @@
+<view class="cp">
+
+  <!-- ===== 六张长图，按顺序上下排列 ===== -->
+  <view class="flow">
+    <image
+      wx:for="{{images}}"
+      wx:key="*this"
+      class="shot"
+      src="{{item}}"
+      mode="widthFix"
+    />
+  </view>
+
+  <!-- ===== 底部操作 ===== -->
+  <view class="footer">
+    <view class="btn-outline" bindtap="goOrders">我的订单</view>
+    <view class="btn-solid" bindtap="goPrint">我要打印</view>
+  </view>
+
+</view>

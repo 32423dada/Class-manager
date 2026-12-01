@@ -1,0 +1,127 @@
+page { background: #F5F7FB; }
+
+.app-guide { min-height: 100vh; padding: 28rpx 28rpx 60rpx; background: #F5F7FB; }
+
+/* ===== 顶部 ===== */
+.hero {
+  background: linear-gradient(135deg, #3F8DFF 0%, #2B7FFF 100%);
+  border-radius: 32rpx;
+  padding: 44rpx 32rpx;
+  text-align: center;
+  box-shadow: 0 10rpx 30rpx rgba(43, 127, 255, .25);
+}
+.hero-title { font-size: 40rpx; font-weight: 700; color: #fff; letter-spacing: 1rpx; }
+.hero-sub { font-size: 24rpx; color: rgba(255, 255, 255, .85); margin-top: 12rpx; }
+
+/* ===== 下载方式 ===== */
+.download {
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+  margin-top: 24rpx;
+}
+
+.dl-col { flex: 1; padding: 32rpx 24rpx; }
+.dl-col + .dl-col { border-left: 1rpx solid #F0F2F6; }
+
+.dl-title {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1F2A3D;
+  text-align: center;
+  margin-bottom: 22rpx;
+}
+
+.dl-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  padding: 10rpx 0;
+}
+.step-no {
+  flex-shrink: 0;
+  width: 38rpx;
+  height: 38rpx;
+  line-height: 38rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #EEF4FF;
+  color: #2B7FFF;
+  font-size: 20rpx;
+}
+.step-text {
+  font-size: 24rpx;
+  color: #4A5568;
+  line-height: 1.6;
+}
+
+/* ===== 优势标题 ===== */
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1F2A3D;
+  margin: 44rpx 0 24rpx;
+}
+.section-title .dash { color: #C4CCD9; font-weight: 400; }
+
+/* ===== 优势卡片 ===== */
+.adv-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.adv-card {
+  width: calc(50% - 10rpx);
+  box-sizing: border-box;
+  background: #FFF7EA;
+  border-radius: 28rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.adv-head {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-bottom: 18rpx;
+}
+.adv-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFC46B 0%, #F5A524 100%);
+  color: #fff;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.adv-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #3B2A12;
+}
+
+.adv-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10rpx;
+  padding: 6rpx 0;
+}
+.dot-s { font-size: 14rpx; color: #F5A524; flex-shrink: 0; }
+.line { font-size: 23rpx; color: #8A6A3B; line-height: 1.7; }
+
+/* ===== 底部说明 ===== */
+.note {
+  margin-top: 28rpx;
+  font-size: 22rpx;
+  color: #9AA3B2;
+  text-align: center;
+  line-height: 1.7;
+}

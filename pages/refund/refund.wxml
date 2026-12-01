@@ -1,0 +1,49 @@
+<view class="rf" wx:if="{{order}}">
+
+  <!-- ===== 退款金额 ===== -->
+  <view class="amount-card">
+    <view class="amount-label">退款金额</view>
+    <view class="amount-num">¥{{order.amountText}}</view>
+    <view class="amount-tip">原路退回微信支付账户</view>
+  </view>
+
+  <!-- ===== 退款原因 ===== -->
+  <view class="card">
+    <view class="card-title">退款原因</view>
+
+    <view
+      class="reason"
+      wx:for="{{reasons}}"
+      wx:key="*this"
+      data-i="{{index}}"
+      bindtap="pickReason"
+    >
+      <text class="reason-text">{{item}}</text>
+      <view class="radio {{reasonIndex === index ? 'on' : ''}}"></view>
+    </view>
+  </view>
+
+  <!-- ===== 补充说明 ===== -->
+  <view class="card">
+    <view class="card-title">补充说明（选填）</view>
+    <textarea
+      class="note"
+      value="{{note}}"
+      bindinput="onNote"
+      placeholder="可以描述具体问题，方便商家处理"
+      placeholder-class="ph"
+      maxlength="200"
+    />
+  </view>
+
+  <!-- ===== 说明 ===== -->
+  <view class="tip">
+    提交后商家会在 1-3 个工作日内处理，退款将原路退回。
+  </view>
+
+  <!-- ===== 提交 ===== -->
+  <view class="bottom-bar">
+    <view class="submit" bindtap="submit">提交退款申请</view>
+  </view>
+
+</view>

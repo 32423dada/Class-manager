@@ -1,0 +1,60 @@
+/* 页面底色与图片顶部同色，滚动回弹时不会露出白边 */
+page { background: #50C6FE; }
+
+.cp {
+  min-height: 100vh;
+  background: #fff;
+  padding-bottom: calc(150rpx + env(safe-area-inset-bottom));
+}
+
+/* ===== 长图流 ===== */
+.flow {
+  display: block;
+  font-size: 0;
+  line-height: 0;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== 底部按钮 ===== */
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 24rpx;
+  padding: 20rpx 28rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 16rpx rgba(31, 55, 90, .06);
+}
+
+.btn-outline {
+  flex: 1;
+  height: 88rpx;
+  line-height: 84rpx;
+  text-align: center;
+  border: 2rpx solid #2B7FFF;
+  color: #2B7FFF;
+  border-radius: 44rpx;
+  font-size: 29rpx;
+  background: #fff;
+}
+
+.btn-solid {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #3F8DFF 0%, #2B7FFF 100%);
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 29rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 20rpx rgba(43, 127, 255, .3);
+}

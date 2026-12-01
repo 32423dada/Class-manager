@@ -91,15 +91,13 @@ Page({
     });
   },
   feedback() {
-    wx.showToast({
-      title: '反馈入口待接入',
-      icon: 'none'
+    wx.navigateTo({
+      url: '/pages/feedback/feedback'
     });
   },
   service() {
-    wx.showToast({
-      title: '本地版不接入在线客服',
-      icon: 'none'
+    wx.navigateTo({
+      url: '/pages/service/service'
     });
   }
 });

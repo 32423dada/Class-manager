@@ -1,0 +1,54 @@
+<view class="fb">
+
+  <!-- ===== 蓝色头部 ===== -->
+  <view class="hero" style="padding-top:{{statusBarHeight}}px">
+    <view class="nav" style="height:{{navHeight}}px">
+      <view class="back" bindtap="goBack">‹</view>
+      <view class="nav-title">意见反馈</view>
+      <view class="nav-right"></view>
+    </view>
+    <view class="hero-sub">您的意见对我们很重要</view>
+  </view>
+
+  <!-- ===== 表单 ===== -->
+  <view class="body">
+
+    <view class="card">
+      <view class="prompt">
+        <text class="req">*</text>欢迎反馈您在使用中遇到的任何问题，或提出宝贵建议，您的意见将直接助力我们改进产品，优化您的使用体验
+      </view>
+
+      <view class="textarea-wrap">
+        <textarea
+          class="textarea"
+          value="{{content}}"
+          bindinput="onContent"
+          placeholder="请输入您的意见或建议…"
+          placeholder-class="ph"
+          maxlength="500"
+        />
+        <view class="counter">{{content.length}}/500</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="prompt">期待您的反馈，如需回访，请留下手机号。感谢支持！</view>
+      <input
+        class="input"
+        type="number"
+        maxlength="11"
+        value="{{phone}}"
+        bindinput="onPhone"
+        placeholder="请输入手机号（选填）"
+        placeholder-class="ph"
+      />
+    </view>
+
+  </view>
+
+  <!-- ===== 底部提交 ===== -->
+  <view class="footer">
+    <button class="submit {{content ? '' : 'is-disabled'}}" bindtap="submit">提交</button>
+  </view>
+
+</view>

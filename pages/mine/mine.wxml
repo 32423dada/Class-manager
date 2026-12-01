@@ -17,4 +17,39 @@
     <view class="menu-row" bindtap="openMenu" data-name="设置"><view class="round-icon blue">⚙</view><text>设置</text><text class="arrow">›</text></view>
   </view>
   <view class="version">v{{version}}</view>
+
+  <!-- ===== 添加到我的小程序：引导浮层 ===== -->
+  <view wx:if="{{showAddGuide}}" class="guide-mask" catchtouchmove="noop" bindtap="closeAddGuide">
+    <view class="guide-capsule" style="top:{{topHeight + 8}}px">··· ⊙</view>
+
+    <view class="guide-card" catchtap="noop">
+      <view class="guide-title">添加到我的小程序</view>
+
+      <view class="guide-step">
+        <text class="step-num">1</text>
+        <text>点击右上角的「···」按钮</text>
+      </view>
+      <view class="guide-step">
+        <text class="step-num">2</text>
+        <text>选择「添加到我的小程序」</text>
+      </view>
+
+      <view class="guide-tip">添加后可在微信首页下拉，从「我的小程序」快速打开班级小管家。</view>
+
+      <view class="guide-btn" bindtap="closeAddGuide">我知道了</view>
+    </view>
+  </view>
+
+  <!-- ===== 推荐给其他老师：分享引导 ===== -->
+  <view wx:if="{{showShareGuide}}" class="guide-mask" catchtouchmove="noop" bindtap="closeShareGuide">
+    <view class="guide-card" catchtap="noop">
+      <view class="guide-title">推荐给其他老师</view>
+
+      <view class="guide-desc">把班级小管家分享给同事，一起用来发作业、收反馈、管班级。</view>
+
+      <button class="guide-btn guide-btn-share" open-type="share">立即分享给同事</button>
+      <view class="guide-cancel" bindtap="closeShareGuide">暂不分享</view>
+    </view>
+  </view>
+
 </view>

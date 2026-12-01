@@ -1,0 +1,64 @@
+<view class="po">
+
+  <!-- ===== 状态页签 ===== -->
+  <scroll-view class="tabs" scroll-x>
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{active === item.key ? 'on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="switchTab"
+    >
+      <text class="tab-name">{{item.name}}</text>
+      <view class="tab-line"></view>
+    </view>
+  </scroll-view>
+
+  <!-- ===== 订单列表 / 空状态 ===== -->
+  <view class="content">
+    <view wx:if="{{orders.length}}" class="order-list">
+      <view class="order" wx:for="{{orders}}" wx:key="id">
+
+        <view class="o-body">
+          <view class="file-icon">PDF</view>
+
+          <view class="o-main">
+            <view class="o-title">{{item.title}}</view>
+            <view class="o-row">共{{item.count}}个文件</view>
+            <view class="o-row">下单时间：{{item.timeText}}</view>
+            <view class="o-row">订单编号：{{item.orderNo}}</view>
+          </view>
+
+          <view class="o-right">
+            <view class="o-status {{item.statusClass}}">{{item.statusText}}</view>
+            <view class="o-amount">¥ {{item.amountText}}</view>
+          </view>
+        </view>
+
+        <view class="o-foot">
+          <view class="o-btn" data-id="{{item.id}}" bindtap="openDetail">查看详情</view>
+        </view>
+
+      </view>
+    </view>
+
+    <view wx:else class="empty">
+      <view class="art">
+        <view class="paper">
+          <view class="ln"></view>
+          <view class="ln"></view>
+          <view class="ln short"></view>
+        </view>
+        <view class="printer"></view>
+      </view>
+      <view class="empty-text">暂无订单</view>
+    </view>
+  </view>
+
+  <!-- ===== 底部操作 ===== -->
+  <view class="footer">
+    <view class="btn-outline" bindtap="contactService">联系客服</view>
+    <view class="btn-solid" bindtap="goPrint">去打印</view>
+  </view>
+
+</view>

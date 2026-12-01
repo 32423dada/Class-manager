@@ -1,0 +1,18 @@
+<view class="ul">
+
+  <view class="steps">
+    <view class="steps-title">操作步骤：</view>
+    <view class="step">1、点击“一键上传”；</view>
+    <view class="step">2、选择文件所在应用（如文件管理，WPS Office）；</view>
+    <view class="step">3、点击文件，开始上传。</view>
+
+    <view class="warn">如因手机系统原因导致上传失败，建议将文件发送到微信，然后选择通过“微信聊天文件”方式上传。</view>
+  </view>
+
+  <view class="divider"></view>
+
+  <view class="limit">限 Word、PDF、PPT、WPS、压缩包文件，最大为 500M</view>
+
+  <view class="upload-btn" bindtap="pickFile">一键上传</view>
+
+</view>

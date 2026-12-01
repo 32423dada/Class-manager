@@ -1,0 +1,42 @@
+<view class="page app-guide">
+
+  <!-- ===== 顶部 ===== -->
+  <view class="hero">
+    <view class="hero-title">{{download.title}}</view>
+    <view class="hero-sub">{{download.subtitle}}</view>
+  </view>
+
+  <!-- ===== 下载方式：未安装 / 已安装 ===== -->
+  <view class="card download">
+    <view class="dl-col" wx:for="{{download.groups}}" wx:key="key">
+      <view class="dl-title">{{item.title}}</view>
+      <view class="dl-step" wx:for="{{item.steps}}" wx:for-item="step" wx:key="no">
+        <text class="step-no">{{step.no}}</text>
+        <text class="step-text">{{step.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== APP 的优势 ===== -->
+  <view class="section-title">
+    <text class="dash">—</text>
+    <text>APP 的优势</text>
+    <text class="dash">—</text>
+  </view>
+
+  <view class="adv-grid">
+    <view class="adv-card" wx:for="{{advantages}}" wx:key="title">
+      <view class="adv-head">
+        <view class="adv-icon">{{item.icon}}</view>
+        <text class="adv-name">{{item.title}}</text>
+      </view>
+      <view class="adv-item" wx:for="{{item.items}}" wx:for-item="line" wx:key="*this">
+        <text class="dot-s">◆</text>
+        <text class="line">{{line}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="note">APP 与小程序数据互通，用哪个都能继续批改和查看作业。</view>
+
+</view>

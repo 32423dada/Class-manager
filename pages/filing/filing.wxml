@@ -1,0 +1,58 @@
+<view class="filing">
+
+  <!-- ===== 顶部 ===== -->
+  <view class="hero">
+    <view class="hero-label">教育移动互联网应用程序备案</view>
+    <view class="hero-title">备案公示</view>
+    <view class="hero-meta">
+      <view class="dot"></view>
+      <text>已完成教育部备案</text>
+    </view>
+  </view>
+
+  <!-- ===== 备案信息（数据来自 data/filing.js） ===== -->
+  <view class="card {{index === 0 ? 'pull' : ''}}" wx:for="{{sections}}" wx:key="key">
+
+    <view class="card-head">
+      <text class="card-title">{{item.title}}</text>
+      <text
+        wx:if="{{item.badgeCode}}"
+        class="badge {{item.badgeType}}"
+        data-code="{{item.badgeCode}}"
+        bindtap="copyCode"
+      >{{item.badge}} ⧉</text>
+      <text wx:else class="badge {{item.badgeType}}">{{item.badge}}</text>
+    </view>
+
+    <view class="info-row" wx:for="{{item.rows}}" wx:for-item="row" wx:key="k">
+      <text class="k">{{row.k}}</text>
+      <text class="v">{{row.v}}</text>
+    </view>
+
+    <view wx:if="{{item.tags.length}}" class="tags">
+      <view class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
+    </view>
+
+  </view>
+
+  <!-- ===== 备案截图（静态展示，不可点击放大） ===== -->
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">{{image.title}}</text>
+      <text class="badge gray">{{image.tag}}</text>
+    </view>
+    <view class="shot">
+      <image
+        class="shot-img"
+        src="{{image.src}}"
+        mode="widthFix"
+        show-menu-by-longpress
+      />
+    </view>
+    <view class="shot-tip">{{image.tip}}</view>
+  </view>
+
+  <!-- ===== 说明 ===== -->
+  <view class="note">{{image.note}}</view>
+
+</view>

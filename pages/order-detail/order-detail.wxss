@@ -1,0 +1,132 @@
+page { background: #F6F6F6; }
+
+.od { min-height: 100vh; background: #F6F6F6; padding-bottom: 200rpx; }
+
+/* ===== 状态头 ===== */
+.status-head {
+  padding: 50rpx 34rpx 56rpx;
+  color: #fff;
+}
+.status-head.info { background: linear-gradient(135deg, #5C9BFF 0%, #428AF6 100%); }
+.status-head.warn { background: linear-gradient(135deg, #F2AC5C 0%, #E08A2E 100%); }
+.status-head.ok { background: linear-gradient(135deg, #45CB94 0%, #2E9E6B 100%); }
+.status-head.danger { background: linear-gradient(135deg, #FF8080 0%, #F04438 100%); }
+.status-head.gray { background: linear-gradient(135deg, #B4BCC8 0%, #98A2B3 100%); }
+
+.status-text { font-size: 42rpx; font-weight: 700; }
+.status-desc { font-size: 24rpx; opacity: .92; margin-top: 14rpx; line-height: 1.6; }
+
+/* ===== 内容 ===== */
+.body { padding: 0 24rpx; margin-top: -28rpx; }
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 18rpx rgba(31, 55, 90, .04);
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2A3D;
+  margin-bottom: 20rpx;
+}
+
+/* ===== 商品 ===== */
+.goods { display: flex; align-items: center; }
+.file-icon {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 10rpx;
+  background: #EA605A;
+  color: #fff;
+  font-size: 19rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.g-main { flex: 1; overflow: hidden; }
+.g-name {
+  font-size: 28rpx;
+  color: #1F2A3D;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.g-sub { font-size: 22rpx; color: #9AA3B2; margin-top: 6rpx; }
+.g-amount { font-size: 32rpx; font-weight: 700; color: #1F2A3D; margin-left: 16rpx; }
+
+/* ===== 信息行 ===== */
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14rpx 0;
+  font-size: 26rpx;
+}
+.k { color: #8A94A6; flex-shrink: 0; }
+.v { color: #1F2A3D; }
+.v-row { display: flex; align-items: center; }
+.copy {
+  margin-left: 14rpx;
+  color: #428AF6;
+  font-size: 24rpx;
+}
+
+/* ===== 地址 ===== */
+.addr-name {
+  font-size: 28rpx;
+  color: #1F2A3D;
+  font-weight: 600;
+}
+.addr-phone {
+  font-size: 24rpx;
+  color: #8A94A6;
+  font-weight: 400;
+  margin-left: 12rpx;
+}
+.addr-detail {
+  font-size: 25rpx;
+  color: #5B6473;
+  margin-top: 10rpx;
+  line-height: 1.65;
+}
+
+/* ===== 底部操作 ===== */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 20rpx;
+  padding: 18rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 16rpx rgba(31, 55, 90, .05);
+}
+
+.act {
+  flex: 1;
+  height: 88rpx;
+  line-height: 84rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  font-size: 29rpx;
+  box-sizing: border-box;
+}
+.act.ghost {
+  border: 2rpx solid #DCE3ED;
+  color: #4A5568;
+}
+.act.primary {
+  background: #428AF6;
+  color: #fff;
+  border: none;
+  line-height: 88rpx;
+  font-weight: 600;
+}

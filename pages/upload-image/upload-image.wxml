@@ -1,0 +1,30 @@
+<view class="ui">
+
+  <view class="grid">
+    <view class="tile" wx:for="{{images}}" wx:key="*this">
+      <image class="thumb {{vertical ? '' : 'rot'}}" src="{{item}}" mode="aspectFill" />
+      <view class="del" data-idx="{{index}}" catchtap="removeImage">×</view>
+    </view>
+
+    <view class="tile add" bindtap="addImage">
+      <view class="plus">＋</view>
+      <view class="add-text">添加图片</view>
+    </view>
+  </view>
+
+  <view class="hint">
+    <view>打印文件默认为左侧翻页</view>
+    <view>请点击下方纵向/横向按钮</view>
+    <view>将图片旋转至正常阅读方向</view>
+  </view>
+
+  <view class="footer">
+    <view class="orient">
+      <switch checked="{{vertical}}" color="#FF8A00" bindchange="onVertical" />
+      <text class="orient-text">{{vertical ? '纵向' : '横向'}}</text>
+      <text class="orient-help">?</text>
+    </view>
+    <view class="ok-btn" bindtap="confirm">确定</view>
+  </view>
+
+</view>

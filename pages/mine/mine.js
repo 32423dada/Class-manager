@@ -26,7 +26,7 @@ const COMMITTEE_ITEMS=[
 ].concat(TEACHER_ITEMS);
 
 Page({
- data:{topHeight:20,roleLabel:'老师',displayName:'老师',isStudent:false,items:TEACHER_ITEMS,version:'0.6.0'},
+ data:{topHeight:20,roleLabel:'老师',displayName:'老师',isStudent:false,items:TEACHER_ITEMS,version:'0.6.0',showAddGuide:false,showShareGuide:false},
  onLoad(){const {statusBarHeight}=getNav();this.setData({topHeight:statusBarHeight});},
  onShow(){
    const u=getApp().globalData.user||{};
@@ -41,15 +41,46 @@ Page({
    });
  },
  openProfile(){wx.navigateTo({url:'/pages/personal/personal'});},
+
+ // 添加到我的小程序：微信没有「一键添加」的 API，只能先查状态再引导
+ addToMyMiniProgram(){
+   const openGuide=()=>this.setData({showAddGuide:true});
+   if(typeof wx.checkIsAddedToMyMiniProgram==='function'){
+     wx.checkIsAddedToMyMiniProgram({
+       success:res=>{
+         if(res&&res.added) wx.showToast({title:'已经添加到我的小程序了',icon:'none'});
+         else openGuide();
+       },
+       fail:openGuide
+     });
+   }else{
+     openGuide();
+   }
+ },
+ closeAddGuide(){this.setData({showAddGuide:false});},
+
+ // 推荐给其他老师：弹分享引导，卡片里用 open-type="share" 的按钮直接唤起转发面板
+ recommendToTeacher(){this.setData({showShareGuide:true});},
+ closeShareGuide(){this.setData({showShareGuide:false});},
+ onShareAppMessage(){
+   return {
+     title:'班级小管家 · 免费的家校沟通工具',
+     path:'/pages/home/home'
+   };
+ },
+ noop(){},
  openMenu(e){const n=e.currentTarget.dataset.name;
  if(n==='回收站'){wx.navigateTo({url:'/pages/recycle/recycle'});return;}
  if(n==='帮助与客服'){wx.navigateTo({url:'/pages/help/help'});return;}
  if(n==='清除缓存'){wx.showModal({title:'清除缓存',content:'确定清除本地临时缓存吗？',success:r=>{if(r.confirm)wx.showToast({title:'缓存已清理',icon:'success'});}});return;}
- if(n==='我的打印订单'){wx.showToast({title:'打印订单页面可在后续扩展',icon:'none'});return;}
+ if(n==='我的打印订单'){wx.navigateTo({url:'/pages/print-orders/print-orders'});return;}
  if(n==='设置'){wx.navigateTo({url:'/pages/settings/settings'});return;}
  if(n==='打开作业反馈提醒'||n==='打开作业提醒'){wx.navigateTo({url:'/pages/reminder-settings/reminder-settings'});return;}
- if(n==='推荐给其他老师'){wx.showToast({title:'请点击右上角分享给同事',icon:'none'});return;}
+ if(n==='推荐给其他老师'){this.recommendToTeacher();return;}
  if(n==='我的积分'){wx.showToast({title:'积分明细待接入',icon:'none'});return;}
+ if(n==='教育部备案公示'){wx.navigateTo({url:'/pages/filing/filing'});return;}
+ if(n==='添加到我的小程序'){this.addToMyMiniProgram();return;}
+ if(n==='APP版'){wx.navigateTo({url:'/pages/app-guide/app-guide'});return;}
  wx.showToast({title:n+'功能待接入',icon:'none'});
  }
 });

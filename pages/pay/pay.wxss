@@ -1,0 +1,154 @@
+page { background: #F6F6F6; }
+
+.pay {
+  min-height: 100vh;
+  background: #F6F6F6;
+  padding: 24rpx 24rpx calc(180rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2A3D;
+  margin-bottom: 20rpx;
+}
+
+/* ===== 地址 ===== */
+.addr {
+  display: flex;
+  align-items: center;
+}
+.addr-main { flex: 1; }
+.addr-name {
+  font-size: 30rpx;
+  color: #1F2A3D;
+  font-weight: 600;
+}
+.addr-phone {
+  font-size: 24rpx;
+  color: #8A94A6;
+  font-weight: 400;
+  margin-left: 12rpx;
+}
+.addr-tip {
+  font-size: 23rpx;
+  color: #9AA3B2;
+  margin-top: 8rpx;
+}
+.chev {
+  color: #C4CCD9;
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+/* ===== 商品 ===== */
+.goods {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+.goods + .goods { border-top: 1rpx solid #F2F4F8; }
+
+.file-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 10rpx;
+  background: #EA605A;
+  color: #fff;
+  font-size: 18rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.goods-main { flex: 1; overflow: hidden; }
+.goods-name {
+  font-size: 27rpx;
+  color: #1F2A3D;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.goods-sub {
+  font-size: 22rpx;
+  color: #9AA3B2;
+  margin-top: 6rpx;
+}
+
+/* ===== 费用行 ===== */
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  font-size: 27rpx;
+}
+.k { color: #6F7B8D; }
+.v { color: #1F2A3D; }
+
+.amount-line {
+  border-top: 1rpx solid #F2F4F8;
+  margin-top: 6rpx;
+  padding-top: 22rpx;
+}
+.amount {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #E08A2E;
+}
+
+/* ===== 支付方式 ===== */
+.payway { display: flex; align-items: center; }
+.wx-dot {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: #09BB07;
+  margin-right: 12rpx;
+}
+.wx-text { font-size: 27rpx; color: #1F2A3D; }
+.checked {
+  margin-left: 14rpx;
+  color: #428AF6;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+/* ===== 底部 ===== */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 18rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 16rpx rgba(31, 55, 90, .05);
+}
+
+.total-col { flex: 1; display: flex; align-items: baseline; }
+.total-label { font-size: 28rpx; color: #1F2A3D; }
+
+.pay-btn {
+  width: 280rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  background: #428AF6;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.pay-btn.dis { background: #A9C3F2; }
