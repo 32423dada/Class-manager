@@ -1,0 +1,57 @@
+<view class="result-page essay-result-page">
+  <view wx:if="{{imagePath}}" class="source-strip" bindtap="previewImage">
+    <image class="source-thumb" src="{{imagePath}}" mode="aspectFill" />
+    <view class="source-info">
+      <view class="source-title">{{modeLabel}} · 批改原图</view>
+      <view class="source-time">{{timeText}}</view>
+    </view>
+    <view class="source-action">查看 ›</view>
+  </view>
+
+  <view class="score-card">
+    <view class="score-left">
+      <view class="score-num">{{score}}</view>
+      <view class="score-label">综合评分</view>
+    </view>
+    <view class="score-right">
+      <view class="dimension" wx:for="{{dimensions}}" wx:key="name">
+        <view class="dimension-line">
+          <text>{{item.name}}</text>
+          <text>{{item.score}}/{{item.max}}</text>
+        </view>
+        <view class="dimension-bar">
+          <view class="dimension-fill" style="width:{{item.percent}}%"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-card">
+    <view class="card-head">
+      <view class="card-title">{{title}}</view>
+      <view class="count">{{charCount}} 字</view>
+    </view>
+    <textarea
+      class="essay-textarea"
+      value="{{text}}"
+      bindinput="onTextInput"
+      placeholder="识别出的作文内容会显示在这里"
+      maxlength="-1"
+    ></textarea>
+  </view>
+
+  <view class="feedback-card">
+    <view class="feedback-title good">亮点</view>
+    <view class="feedback-item" wx:for="{{strengths}}" wx:key="*this">· {{item}}</view>
+    <view class="feedback-title improve">建议</view>
+    <view class="feedback-item" wx:for="{{suggestions}}" wx:key="*this">· {{item}}</view>
+  </view>
+
+  <view wx:if="{{dirty}}" class="notice">原文已修改，请重新批改后再保存</view>
+
+  <view class="action-bar">
+    <view class="btn btn-ghost" bindtap="reReview">重新批改</view>
+    <view class="btn btn-ghost" bindtap="copyText">复制评语</view>
+    <view class="btn btn-main" bindtap="saveText">保存记录</view>
+  </view>
+</view>

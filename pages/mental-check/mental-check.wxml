@@ -1,0 +1,59 @@
+<view class="page">
+  <view class="sky">
+    <view class="star star-one"></view>
+    <view class="star star-two"></view>
+    <view class="star star-three"></view>
+    <view class="orbit orbit-one"></view>
+    <view class="orbit orbit-two"></view>
+
+    <view class="camera-wrap" bindtap="takePhoto">
+      <view class="camera-shape">
+        <view class="camera-lens">
+          <view class="lens-dot"></view>
+        </view>
+      </view>
+      <view class="camera-text">点击拍题</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="entries">
+      <view class="entry" bindtap="goWrong">
+        <view class="entry-icon icon-wrong">错</view>
+        <text class="entry-name">错题集</text>
+      </view>
+      <view class="entry" bindtap="goGuide">
+        <view class="entry-icon icon-guide">指南</view>
+        <text class="entry-name">使用指南</text>
+      </view>
+      <button class="entry entry-button" open-type="share">
+        <view class="entry-icon icon-share">享</view>
+        <text class="entry-name">分享好友</text>
+      </button>
+    </view>
+
+    <view class="overview">
+      <view class="overview-head">
+        <text class="overview-title">检查概览</text>
+        <text class="overview-more" bindtap="goWrong">查看错题 ›</text>
+      </view>
+      <view class="metrics">
+        <view class="metric">
+          <view class="metric-value">{{stats.checks}}</view>
+          <view class="metric-label">检查次数</view>
+        </view>
+        <view class="metric">
+          <view class="metric-value">{{stats.accuracy}}<text class="unit">%</text></view>
+          <view class="metric-label">正确率</view>
+        </view>
+        <view class="metric">
+          <view class="metric-value metric-wrong">{{stats.wrong}}</view>
+          <view class="metric-label">错题数量</view>
+        </view>
+      </view>
+      <view class="recent">{{recentText}}</view>
+    </view>
+
+    <view class="tips">请拍摄完整题目和作答，尽量保持纸面平整、光线充足</view>
+  </view>
+</view>

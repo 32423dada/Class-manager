@@ -1,0 +1,49 @@
+<view class="photo-page essay-page">
+  <view class="hero">
+    <view class="hero-spark spark-a"></view>
+    <view class="hero-spark spark-b"></view>
+    <view class="hero-card">
+      <view class="hero-card-head">
+        <view class="hero-dots">
+          <view class="hero-dot"></view>
+          <view class="hero-dot"></view>
+          <view class="hero-dot"></view>
+        </view>
+        <view class="hero-tag">ESSAY</view>
+      </view>
+      <view class="hero-line long"></view>
+      <view class="essay-mark">A</view>
+      <view class="hero-line medium"></view>
+      <view class="essay-mark essay-mark-small">优</view>
+      <view class="hero-line short"></view>
+    </view>
+    <view class="hero-camera">
+      <view class="hero-lens"></view>
+    </view>
+    <view class="hero-caption">语文 / 英语作文，智能批改</view>
+  </view>
+
+  <view class="body">
+    <view class="mode-tabs">
+      <view class="mode-tab {{mode === 'chinese' ? 'active' : ''}}" data-mode="chinese" bindtap="selectMode">语文作文</view>
+      <view class="mode-tab {{mode === 'english' ? 'active' : ''}}" data-mode="english" bindtap="selectMode">英语作文</view>
+    </view>
+
+    <view class="primary-btn" bindtap="takePhoto">拍照 / 选图</view>
+    <view class="hint">识别作文内容，给出评分与修改建议</view>
+
+    <view wx:if="{{records.length}}" class="recent">
+      <view class="recent-head">
+        <view class="recent-title">最近批改</view>
+        <view class="recent-clear" bindtap="clearRecords">清空</view>
+      </view>
+      <view class="record" wx:for="{{records}}" wx:key="id" data-id="{{item.id}}" bindtap="openRecord">
+        <view class="record-top">
+          <text class="record-type">{{item.modeLabel}}</text>
+          <text>{{item.timeText}}</text>
+        </view>
+        <view class="record-text">{{item.title}} · {{item.score}} 分</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,73 @@
+<view class="photo-page coupon-page">
+  <view class="hero">
+    <view class="hero-spark spark-a"></view>
+    <view class="hero-spark spark-b"></view>
+    <view class="hero-card">
+      <view class="hero-card-head">
+        <view class="hero-dots">
+          <view class="hero-dot"></view>
+          <view class="hero-dot"></view>
+          <view class="hero-dot"></view>
+        </view>
+        <view class="hero-tag">COUPON</view>
+      </view>
+      <view class="coupon-big">¥0</view>
+      <view class="hero-line long"></view>
+      <view class="hero-highlight"></view>
+      <view class="hero-line medium"></view>
+    </view>
+    <view class="hero-camera">
+      <view class="hero-lens"></view>
+    </view>
+    <view class="hero-caption">外卖 / 打车 / 门票，每天可领</view>
+  </view>
+
+  <view class="body">
+    <view class="tabs">
+      <view
+        class="tab {{current === item.key ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="switchCategory"
+      >{{item.name}}</view>
+    </view>
+
+    <view wx:if="{{!list.length}}" class="empty">
+      <view class="empty-icon">¥</view>
+      <view class="empty-title">{{current === 'mine' ? '还没有领取优惠券' : '暂无优惠券'}}</view>
+      <view class="empty-text">{{current === 'mine' ? '去外卖、打车或门票分类领取吧' : '稍后再来看看'}}</view>
+    </view>
+
+    <view wx:else>
+      <view class="coupon-card" wx:for="{{list}}" wx:key="id">
+        <view class="coupon-left">
+          <view class="coupon-value"><text class="yuan">¥</text>{{item.value}}</view>
+          <view class="coupon-unit">{{item.unit}}券</view>
+        </view>
+        <view class="coupon-main">
+          <view class="coupon-title">
+            {{item.title}}
+            <text wx:if="{{item.tag}}" class="coupon-tag">{{item.tag}}</text>
+          </view>
+          <view class="coupon-condition">{{item.condition}}</view>
+          <view class="coupon-expiry">{{item.expiry}}</view>
+        </view>
+        <view
+          wx:if="{{current === 'mine'}}"
+          class="coupon-action used"
+          data-id="{{item.id}}"
+          bindtap="useCoupon"
+        >去使用</view>
+        <view
+          wx:else
+          class="coupon-action {{item.claimed ? 'claimed' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="claim"
+        >{{item.claimed ? '已领取' : '领取'}}</view>
+      </view>
+    </view>
+
+    <view class="notice">优惠券为本地演示数据，领取状态每天自动更新。</view>
+  </view>
+</view>

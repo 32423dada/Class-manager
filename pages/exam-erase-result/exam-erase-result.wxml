@@ -1,0 +1,40 @@
+<view class="erase-result-page">
+  <view class="tool-card">
+    <view class="tool-head">
+      <view class="tool-title">白色画笔</view>
+      <view class="tool-size">{{brushSize}}px</view>
+    </view>
+    <slider
+      class="brush-slider"
+      min="8"
+      max="80"
+      value="{{brushSize}}"
+      activeColor="#2BB3A3"
+      block-size="20"
+      bindchanging="onBrushChanging"
+    />
+    <view class="tool-tip">在图片上涂抹手写字迹，白色画笔会覆盖原迹</view>
+  </view>
+
+  <view class="canvas-wrap">
+    <canvas
+      type="2d"
+      id="eraseCanvas"
+      class="erase-canvas"
+      style="width:{{canvasWidth}}px;height:{{canvasHeight}}px;"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtouchcancel="onTouchEnd"
+    ></canvas>
+    <view wx:if="{{!canvasReady}}" class="canvas-loading">图片加载中…</view>
+  </view>
+
+  <view class="notice">这是手动擦除模式，擦除结果仅保存在本机；复杂字迹建议分多次小范围涂抹。</view>
+
+  <view class="action-bar">
+    <view class="btn btn-ghost" bindtap="undo">撤销</view>
+    <view class="btn btn-ghost" bindtap="resetCanvas">重来</view>
+    <view class="btn btn-main {{saving ? 'disabled' : ''}}" bindtap="saveImage">保存到相册</view>
+  </view>
+</view>

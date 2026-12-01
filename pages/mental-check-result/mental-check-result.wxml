@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="summary-card">
+    <view class="summary-top">
+      <view>
+        <view class="summary-label">本次检查</view>
+        <view class="summary-time">{{timeText}}</view>
+      </view>
+      <view class="score">
+        <text class="score-num">{{summary.correct}}</text>
+        <text class="score-total">/{{summary.total}}</text>
+      </view>
+    </view>
+    <view class="progress">
+      <view class="progress-bar" style="width:{{summary.accuracy}}%"></view>
+    </view>
+    <view class="summary-bottom">正确率 {{summary.accuracy}}% · 错题 {{summary.wrong}} 题</view>
+  </view>
+
+  <view wx:if="{{imagePath}}" class="source-card" bindtap="previewImage">
+    <image class="source-image" src="{{imagePath}}" mode="aspectFill" />
+    <view class="source-mask">查看原图</view>
+  </view>
+
+  <view wx:if="{{dirty}}" class="dirty-tip">答案已修改，请点击“重新检查”更新结果</view>
+
+  <view class="section-title">
+    <text>题目明细</text>
+    <text class="section-hint">可修改答案后重新检查</text>
+  </view>
+
+  <view class="q-card" wx:for="{{items}}" wx:key="id">
+    <view class="q-head">
+      <view class="q-index">{{index + 1}}</view>
+      <view class="q-expression">{{item.expression}} = ?</view>
+      <view class="q-status {{item.status}}">{{item.statusText}}</view>
+    </view>
+    <view class="answer-row">
+      <text class="answer-label">你的答案</text>
+      <input
+        class="answer-input"
+        type="number"
+        value="{{item.answer}}"
+        data-index="{{index}}"
+        bindinput="onAnswerInput"
+        placeholder="请输入答案"
+      />
+    </view>
+    <view wx:if="{{item.status === 'wrong'}}" class="correct-row">
+      正确答案：<text class="correct-value">{{item.correctAnswer}}</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <view class="btn btn-secondary" bindtap="recheck">重新检查</view>
+    <view class="btn btn-primary {{saving ? 'disabled' : ''}}" bindtap="saveResult">保存结果并返回</view>
+  </view>
+</view>

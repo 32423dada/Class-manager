@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="header">
+    <view>
+      <view class="title">错题集</view>
+      <view class="subtitle">共 {{items.length}} 道错题 · 按最近时间排序</view>
+    </view>
+    <view wx:if="{{items.length}}" class="clear" bindtap="clearAll">清空</view>
+  </view>
+
+  <view wx:if="{{!items.length}}" class="empty">
+    <view class="empty-icon">√</view>
+    <view class="empty-title">还没有错题</view>
+    <view class="empty-text">完成一次拍题检查后，答错的题目会自动收进这里</view>
+    <view class="empty-btn" bindtap="goCheck">去拍题</view>
+  </view>
+
+  <view wx:else>
+    <view class="wrong-card" wx:for="{{items}}" wx:key="id">
+      <view class="wrong-top">
+        <view class="wrong-index">{{index + 1}}</view>
+        <view class="wrong-expression">{{item.expression}} = ?</view>
+        <view class="wrong-time">{{item.timeText}}</view>
+      </view>
+      <view class="answers">
+        <view class="answer-block wrong-answer">
+          <text class="answer-caption">你的答案</text>
+          <view class="answer-value">{{item.answer || '未作答'}}</view>
+        </view>
+        <view class="answer-block right-answer">
+          <text class="answer-caption">正确答案</text>
+          <view class="answer-value">{{item.correctAnswer}}</view>
+        </view>
+      </view>
+      <view class="card-actions">
+        <view wx:if="{{item.imagePath}}" class="preview" data-index="{{index}}" bindtap="previewImage">查看题目原图</view>
+        <view class="delete" data-id="{{item.id}}" bindtap="removeItem">删除</view>
+      </view>
+    </view>
+  </view>
+</view>

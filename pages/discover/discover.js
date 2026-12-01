@@ -14,6 +14,20 @@ const TOOLS = [
 Page({
   data: { services: SERVICES, tools: TOOLS },
   openItem(e) {
-    wx.showToast({ title: e.currentTarget.dataset.name + '功能待接入', icon: 'none' });
+    const { key, name } = e.currentTarget.dataset;
+    const routes = {
+      math: '/pages/math-study/math-study',
+      coupon: '/pages/coupon/coupon',
+      erase: '/pages/exam-erase/exam-erase',
+      essay: '/pages/essay-review/essay-review',
+      calc: '/pages/mental-check/mental-check',
+      ocr: '/pages/photo-ocr/photo-ocr',
+      translate: '/pages/photo-translate/photo-translate'
+    };
+    if (routes[key]) {
+      wx.navigateTo({ url: routes[key] });
+      return;
+    }
+    wx.showToast({ title: name + '功能待接入', icon: 'none' });
   }
 });

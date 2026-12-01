@@ -1,0 +1,89 @@
+@import '../../utils/photo-result.wxss';
+
+.score-card {
+  display: flex;
+  margin-top: 20rpx;
+  padding: 30rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(140deg, #9B7FEE 0%, #7B5FE0 100%);
+  color: #fff;
+}
+.score-left {
+  width: 180rpx;
+  text-align: center;
+  border-right: 1rpx solid rgba(255, 255, 255, .22);
+}
+.score-num {
+  font-size: 72rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+.score-label {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  opacity: .8;
+}
+.score-right {
+  flex: 1;
+  margin-left: 28rpx;
+}
+.dimension { margin-bottom: 14rpx; }
+.dimension:last-child { margin-bottom: 0; }
+.dimension-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 21rpx;
+  opacity: .9;
+}
+.dimension-bar {
+  height: 8rpx;
+  margin-top: 8rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, .24);
+  overflow: hidden;
+}
+.dimension-fill {
+  height: 100%;
+  border-radius: 8rpx;
+  background: #fff;
+}
+
+.essay-textarea {
+  width: 100%;
+  height: 360rpx;
+  margin-top: 22rpx;
+  padding: 22rpx;
+  border-radius: 18rpx;
+  background: #F7F7FC;
+  color: #2B3548;
+  font-size: 28rpx;
+  line-height: 1.8;
+}
+
+.feedback-card {
+  margin-top: 20rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 6rpx 22rpx rgba(31, 55, 90, .04);
+}
+.feedback-title {
+  margin-bottom: 12rpx;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+.feedback-title.good { color: #28A864; }
+.feedback-title.improve {
+  margin-top: 26rpx;
+  color: #E2864C;
+}
+.feedback-item {
+  margin-top: 8rpx;
+  color: #667186;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.btn-main {
+  background: linear-gradient(135deg, #A78BF0 0%, #7B5FE0 100%);
+}

@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">拍照检查，三步完成</view>
+    <view class="hero-sub">拍下口算题和作答，自动识别并标出错误</view>
+  </view>
+
+  <view class="steps">
+    <view class="step" wx:for="{{steps}}" wx:key="id">
+      <view class="step-no">{{item.no}}</view>
+      <view class="step-body">
+        <view class="step-title">{{item.title}}</view>
+        <view class="step-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="notice">
+    <view class="notice-title">拍摄建议</view>
+    <view class="notice-line">· 尽量正对纸面，避免倾斜和反光</view>
+    <view class="notice-line">· 题目和答案要完整入镜，不要遮挡</view>
+    <view class="notice-line">· 识别后可手动修改答案，再重新检查</view>
+  </view>
+
+  <view class="api-note">当前识别使用本地模拟数据，识别接口已独立封装，可替换为真实服务。</view>
+
+  <view class="start-btn" bindtap="goCheck">开始检查</view>
+</view>

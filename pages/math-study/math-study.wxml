@@ -1,0 +1,74 @@
+<view class="photo-page math-page">
+  <view class="hero">
+    <view class="hero-spark spark-a"></view>
+    <view class="hero-spark spark-b"></view>
+    <view class="hero-card">
+      <view class="hero-card-head">
+        <view class="hero-dots">
+          <view class="hero-dot"></view>
+          <view class="hero-dot"></view>
+          <view class="hero-dot"></view>
+        </view>
+        <view class="hero-tag">MATH</view>
+      </view>
+      <view class="hero-line long"></view>
+      <view class="math-symbol symbol-plus">×</view>
+      <view class="hero-line medium"></view>
+      <view class="math-symbol symbol-div">÷</view>
+      <view class="hero-line short"></view>
+    </view>
+    <view class="hero-camera">
+      <view class="hero-lens"></view>
+    </view>
+    <view class="hero-caption">练口算 · 教材同步 · 每天进步一点</view>
+  </view>
+
+  <view class="body">
+    <view class="section-title">选择年级</view>
+    <view class="grade-grid">
+      <view
+        class="grade-pill {{selectedGrade === item.key ? 'active' : ''}}"
+        wx:for="{{grades}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="selectGrade"
+      >
+        <view class="grade-name">{{item.name}}</view>
+        <view class="grade-desc">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <view class="section-title">练习模式</view>
+    <view class="mode-list">
+      <view
+        class="mode-card {{selectedMode === item.key ? 'active' : ''}}"
+        wx:for="{{modes}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="selectMode"
+      >
+        <view class="mode-name">{{item.name}}</view>
+        <view class="mode-desc">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <view class="stats-card">
+      <view class="stat">
+        <view class="stat-value">{{stats.checks}}</view>
+        <view class="stat-label">练习次数</view>
+      </view>
+      <view class="stat">
+        <view class="stat-value">{{stats.accuracy}}<text class="unit">%</text></view>
+        <view class="stat-label">正确率</view>
+      </view>
+      <view class="stat">
+        <view class="stat-value stat-wrong">{{stats.wrong}}</view>
+        <view class="stat-label">错题数量</view>
+      </view>
+    </view>
+
+    <view class="primary-btn" bindtap="startPractice">开始练习</view>
+    <view class="secondary-btn" bindtap="goWrong">查看错题</view>
+    <view wx:if="{{recentText}}" class="recent-text">{{recentText}}</view>
+  </view>
+</view>
