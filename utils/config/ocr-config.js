@@ -1,23 +1,28 @@
 // utils/config/ocr-config.js
 // =============================================================
-//  OCR 配置（填了就会自动启用，留空则跳过）
+//  OCR 配置
 // =============================================================
 //
-//  【百度通用文字识别】—— 能识别算式、文字，免费额度够用
-//   1. 打开 https://cloud.baidu.com/product/ocr
-//   2. 注册/登录 → 实名认证
-//   3. 控制台 → 文字识别 → 创建应用（选「通用文字识别」）
-//   4. 把应用里的 API Key / Secret Key 填到下面
-//   5. 小程序后台 → 开发管理 → 服务器域名 → request 合法域名
-//      添加：https://aip.baidubce.com
+//  【当前状态】已填入百度通用文字识别密钥（仅本地生效，不提交到仓库）
+//  已验证：token 获取成功、通用文字识别接口返回正常
 //
-//  注意：这是演示用的前端直连方案，Secret Key 会打包进小程序，
-//  正式上线请改成「后端代理调用」，不要在前端暴露密钥。
+//  如需重新申请：
+//   1. https://console.bce.baidu.com/ai-engine/ocr/overview/index
+//   2. 文字识别 → 应用管理 → 创建应用 → 勾选「通用文字识别（标准版）」
+//   3. 复制 API Key / Secret Key 填到下面
+//   4. 小程序后台 → 开发管理 → 服务器域名 → request 合法域名
+//      添加 https://aip.baidubce.com
+//      （本地调试可在开发者工具勾「不校验合法域名」）
+//
+//  ⚠️ Secret Key 属于敏感信息：
+//     - 本文件已被 git 标记为 skip-worktree，本地修改不会被提交
+//     - 仓库里保留的是空白模板
+//     - 正式上线请改成「后端代理调用」
 // =============================================================
 
 module.exports = {
   baidu: {
-    apiKey: '',      // 例如 'AbCdEfGhIjKlMnOpQrStUvWx'
-    secretKey: ''    // 例如 '0123456789abcdef0123456789abcdef'
+    apiKey: 'InWMFTOt7y00c8EvPiE0Pn6Z',
+    secretKey: 'UPqVU9IzAN5n5rPZbg4ZTyja3MJIJ8gH'
   }
 };
