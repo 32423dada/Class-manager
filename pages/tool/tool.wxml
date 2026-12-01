@@ -1,0 +1,103 @@
+<!-- ================= 口算检查助手 ================= -->
+<view class="tool" wx:if="{{type === 'calc'}}">
+
+  <view class="tip">{{conf.tip}}</view>
+
+  <view class="upload" bindtap="pickForCalc">
+    <block wx:if="{{image}}">
+      <image class="shot" src="{{image}}" mode="aspectFill" />
+      <view class="reshoot">重新选择</view>
+    </block>
+    <block wx:else>
+      <view class="plus">＋</view>
+      <view class="upload-text">拍照 / 从相册选择</view>
+    </block>
+  </view>
+
+  <view wx:if="{{ocrTip}}" class="ocr-tip">{{ocrTip}}</view>
+
+  <view class="editor">
+    <view class="card-head">
+      <text class="card-title">识别内容</text>
+      <view class="head-actions">
+        <text class="sample-btn" bindtap="tidy">整理</text>
+        <text class="sample-btn" bindtap="pasteText">粘贴</text>
+        <text class="sample-btn" bindtap="fillSample">示例</text>
+      </view>
+    </view>
+
+    <textarea
+      class="calc-input"
+      value="{{text}}"
+      bindinput="onText"
+      placeholder="每行一条算式"
+      placeholder-class="ph"
+      maxlength="2000"
+    />
+  </view>
+
+  <view class="run-btn" bindtap="run">{{loading ? '识别中…' : conf.action}}</view>
+
+  <view class="result" wx:if="{{stats}}">
+    <view class="result-title">检查结果</view>
+    <view class="stats">
+      共 {{stats.total}} 题 · 正确 {{stats.right}} · 错误 {{stats.wrong}}<text wx:if="{{stats.computed}}"> · 计算 {{stats.computed}}</text><text wx:if="{{stats.invalid}}"> · 无效 {{stats.invalid}}</text>
+    </view>
+    <view
+      class="line {{item.computed ? 'calc' : (item.ok ? 'ok' : (item.error ? 'warn' : 'bad'))}}"
+      wx:for="{{results}}" wx:key="raw"
+    >{{item.display}}</view>
+  </view>
+
+</view>
+
+<!-- ================= 拍照识字 ================= -->
+<view class="ocr-page" wx:elif="{{type === 'ocr'}}">
+
+  <image class="hero" src="/assets/ocr-hero.jpg" mode="aspectFill" />
+
+  <view class="btn-main {{loading ? 'dis' : ''}}" bindtap="pickForOcr">
+    {{loading ? '识别中…' : '拍照 / 选图'}}
+  </view>
+
+  <view class="contact" bindtap="contactService">有问题？点击这里联系客服</view>
+
+  <view wx:if="{{ocrTip}}" class="ocr-tip2">{{ocrTip}}</view>
+
+  <view class="doc" wx:if="{{lines.length}}">
+    <view class="doc-head">
+      <text class="doc-title">识别结果</text>
+      <text class="copy" bindtap="copyText">复制</text>
+    </view>
+    <view class="doc-line" wx:for="{{lines}}" wx:key="*this">{{item}}</view>
+  </view>
+
+</view>
+
+<!-- ================= 拍照翻译 ================= -->
+<view class="ocr-page" wx:else>
+
+  <image class="hero" src="/assets/ocr-hero.jpg" mode="aspectFill" />
+
+  <view class="btn-main {{loading ? 'dis' : ''}}" bindtap="translateZh2En">
+    {{loading ? '翻译中…' : '中文译为英文'}}
+  </view>
+
+  <view class="btn-main {{loading ? 'dis' : ''}}" bindtap="translateEn2Zh">
+    {{loading ? '翻译中…' : '英文译为中文'}}
+  </view>
+
+  <view wx:if="{{ocrTip}}" class="ocr-tip2">{{ocrTip}}</view>
+
+  <view class="doc" wx:if="{{pairs.length}}">
+    <view class="doc-head">
+      <text class="doc-title">翻译结果</text>
+      <text class="copy" bindtap="copyText">复制</text>
+    </view>
+    <view class="pair" wx:for="{{pairs}}" wx:key="src">
+      <view class="pair-src">{{item.src}}</view>
+      <view class="pair-dst">{{item.dst}}</view>
+    </view>
+  </view>
+
+</view>
