@@ -1,0 +1,117 @@
+@import '../../utils/photo-hero.wxss';
+
+.hero { background: linear-gradient(150deg, #FFA85C 0%, #F08A3C 100%); }
+.hero-tag { background: #FFF0E6; color: #F08A3C; }
+.hero-highlight { background: #FFF0E6; }
+.hero-highlight::after { background: #FFB26B; }
+.hero-camera { border-color: #F08A3C; }
+.hero-lens { background: #FFA85C; }
+
+.primary-btn {
+  background: linear-gradient(135deg, #FFA85C 0%, #F08A3C 100%);
+  box-shadow: 0 14rpx 28rpx rgba(240, 138, 60, .22);
+}
+.secondary-btn {
+  background: #FFF0E6;
+  color: #E27A2A;
+  box-shadow: none;
+}
+.recent-text {
+  margin-top: 24rpx;
+  color: #A0A9B7;
+  font-size: 23rpx;
+  text-align: center;
+}
+
+.section-title {
+  margin: 0 4rpx 18rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #25314A;
+}
+.grade-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.grade-pill {
+  width: calc(50% - 8rpx);
+  padding: 22rpx;
+  border-radius: 20rpx;
+  background: #fff;
+  box-shadow: 0 6rpx 20rpx rgba(31, 55, 90, .04);
+}
+.grade-pill.active {
+  background: #FFF0E6;
+  box-shadow: inset 0 0 0 2rpx #F08A3C;
+}
+.grade-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #25314A;
+}
+.grade-desc {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: #98A2B0;
+}
+
+.mode-list {
+  margin-top: 8rpx;
+}
+.mode-card {
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: #fff;
+  box-shadow: 0 6rpx 20rpx rgba(31, 55, 90, .04);
+}
+.mode-card.active {
+  box-shadow: inset 0 0 0 2rpx #F08A3C;
+}
+.mode-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #25314A;
+}
+.mode-desc {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #98A2B0;
+}
+
+.stats-card {
+  display: flex;
+  margin: 30rpx 0;
+  padding: 26rpx 0;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 6rpx 20rpx rgba(31, 55, 90, .04);
+}
+.stat {
+  flex: 1;
+  text-align: center;
+  border-right: 1rpx solid #F0F2F6;
+}
+.stat:last-child { border-right: 0; }
+.stat-value {
+  color: #F08A3C;
+  font-size: 38rpx;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.stat-wrong { color: #EC6259; }
+.unit { font-size: 22rpx; }
+.stat-label {
+  margin-top: 10rpx;
+  color: #98A2B0;
+  font-size: 21rpx;
+}
+
+.math-symbol {
+  position: absolute;
+  font-size: 52rpx;
+  font-weight: 700;
+}
+.symbol-plus { right: 54rpx; top: 126rpx; color: #F08A3C; transform: rotate(-12deg); }
+.symbol-div { right: 92rpx; top: 228rpx; color: #EF8B7D; transform: rotate(10deg); }

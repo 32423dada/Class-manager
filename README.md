@@ -253,14 +253,18 @@
 
 ### 2.15 工具箱（发现页）
 
-对应页面：`discover`、`print-orders`、`cloud-print`、`print-list`、`upload-local`、`upload-image`、`upload-netdisk`、`preview`、`print-settings`、`batch-settings`、`pay`、`address`、`order-detail`、`refund`
+对应页面：`discover`、`math-study`、`math-practice`、`math-result`、`math-study-wrong`、`coupon`、`exam-erase`、`exam-erase-result`、`essay-review`、`essay-review-result`、`mental-check`、`mental-check-result`、`mental-check-wrong`、`mental-check-guide`、`photo-ocr`、`photo-ocr-result`、`photo-translate`、`photo-translate-result`、`print-orders`、`cloud-print`、`print-list`、`upload-local`、`upload-image`、`upload-netdisk`、`preview`、`print-settings`、`batch-settings`、`pay`、`address`、`order-detail`、`refund`
 
 | 功能 | 优先级 | 状态 |
 | --- | --- | --- |
 | 点兵点将（随机点名） | P1 | 未开始 |
-| 口算检查助手（拍照检测） | P2 | 占位（仅入口） |
-| 拍照识字 | P2 | 占位（仅入口） |
-| 拍照翻译 | P2 | 占位（仅入口） |
+| 数学自主学 | P2 | 已实现完整流程（本地出题、判题、记录与错题集） |
+| 0元优惠券 | P2 | 已实现完整流程（本地模拟领券，每日重置） |
+| 试卷擦除 | P2 | 已实现完整流程（Canvas 手动擦除 + 本地记录） |
+| 作文批改 | P2 | 已实现完整流程（本地模拟批改，接口已封装在 `essay-review.js`） |
+| 口算检查助手（拍照检测） | P2 | 已实现完整流程（本地模拟识别，接口已封装在 `mental-math.js`） |
+| 拍照识字 | P2 | 已实现完整流程（本地模拟识别，接口已封装在 `photo-text.js`） |
+| 拍照翻译 | P2 | 已实现完整流程（本地模拟翻译，接口已封装在 `photo-text.js`） |
 | 免费课件教案 | P2 | 未开始 |
 | 云打印 | P2 | 占位（11 个页面覆盖上传 → 预览 → 设置 → 下单 → 支付 → 退款全流程 UI，计价规则在 `print-price.js`，无真实供应链） |
 

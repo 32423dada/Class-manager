@@ -1,0 +1,41 @@
+<view class="result-page">
+  <view class="summary-card">
+    <view class="summary-top">
+      <view>
+        <view class="summary-label">{{gradeName}} · {{modeName}}</view>
+        <view class="summary-time">{{timeText}} · 用时 {{elapsedText}}</view>
+      </view>
+      <view class="score">
+        <text class="score-num">{{summary.correct}}</text>
+        <text class="score-total">/{{summary.total}}</text>
+      </view>
+    </view>
+    <view class="progress">
+      <view class="progress-bar" style="width:{{summary.accuracy}}%"></view>
+    </view>
+    <view class="summary-bottom">正确率 {{summary.accuracy}}% · 错题 {{summary.wrong}} 题</view>
+  </view>
+
+  <view class="section-title">
+    <text>答题明细</text>
+    <text class="section-hint">答错的题会自动加入错题集</text>
+  </view>
+
+  <view class="q-card" wx:for="{{items}}" wx:key="id">
+    <view class="q-head">
+      <view class="q-index">{{index + 1}}</view>
+      <view class="q-expression">{{item.expression}} = ?</view>
+      <view class="q-status {{item.status}}">{{item.statusText}}</view>
+    </view>
+    <view class="q-meta">{{item.topic}}</view>
+    <view class="q-answers">
+      <view>你的答案：<text class="user-answer {{item.status}}">{{item.userAnswer || '未作答'}}</text></view>
+      <view wx:if="{{item.status === 'wrong'}}">正确答案：<text class="correct-answer">{{item.correctAnswer}}</text></view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <view class="btn btn-secondary" bindtap="practiceAgain">再练一组</view>
+    <view class="btn btn-primary" bindtap="finish">完成并返回</view>
+  </view>
+</view>

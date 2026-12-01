@@ -1,0 +1,47 @@
+<view class="practice-page">
+  <view class="practice-head">
+    <view>
+      <view class="practice-title">{{gradeName}} · {{modeName}}</view>
+      <view class="practice-sub">第 {{current + 1}} / {{questions.length}} 题</view>
+    </view>
+    <view class="timer">{{elapsedText}}</view>
+  </view>
+
+  <view class="progress">
+    <view class="progress-bar" style="width:{{progress}}%"></view>
+  </view>
+
+  <view class="question-card" wx:for="{{questions}}" wx:for-index="i" wx:for-item="q" wx:if="{{i === current}}">
+    <view class="topic">{{q.topic}}</view>
+    <view class="expression">{{q.expression}} = ?</view>
+    <input
+      class="answer-input"
+      type="number"
+      value="{{answers[i]}}"
+      data-index="{{i}}"
+      bindinput="onAnswerInput"
+      placeholder="请输入答案"
+    />
+  </view>
+
+  <view class="nav-row">
+    <view class="nav-btn {{current === 0 ? 'disabled' : ''}}" bindtap="prev">上一题</view>
+    <view class="nav-btn next" bindtap="next">下一题</view>
+  </view>
+
+  <view class="sheet-card">
+    <view class="sheet-title">答题板</view>
+    <view class="sheet-grid">
+      <view
+        class="sheet-item {{answers[index] ? 'done' : ''}} {{index === current ? 'current' : ''}}"
+        wx:for="{{questions}}"
+        wx:for-index="index"
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="goTo"
+      >{{index + 1}}</view>
+    </view>
+  </view>
+
+  <view class="submit-btn" bindtap="submit">提交练习</view>
+</view>

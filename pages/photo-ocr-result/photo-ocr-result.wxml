@@ -1,0 +1,32 @@
+<view class="result-page">
+  <view wx:if="{{imagePath}}" class="source-strip" bindtap="previewImage">
+    <image class="source-thumb" src="{{imagePath}}" mode="aspectFill" />
+    <view class="source-info">
+      <view class="source-title">识别原图</view>
+      <view class="source-time">{{timeText}}</view>
+    </view>
+    <view class="source-action">查看 ›</view>
+  </view>
+
+  <view class="result-card">
+    <view class="card-head">
+      <view class="card-title">识别文字</view>
+      <view class="count">{{charCount}} 字</view>
+    </view>
+    <textarea
+      class="text-area"
+      value="{{text}}"
+      bindinput="onTextInput"
+      placeholder="识别出的文字会显示在这里"
+      maxlength="-1"
+    ></textarea>
+  </view>
+
+  <view wx:if="{{dirty}}" class="notice">文字已修改，记得点击“保存记录”</view>
+
+  <view class="action-bar">
+    <view class="btn btn-ghost" bindtap="reRecognize">重新识别</view>
+    <view class="btn btn-ghost" bindtap="copyText">复制文字</view>
+    <view class="btn btn-main" bindtap="saveText">保存记录</view>
+  </view>
+</view>

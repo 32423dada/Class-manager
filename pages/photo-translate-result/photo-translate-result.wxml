@@ -1,0 +1,45 @@
+<view class="result-page">
+  <view wx:if="{{imagePath}}" class="source-strip" bindtap="previewImage">
+    <image class="source-thumb" src="{{imagePath}}" mode="aspectFill" />
+    <view class="source-info">
+      <view class="source-title">翻译原图</view>
+      <view class="source-time">{{timeText}}</view>
+    </view>
+    <view class="source-action">查看 ›</view>
+  </view>
+
+  <view class="mode-row">
+    <view class="mode-pill">{{modeLabel}}</view>
+    <view class="swap" bindtap="swapMode">交换语言</view>
+  </view>
+
+  <view class="result-card">
+    <view class="card-head">
+      <view class="card-title">原文</view>
+      <view class="count">{{sourceCount}} 字</view>
+    </view>
+    <textarea
+      class="text-area"
+      value="{{sourceText}}"
+      bindinput="onSourceInput"
+      placeholder="识别出的原文会显示在这里"
+      maxlength="-1"
+    ></textarea>
+  </view>
+
+  <view class="translated-card">
+    <view class="card-head">
+      <view class="card-title">译文</view>
+      <view class="count">{{translatedCount}} 字</view>
+    </view>
+    <view class="translated-box">{{translatedText || '点击“重新翻译”生成译文'}}</view>
+  </view>
+
+  <view wx:if="{{dirty}}" class="notice">原文已修改，请重新翻译后再保存</view>
+
+  <view class="action-bar">
+    <view class="btn btn-ghost" bindtap="retranslate">重新翻译</view>
+    <view class="btn btn-ghost" bindtap="copyText">复制译文</view>
+    <view class="btn btn-main" bindtap="saveText">保存记录</view>
+  </view>
+</view>

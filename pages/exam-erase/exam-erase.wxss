@@ -1,0 +1,25 @@
+@import '../../utils/photo-hero.wxss';
+
+.hero { background: linear-gradient(150deg, #4BCBBC 0%, #28A89A 100%); }
+.hero-tag { background: #E4F7F4; color: #28A89A; }
+.hero-highlight { background: #E4F7F4; }
+.hero-highlight::after { background: #6AD2C4; }
+.hero-camera { border-color: #28A89A; }
+.hero-lens { background: #4BCBBC; }
+
+.primary-btn {
+  background: linear-gradient(135deg, #58D2C3 0%, #28A89A 100%);
+  box-shadow: 0 14rpx 28rpx rgba(40, 168, 154, .22);
+}
+.record-type { color: #28A89A; }
+
+.erase-scribble {
+  position: absolute;
+  height: 10rpx;
+  border-radius: 8rpx;
+  background: #7C8AA8;
+  transform: rotate(-4deg);
+  opacity: .75;
+}
+.scribble-one { left: 48rpx; top: 128rpx; width: 190rpx; }
+.scribble-two { right: 54rpx; top: 230rpx; width: 150rpx; transform: rotate(5deg); }

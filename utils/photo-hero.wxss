@@ -1,0 +1,217 @@
+.photo-page { min-height: 100vh; background: #F7F8FA; }
+
+.hero {
+  position: relative;
+  height: 470rpx;
+  overflow: hidden;
+  background: linear-gradient(150deg, #3C8DF8 0%, #2E7BF0 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -150rpx;
+  top: -230rpx;
+  width: 580rpx;
+  height: 580rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  left: -180rpx;
+  bottom: -260rpx;
+  width: 520rpx;
+  height: 520rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+}
+.hero-spark {
+  position: absolute;
+  width: 18rpx;
+  height: 18rpx;
+  background: rgba(255, 255, 255, .8);
+  transform: rotate(45deg);
+}
+.spark-a { left: 70rpx; top: 110rpx; }
+.spark-b { right: 90rpx; top: 190rpx; width: 12rpx; height: 12rpx; }
+
+.hero-card {
+  position: absolute;
+  left: 50%;
+  top: 62rpx;
+  width: 390rpx;
+  height: 320rpx;
+  margin-left: -195rpx;
+  padding: 28rpx 30rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 26rpx 50rpx rgba(15, 55, 120, .24);
+  transform: rotate(-3deg);
+}
+.hero-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hero-dots {
+  display: flex;
+  gap: 10rpx;
+}
+.hero-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #D8E3F5;
+}
+.hero-dot:first-child { background: #F3A7A0; }
+.hero-dot:nth-child(2) { background: #F2D08C; }
+.hero-tag {
+  padding: 6rpx 14rpx;
+  border-radius: 20rpx;
+  background: #EAF2FF;
+  color: #3C8DF8;
+  font-size: 18rpx;
+  font-weight: 700;
+}
+.hero-line {
+  height: 14rpx;
+  margin-top: 24rpx;
+  border-radius: 8rpx;
+  background: #E5EBF6;
+}
+.hero-line.long { width: 100%; }
+.hero-line.medium { width: 78%; }
+.hero-line.short { width: 56%; }
+.hero-highlight {
+  width: 70%;
+  height: 30rpx;
+  margin-top: 28rpx;
+  border-radius: 16rpx;
+  background: #DDF5E7;
+}
+.hero-highlight::after {
+  content: '';
+  display: block;
+  width: 46%;
+  height: 100%;
+  border-radius: 16rpx;
+  background: #55C986;
+}
+
+.hero-camera {
+  position: absolute;
+  left: 50%;
+  bottom: -32rpx;
+  width: 116rpx;
+  height: 116rpx;
+  margin-left: -58rpx;
+  border: 12rpx solid #2E7BF0;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 30rpx rgba(15, 55, 120, .2);
+}
+.hero-lens {
+  width: 54rpx;
+  height: 54rpx;
+  border: 8rpx solid #DCE8FA;
+  border-radius: 50%;
+  background: #3C8DF8;
+}
+.hero-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16rpx;
+  color: rgba(255, 255, 255, .86);
+  font-size: 21rpx;
+  text-align: center;
+}
+
+.body {
+  position: relative;
+  min-height: calc(100vh - 434rpx);
+  margin-top: -36rpx;
+  padding: 44rpx 28rpx 60rpx;
+  border-radius: 36rpx 36rpx 0 0;
+  background: #F7F8FA;
+}
+
+.primary-btn,
+.secondary-btn {
+  width: 100%;
+  height: 96rpx;
+  margin-bottom: 24rpx;
+  border-radius: 48rpx;
+  color: #fff;
+  font-size: 31rpx;
+  font-weight: 600;
+  text-align: center;
+  line-height: 96rpx;
+  box-shadow: 0 14rpx 28rpx rgba(47, 125, 245, .22);
+}
+.primary-btn {
+  background: linear-gradient(135deg, #4B9BFF 0%, #2E7BF0 100%);
+}
+.secondary-btn {
+  background: linear-gradient(135deg, #61A8FF 0%, #3D8CF5 100%);
+}
+.primary-btn:active,
+.secondary-btn:active { opacity: .9; }
+
+.hint {
+  margin-top: 10rpx;
+  color: #AFB7C4;
+  font-size: 22rpx;
+  text-align: center;
+}
+.hint-text { color: #8E99AB; }
+
+.recent {
+  margin-top: 58rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(31, 55, 90, .04);
+}
+.recent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+.recent-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #25314A;
+}
+.recent-clear {
+  color: #98A2B0;
+  font-size: 22rpx;
+}
+.record {
+  padding: 20rpx 0;
+  border-top: 1rpx solid #F1F3F7;
+}
+.record-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: #98A2B0;
+}
+.record-type {
+  color: #3C8DF8;
+  font-weight: 600;
+}
+.record-text {
+  margin-top: 10rpx;
+  color: #5B6678;
+  font-size: 24rpx;
+  line-height: 1.6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

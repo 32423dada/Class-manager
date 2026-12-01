@@ -1,0 +1,141 @@
+.result-page {
+  min-height: 100vh;
+  padding: 28rpx 28rpx calc(190rpx + env(safe-area-inset-bottom));
+  background: #F5F7FB;
+}
+
+.source-strip {
+  display: flex;
+  align-items: center;
+  padding: 18rpx;
+  border-radius: 22rpx;
+  background: #fff;
+  box-shadow: 0 6rpx 22rpx rgba(31, 55, 90, .04);
+}
+.source-thumb {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 16rpx;
+  background: #E5EBF6;
+}
+.source-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+.source-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #25314A;
+}
+.source-time {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #98A2B0;
+}
+.source-action {
+  color: #3C8DF8;
+  font-size: 23rpx;
+}
+
+.result-card,
+.translated-card {
+  margin-top: 20rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 6rpx 22rpx rgba(31, 55, 90, .04);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-title {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #25314A;
+}
+.count {
+  color: #98A2B0;
+  font-size: 22rpx;
+}
+.text-area {
+  width: 100%;
+  height: 320rpx;
+  margin-top: 22rpx;
+  padding: 22rpx;
+  border-radius: 18rpx;
+  background: #F5F7FB;
+  color: #2B3548;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+.translated-box {
+  min-height: 180rpx;
+  margin-top: 22rpx;
+  padding: 24rpx;
+  border-radius: 18rpx;
+  background: #EAF2FF;
+  color: #1E3157;
+  font-size: 29rpx;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.notice {
+  margin-top: 20rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 16rpx;
+  background: #FFF6E5;
+  color: #B77A15;
+  font-size: 22rpx;
+}
+
+.mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 26rpx 4rpx 0;
+}
+.mode-pill {
+  padding: 10rpx 22rpx;
+  border-radius: 28rpx;
+  background: #E7F0FF;
+  color: #2E7BF0;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.swap {
+  color: #7D8798;
+  font-size: 23rpx;
+}
+
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 16rpx;
+  padding: 20rpx 28rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -8rpx 28rpx rgba(31, 55, 90, .06);
+}
+.btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  text-align: center;
+  line-height: 88rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.btn-ghost {
+  background: #EEF3FA;
+  color: #4B5B74;
+}
+.btn-main {
+  background: linear-gradient(135deg, #4B9BFF 0%, #2E7BF0 100%);
+  color: #fff;
+}
