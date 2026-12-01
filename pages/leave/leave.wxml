@@ -1,0 +1,96 @@
+<view class="page">
+  <view class="card hero">
+    <view class="title">请假管理</view>
+    <view class="sub-title">{{roleLabel}}视角 · 请假申请与审批</view>
+    <view class="stat-row">
+      <view class="stat-item">
+        <view class="stat-num orange">{{counts.pending}}</view>
+        <view class="muted small">待审批</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num green">{{counts.approved}}</view>
+        <view class="muted small">已通过</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num red">{{counts.rejected}}</view>
+        <view class="muted small">已驳回</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">{{counts.total}}</view>
+        <view class="muted small">共 {{counts.total}} 条</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{canApply}}" class="card">
+    <view class="section-head"><text class="name">发起请假</text></view>
+    <view class="form-field">
+      <text>学生姓名</text>
+      <input value="{{form.studentName}}" placeholder="请输入学生姓名" data-key="studentName" bindinput="onFormInput" />
+    </view>
+    <view class="form-field">
+      <text>请假类型</text>
+      <picker mode="selector" range="{{types}}" bindchange="onType">
+        <view class="picker-value">{{form.type}} ›</view>
+      </picker>
+    </view>
+    <view class="form-field">
+      <text>开始日期</text>
+      <picker mode="date" value="{{form.startDate}}" data-key="startDate" bindchange="onFormInput">
+        <view class="picker-value">{{form.startDate}} ›</view>
+      </picker>
+    </view>
+    <view class="form-field">
+      <text>结束日期</text>
+      <picker mode="date" value="{{form.endDate}}" data-key="endDate" bindchange="onFormInput">
+        <view class="picker-value">{{form.endDate}} ›</view>
+      </picker>
+    </view>
+    <view class="form-field column">
+      <text>请假事由</text>
+      <textarea placeholder="请说明请假原因" value="{{form.reason}}" data-key="reason" bindinput="onFormInput" />
+    </view>
+    <view class="primary-btn apply-btn" bindtap="submitApply">提交请假申请</view>
+  </view>
+
+  <view wx:elif="{{canApprove}}" class="card approve-tip">
+    <view class="title small-title">老师审批区</view>
+    <view class="muted">学生提交请假后，可在这里批准或驳回，并填写审批意见。</view>
+  </view>
+
+  <view class="section-head">
+    <text class="name">请假记录</text>
+    <text class="more">{{shown.length}} 条</text>
+  </view>
+
+  <scroll-view scroll-x class="filter-row">
+    <view
+      wx:for="{{filters}}"
+      wx:key="key"
+      class="filter-chip {{filter === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="setFilter"
+    >{{item.text}}</view>
+  </scroll-view>
+
+  <view wx:if="{{!shown.length}}" class="empty-tip">暂无请假记录</view>
+
+  <view wx:for="{{shown}}" wx:key="id" class="card request-card">
+    <view class="row between">
+      <view class="request-name">{{item.studentName}} <text class="muted small">{{item.type}}</text></view>
+      <text class="status {{item.status}}">{{item.statusText}}</text>
+    </view>
+    <view class="muted small request-meta">{{item.dateText}}</view>
+    <view class="request-reason">{{item.reason}}</view>
+    <view wx:if="{{item.comment}}" class="comment">审批意见：{{item.comment}}</view>
+    <view wx:if="{{item.approver}}" class="muted small request-meta">审批人：{{item.approver}}</view>
+
+    <view wx:if="{{canApprove && item.status === 'pending'}}" class="action-row">
+      <view class="mini-btn ghost" data-id="{{item.id}}" bindtap="reject">驳回</view>
+      <view class="mini-btn" data-id="{{item.id}}" bindtap="approve">批准</view>
+    </view>
+    <view wx:if="{{item.canWithdraw}}" class="action-row">
+      <view class="mini-btn ghost" data-id="{{item.id}}" bindtap="withdraw">撤回申请</view>
+    </view>
+  </view>
+</view>

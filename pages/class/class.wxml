@@ -18,13 +18,71 @@
 
     <view class="class-card" bindtap="openClass">
       <text class="class-name">{{joined.name}}</text>
-      <text wx:if="{{showMgr}}" class="class-mgr" catchtap="openClassMgr">班级管理 ›</text>
+      <text wx:if="{{canManageClass}}" class="class-mgr" catchtap="openClassMgr">班级管理 ›</text>
       <text class="class-chevron">›</text>
+    </view>
+
+    <view class="overview-card">
+      <view class="overview-item">
+        <view class="overview-num">{{overview.studentCount}}</view>
+        <view class="overview-label">学生</view>
+      </view>
+      <view class="overview-item">
+        <view class="overview-num">{{overview.teacherCount}}</view>
+        <view class="overview-label">老师</view>
+      </view>
+      <view class="overview-item">
+        <view class="overview-num orange">{{overview.pending}}</view>
+        <view class="overview-label">待完成</view>
+      </view>
+      <view class="overview-item">
+        <view class="overview-num green">{{overview.checkinRate}}%</view>
+        <view class="overview-label">打卡完成</view>
+      </view>
+    </view>
+
+    <view wx:if="{{canPublish}}" class="quick-actions">
+      <view class="quick-btn" data-url="/pages/publish/publish?type=notice" bindtap="goUrl">发通知</view>
+      <view class="quick-btn" data-url="/pages/publish/publish?type=homework" bindtap="goUrl">发作业</view>
+      <view class="quick-btn ghost" bindtap="openClass">邀请家长</view>
+    </view>
+    <view wx:elif="{{showMgr}}" class="quick-actions">
+      <view class="quick-btn" data-url="/pages/task/task" bindtap="goUrl">查看任务</view>
+      <view class="quick-btn" data-url="/pages/feature/feature?name=班级统计" bindtap="goUrl">班级统计</view>
+      <view class="quick-btn ghost" bindtap="openClass">邀请亲属</view>
+    </view>
+
+    <view class="task-card">
+      <view class="section-line">
+        <text class="section-title">近期任务</text>
+        <text class="section-more" data-url="/pages/task/task" bindtap="goUrl">查看全部 ›</text>
+      </view>
+      <scroll-view scroll-x class="task-scroll">
+        <view
+          wx:for="{{taskCards}}"
+          wx:key="id"
+          class="task-item"
+          data-id="{{item.id}}"
+          bindtap="openTask"
+        >
+          <view class="task-top">
+            <text class="task-tag">{{item.type}}</text>
+            <text class="task-status">{{item.status}}</text>
+          </view>
+          <view class="task-title">{{item.title}}</view>
+          <view class="task-meta">{{item.subject}} · 截止 {{item.deadline}}</view>
+          <view class="progress-bar"><view class="progress-inner" style="width:{{item.rate}}%"></view></view>
+          <view class="task-foot">
+            <text>完成 {{item.progressText}}</text>
+            <text>{{item.rate}}%</text>
+          </view>
+        </view>
+      </scroll-view>
     </view>
 
     <view class="tools-card">
       <view wx:if="{{!collapsed}}" class="tools-grid">
-        <view class="tool" wx:for="{{tools}}" wx:key="key" data-name="{{item.name}}" bindtap="openTool">
+        <view class="tool" wx:for="{{tools}}" wx:key="key" data-key="{{item.key}}" data-name="{{item.name}}" bindtap="openTool">
           <view class="tool-icon">{{item.icon}}</view>
           <text class="tool-name">{{item.name}}</text>
         </view>
@@ -52,6 +110,84 @@
       <view wx:if="{{sheet==='schoolRole'}}" class="role-options">
         <view bindtap="setRole" data-role="学生/家长">学生/家长</view><view bindtap="setRole" data-role="普通老师">普通老师</view><view bindtap="setRole" data-role="学校管理员">学校管理员<text class="opt-desc">校长、副校长、教导主任、年级主任、后勤主任等</text></view>
       </view>
+    </view>
+  </view>
+
+  <view wx:if="{{detailSheet}}" class="mask" bindtap="closeDetail">
+    <view class="sheet detail-sheet" catchtap="stop">
+      <view class="sheet-head">
+        <text bindtap="closeDetail">关闭</text>
+        <text>{{detailTitle}}</text>
+        <text></text>
+      </view>
+
+      <block wx:if="{{detail}}">
+        <view class="detail-info">
+          <view class="detail-name">{{detail.name}}</view>
+          <view class="detail-sub">{{detail.school}} {{detail.grade}} · 口令 {{detail.code}}</view>
+          <view class="detail-actions">
+            <view wx:if="{{canManageClass}}" class="small-btn" bindtap="startEditInfo">编辑资料</view>
+            <view wx:if="{{canManageClass && isOwner}}" class="small-btn" bindtap="resetCode">重置口令</view>
+          </view>
+        </view>
+
+        <view wx:if="{{editingInfo}}" class="detail-edit">
+          <view class="edit-field">
+            <text>班级名称</text>
+            <input value="{{infoForm.name}}" data-key="name" bindinput="onInfoInput" />
+          </view>
+          <view class="edit-field">
+            <text>学校</text>
+            <input value="{{infoForm.school}}" data-key="school" bindinput="onInfoInput" />
+          </view>
+          <view class="edit-field">
+            <text>年级</text>
+            <picker mode="selector" range="{{grades}}" value="{{gradeIndex}}" bindchange="onGrade">
+              <view class="picker-value">{{infoForm.grade}} ›</view>
+            </picker>
+          </view>
+          <view class="edit-actions">
+            <view class="small-btn plain" bindtap="cancelEditInfo">取消</view>
+            <view class="small-btn" bindtap="saveInfo">保存</view>
+          </view>
+        </view>
+
+        <view class="member-head">老师（{{teachers.length}}）</view>
+        <view wx:for="{{teachers}}" wx:key="_id" class="member-row">
+          <view class="avatar">{{item.avatarText}}</view>
+          <view class="member-main">
+            <view class="member-name">{{item.name}}</view>
+            <view class="member-sub">{{item.phoneText}}</view>
+          </view>
+          <view wx:if="{{canManageClass}}" class="small-btn danger" data-id="{{item._id}}" data-name="{{item.name}}" bindtap="removeMember">移除</view>
+        </view>
+
+        <view class="member-head">学生名册（{{allGroups.length}}）</view>
+        <input class="member-search" placeholder="搜索学生姓名 / 学号 / 家长" value="{{keyword}}" bindinput="onMemberSearch" />
+        <view wx:if="{{keyword}}" class="clear-search" bindtap="clearMemberSearch">清除搜索</view>
+
+        <view wx:if="{{!groups.length}}" class="no-result">{{allGroups.length ? '没有匹配的学生' : '还没有学生加入'}}</view>
+        <view wx:for="{{groups}}" wx:key="key" class="member-group">
+          <view class="group-head" data-key="{{item.key}}" bindtap="toggleGroup">
+            <view class="avatar">{{item.avatarText}}</view>
+            <view class="member-main">
+              <view class="member-name">{{item.studentName}}<text wx:if="{{item.studentNo}}" class="member-sub">（{{item.studentNo}} 号）</text></view>
+              <view class="member-sub">{{item.members.length}} 位家长 / 学生</view>
+            </view>
+            <view class="group-toggle">{{item.expanded ? '收起' : '展开'}}</view>
+          </view>
+          <view wx:if="{{item.expanded}}" class="group-members">
+            <view wx:for="{{item.members}}" wx:for-item="m" wx:key="_id" class="member-row">
+              <view class="avatar small">{{m.avatarText}}</view>
+              <view class="member-main">
+                <view class="member-name">{{m.name}}<text class="member-tag">{{m.relationText}}</text></view>
+                <view class="member-sub">{{m.phoneText}}</view>
+              </view>
+              <view wx:if="{{canManageClass}}" class="small-btn danger" data-id="{{m._id}}" data-name="{{m.name}}" bindtap="removeMember">移除</view>
+            </view>
+          </view>
+        </view>
+      </block>
     </view>
   </view>
 </view>

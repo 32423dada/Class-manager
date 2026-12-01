@@ -1,0 +1,98 @@
+<view class="page">
+  <view class="card hero">
+    <view class="title">班级课程表</view>
+    <view class="sub-title">{{roleLabel}}视角 · 班级课程安排与日历查看</view>
+    <view class="stat-row">
+      <view class="stat-item">
+        <view class="stat-num">{{courses.length}}</view>
+        <view class="muted small">本周课程</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num orange">{{todayCourses.length}}</view>
+        <view class="muted small">{{todayText}}课程</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num green">{{days.length}}</view>
+        <view class="muted small">教学日</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card today-card">
+    <view class="section-head"><text class="name">今日课程</text><text class="more">{{todayText}}</text></view>
+    <view wx:if="{{!todayCourses.length}}" class="empty-tip small-empty">今天没有课程安排</view>
+    <view wx:for="{{todayCourses}}" wx:key="id" class="today-item">
+      <view class="period-tag">第{{item.period}}节</view>
+      <view class="today-main">
+        <view class="course-name">{{item.subject}}</view>
+        <view class="muted small">{{item.time}} · {{item.teacher}} · {{item.room}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{canEdit}}" class="card">
+    <view class="section-head"><text class="name">编辑课程</text><text class="more">{{days[dayIndex]}} 第{{periodIndex + 1}}节</text></view>
+    <view class="form-field">
+      <text>星期</text>
+      <picker mode="selector" range="{{days}}" value="{{dayIndex}}" bindchange="onDay">
+        <view class="picker-value">{{days[dayIndex]}} ›</view>
+      </picker>
+    </view>
+    <view class="form-field">
+      <text>节次</text>
+      <picker mode="selector" range="{{periods}}" range-key="time" value="{{periodIndex}}" bindchange="onPeriod">
+        <view class="picker-value">第{{periodIndex + 1}}节 · {{periods[periodIndex].time}} ›</view>
+      </picker>
+    </view>
+    <view class="form-field">
+      <text>课程</text>
+      <input value="{{form.subject}}" placeholder="如：语文" data-key="subject" bindinput="onFormInput" />
+    </view>
+    <view class="form-field">
+      <text>老师</text>
+      <input value="{{form.teacher}}" placeholder="任课老师" data-key="teacher" bindinput="onFormInput" />
+    </view>
+    <view class="form-field">
+      <text>地点</text>
+      <input value="{{form.room}}" placeholder="如：三年级（2）班" data-key="room" bindinput="onFormInput" />
+    </view>
+    <view class="action-row">
+      <view class="mini-btn ghost" bindtap="removeCourse">清除该节</view>
+      <view class="mini-btn" bindtap="saveCourse">保存课程</view>
+    </view>
+  </view>
+
+  <view class="section-head"><text class="name">班级课程表</text><text class="more">点击格子可选择节次</text></view>
+  <view class="card table-card">
+    <view class="grid-row head">
+      <view class="time-cell head-cell">时间</view>
+      <view
+        wx:for="{{days}}"
+        wx:key="*this"
+        class="day-cell head-cell {{index === todayIndex ? 'today-col' : ''}}"
+      >{{item}}</view>
+    </view>
+    <view wx:for="{{rows}}" wx:key="period" wx:for-item="row" class="grid-row">
+      <view class="time-cell">
+        <view>{{row.time}}</view>
+        <view class="muted small">{{row.period}}</view>
+      </view>
+      <view
+        wx:for="{{row.cells}}"
+        wx:for-item="cell"
+        wx:for-index="dayIdx"
+        wx:key="index"
+        class="day-cell {{dayIdx === todayIndex ? 'today-col' : ''}} {{cell.empty ? 'empty' : ''}}"
+        data-day="{{dayIdx}}"
+        data-period="{{row.period}}"
+        bindtap="onCellTap"
+      >
+        <block wx:if="{{!cell.empty}}">
+          <view class="subject">{{cell.subject}}</view>
+          <view class="teacher">{{cell.teacher}}</view>
+        </block>
+        <block wx:else>—</block>
+      </view>
+    </view>
+  </view>
+</view>

@@ -25,3 +25,62 @@ page{background:#F6F7F9}.class-page{min-height:100vh;background:#F6F7F9}
 .tool-icon{width:64rpx;height:64rpx;border-radius:16rpx;background:#EAF3FF;color:#2F7CF6;font-size:28rpx;display:flex;align-items:center;justify-content:center}
 .tool-name{font-size:21rpx;color:#4A5361}
 .collapse{text-align:center;color:#9AA3AF;font-size:22rpx;padding:22rpx 0 12rpx}
+
+/* 班级概览 */
+.overview-card{display:flex;background:#fff;border-radius:26rpx;margin:22rpx 28rpx 0;padding:24rpx 0}
+.overview-item{flex:1;text-align:center;border-right:1rpx solid #F0F2F6}
+.overview-item:last-child{border-right:0}
+.overview-num{font-size:38rpx;font-weight:700;color:#3478F6}
+.overview-num.orange{color:#FF8A3D}
+.overview-num.green{color:#22B573}
+.overview-label{font-size:21rpx;color:#8A94A6;margin-top:6rpx}
+
+/* 快捷操作 */
+.quick-actions{display:flex;gap:16rpx;margin:20rpx 28rpx 0}
+.quick-btn{flex:1;background:#3478F6;color:#fff;border-radius:18rpx;padding:20rpx 0;text-align:center;font-size:25rpx;font-weight:600}
+.quick-btn.ghost{background:#EAF3FF;color:#3478F6}
+
+/* 近期任务 */
+.task-card{background:#fff;border-radius:26rpx;margin:22rpx 28rpx 0;padding:24rpx 0 18rpx 26rpx}
+.section-line{display:flex;align-items:center;justify-content:space-between;padding-right:26rpx;margin-bottom:18rpx}
+.section-title{font-size:28rpx;font-weight:700;color:#1F2A3D}
+.section-more{font-size:22rpx;color:#3478F6}
+.task-scroll{width:100%;white-space:nowrap}
+.task-item{display:inline-block;width:430rpx;vertical-align:top;background:#F7F9FC;border-radius:20rpx;padding:20rpx;margin-right:18rpx;white-space:normal}
+.task-top{display:flex;justify-content:space-between;align-items:center}
+.task-tag{font-size:20rpx;color:#3478F6;background:#EAF3FF;border-radius:10rpx;padding:4rpx 12rpx}
+.task-status{font-size:20rpx;color:#8A94A6}
+.task-title{font-size:27rpx;font-weight:600;color:#202A3A;margin-top:14rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-meta{font-size:21rpx;color:#8A94A6;margin-top:8rpx}
+.progress-bar{height:10rpx;background:#E9EEF5;border-radius:6rpx;margin-top:18rpx;overflow:hidden}
+.progress-inner{height:100%;background:#3478F6;border-radius:6rpx}
+.task-foot{display:flex;justify-content:space-between;font-size:21rpx;color:#8A94A6;margin-top:10rpx}
+
+/* 班级详情面板 */
+.detail-sheet{max-height:84vh;overflow-y:auto;border-radius:28rpx 28rpx 0 0;padding-bottom:60rpx}
+.detail-info{padding:10rpx 8rpx 24rpx;border-bottom:1rpx solid #F0F2F6}
+.detail-name{font-size:36rpx;font-weight:700;color:#1F2A3D}
+.detail-sub{font-size:23rpx;color:#8A94A6;margin-top:10rpx}
+.detail-actions{display:flex;gap:16rpx;margin-top:20rpx}
+.small-btn{font-size:22rpx;color:#fff;background:#3478F6;border-radius:24rpx;padding:10rpx 24rpx;text-align:center}
+.small-btn.plain{background:#EAF3FF;color:#3478F6}
+.small-btn.danger{background:#FFF0EF;color:#FF6B62}
+.detail-edit{padding:24rpx 8rpx;border-bottom:1rpx solid #F0F2F6}
+.edit-field{display:flex;align-items:center;justify-content:space-between;padding:16rpx 0;border-bottom:1rpx solid #F5F6F8}
+.edit-field text{font-size:25rpx;color:#7D8798;flex-shrink:0}
+.edit-field input,.picker-value{font-size:27rpx;color:#202A3A;text-align:right;flex:1;margin-left:30rpx}
+.edit-actions{display:flex;gap:16rpx;margin-top:24rpx}
+.edit-actions .small-btn{flex:1}
+.member-head{font-size:26rpx;font-weight:700;color:#1F2A3D;margin:28rpx 8rpx 14rpx}
+.member-search{width:100%;background:#F5F7FB;border-radius:16rpx;padding:18rpx 22rpx;font-size:26rpx;color:#202A3A}
+.clear-search{font-size:22rpx;color:#3478F6;margin:12rpx 8rpx 0}
+.no-result{text-align:center;color:#A3A3A3;font-size:24rpx;padding:36rpx 0}
+.member-group{margin-top:16rpx;background:#F7F9FC;border-radius:18rpx;padding:8rpx 18rpx}
+.group-head,.member-row{display:flex;align-items:center;gap:16rpx;padding:16rpx 0}
+.group-toggle{font-size:22rpx;color:#8A94A6}
+.group-members{border-top:1rpx solid #E9EDF3;padding:8rpx 0}
+.avatar.small{width:52rpx;height:52rpx;font-size:22rpx}
+.member-main{flex:1;min-width:0}
+.member-name{font-size:27rpx;color:#202A3A}
+.member-sub{font-size:22rpx;color:#8A94A6;margin-top:6rpx}
+.member-tag{font-size:19rpx;color:#3478F6;background:#EAF3FF;border-radius:10rpx;padding:3rpx 10rpx;margin-left:10rpx}

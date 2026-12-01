@@ -1,0 +1,86 @@
+<view class="page">
+  <view class="card hero">
+    <view class="title">值日表</view>
+    <view class="sub-title">{{roleLabel}}视角 · 值日安排、轮换记录、完成情况</view>
+    <view class="stat-row">
+      <view class="stat-item">
+        <view class="stat-num">{{stats.total}}</view>
+        <view class="muted small">本周安排</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num green">{{stats.done}}</view>
+        <view class="muted small">已完成</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num orange">{{stats.pending}}</view>
+        <view class="muted small">待完成</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">{{stats.groups}}</view>
+        <view class="muted small">轮换小组</view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view scroll-x class="filter-row">
+    <view wx:for="{{tabs}}" wx:key="key" class="filter-chip {{tab === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="setTab">{{item.text}}</view>
+  </scroll-view>
+
+  <block wx:if="{{tab === 'roster'}}">
+    <view wx:if="{{canManage}}" class="card">
+      <view class="section-head"><text class="name">编辑值日安排</text><text class="more">{{days[dayIndex]}}</text></view>
+      <view class="form-field">
+        <text>星期</text>
+        <picker mode="selector" range="{{days}}" value="{{dayIndex}}" bindchange="onDay">
+          <view class="picker-value">{{days[dayIndex]}} ›</view>
+        </picker>
+      </view>
+      <view class="form-field">
+        <text>值日学生</text>
+        <input placeholder="如：李明、张浩" value="{{form.students}}" data-key="students" bindinput="onFormInput" />
+      </view>
+      <view class="form-field">
+        <text>值日任务</text>
+        <input placeholder="如：教室卫生" value="{{form.task}}" data-key="task" bindinput="onFormInput" />
+      </view>
+      <view class="primary-btn apply-btn" bindtap="saveAssignment">保存安排</view>
+    </view>
+
+    <view class="section-head"><text class="name">本周值日安排</text></view>
+    <view wx:if="{{!assignments.length}}" class="empty-tip">暂无值日安排</view>
+    <view wx:for="{{assignments}}" wx:key="id" class="card record-card" data-index="{{index}}" bindtap="selectDay">
+      <view class="row between">
+        <view class="record-title">{{item.dayText}} <text class="muted small">{{item.students}}</text></view>
+        <text class="status {{item.done ? 'done' : 'pending'}}">{{item.statusText}}</text>
+      </view>
+      <view class="muted small record-meta">{{item.task || '未填写任务'}}</view>
+      <view wx:if="{{canManage && !item.done}}" class="action-row">
+        <view class="mini-btn" data-day="{{item.day}}" catchtap="markDone">标记完成</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:elif="{{tab === 'rotation'}}">
+    <view class="section-head"><text class="name">值日轮换分组</text></view>
+    <view wx:if="{{!groups.length}}" class="empty-tip">暂无分组</view>
+    <view wx:for="{{groups}}" wx:key="id" class="card group-card">
+      <view class="row between">
+        <view class="record-title">{{item.name}}</view>
+        <text class="group-order">第 {{item.order}} 组</text>
+      </view>
+      <view class="muted small record-meta">{{item.members}}</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="section-head"><text class="name">值日完成记录</text><text class="more">{{records.length}} 条</text></view>
+    <view wx:if="{{!records.length}}" class="empty-tip">暂无完成记录</view>
+    <view wx:for="{{records}}" wx:key="id" class="card record-card">
+      <view class="row between">
+        <view class="record-title">{{item.dayText}} <text class="muted small">{{item.students}}</text></view>
+        <text class="status done">已完成</text>
+      </view>
+      <view class="muted small record-meta">{{item.task}} · {{item.dateText}} · {{item.checkedBy}}</view>
+    </view>
+  </block>
+</view>

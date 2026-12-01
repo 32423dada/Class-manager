@@ -10,5 +10,6 @@
   </view>
   <view class="section-head"><text class="name">提交情况</text><text class="more">{{task.done}}/{{task.total}} 人已完成</text></view>
   <view class="card stats"><view class="row between"><text>已提交</text><text class="green">{{task.done}} 人</text></view><view class="bar"><view style="width:{{task.done/task.total*100}}%"></view></view><view class="row between"><text>未提交</text><text class="orange">{{task.total-task.done}} 人</text></view></view>
-  <view class="card submit-box"><view class="label">我的提交</view><textarea placeholder="填写文字说明（演示）" value="{{answer}}" bindinput="inputAnswer"/><view class="upload" bindtap="upload">＋ 添加图片 / 文件</view><button class="primary-btn" bindtap="submit">提交作业</button></view>
+  <view wx:if="{{canSubmit}}" class="card submit-box"><view class="label">我的提交</view><textarea placeholder="填写文字说明（演示）" value="{{answer}}" bindinput="inputAnswer"/><view class="upload" bindtap="upload">＋ 添加图片 / 文件</view><button class="primary-btn" bindtap="submit">提交作业</button></view>
+  <view wx:else class="card submit-box"><view class="label">老师视角</view><view class="muted small">老师无需提交作业，可在此查看学生完成情况。</view></view>
 </view>

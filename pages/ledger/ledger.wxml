@@ -1,0 +1,90 @@
+<view class="page">
+  <view class="card hero">
+    <view class="title">记账本</view>
+    <view class="sub-title">{{roleLabel}}视角 · 费用项目、缴费登记与统计</view>
+    <view class="stat-row">
+      <view class="stat-item">
+        <view class="stat-num">{{stats.items}}</view>
+        <view class="muted small">费用项目</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num green">{{stats.paid}}</view>
+        <view class="muted small">已缴</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num orange">{{stats.unpaid}}</view>
+        <view class="muted small">待缴</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num">¥{{stats.amount}}</view>
+        <view class="muted small">已收金额</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{canManage}}" class="card">
+    <view class="section-head"><text class="name">创建费用项目</text></view>
+    <view class="form-field">
+      <text>项目名称</text>
+      <input placeholder="如：本学期班费" value="{{teacherForm.title}}" data-key="title" bindinput="onTeacherInput" />
+    </view>
+    <view class="form-field">
+      <text>金额</text>
+      <input type="digit" placeholder="0.00" value="{{teacherForm.amount}}" data-key="amount" bindinput="onTeacherInput" />
+    </view>
+    <view class="form-field">
+      <text>截止日期</text>
+      <picker mode="date" value="{{teacherForm.deadline}}" data-key="deadline" bindchange="onTeacherInput">
+        <view class="picker-value">{{teacherForm.deadline || '请选择'}} ›</view>
+      </picker>
+    </view>
+    <view class="form-field">
+      <text>说明</text>
+      <input placeholder="费用用途" value="{{teacherForm.desc}}" data-key="desc" bindinput="onTeacherInput" />
+    </view>
+    <view class="primary-btn apply-btn" bindtap="addItem">创建项目</view>
+  </view>
+
+  <view wx:if="{{canPay}}" class="card">
+    <view class="section-head"><text class="name">我要缴费</text></view>
+    <view class="form-field">
+      <text>缴费项目</text>
+      <picker mode="selector" range="{{items}}" range-key="title" value="{{parentForm.itemIndex}}" bindchange="onParentItem">
+        <view class="picker-value">{{items[parentForm.itemIndex].title || '暂无项目'}} ›</view>
+      </picker>
+    </view>
+    <view class="form-field">
+      <text>学生姓名</text>
+      <input placeholder="请输入学生姓名" value="{{parentForm.studentName}}" data-key="studentName" bindinput="onParentInput" />
+    </view>
+    <view class="primary-btn apply-btn" bindtap="pay">确认缴费</view>
+  </view>
+
+  <view class="section-head"><text class="name">费用项目</text><text class="more">{{items.length}} 项</text></view>
+  <view wx:if="{{!items.length}}" class="empty-tip">暂无费用项目</view>
+  <view wx:for="{{items}}" wx:key="id" class="card item-card">
+    <view class="row between">
+      <view class="item-title">{{item.title}}</view>
+      <view class="item-amount">¥{{item.amount}}</view>
+    </view>
+    <view class="muted small item-meta">截止 {{item.deadline || '不限'}} · {{item.desc || '无说明'}}</view>
+  </view>
+
+  <view class="section-head"><text class="name">缴费记录</text><text class="more">{{shown.length}} 条</text></view>
+  <scroll-view scroll-x class="filter-row">
+    <view wx:for="{{filters}}" wx:key="key" class="filter-chip {{filter === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="setFilter">{{item.text}}</view>
+  </scroll-view>
+  <view wx:if="{{!shown.length}}" class="empty-tip">暂无缴费记录</view>
+  <view wx:for="{{shown}}" wx:key="id" class="card record-card">
+    <view class="row between">
+      <view class="record-title">{{item.studentName}} <text class="muted small">{{item.itemTitle}}</text></view>
+      <text class="status {{item.status}}">{{item.statusText}}</text>
+    </view>
+    <view class="muted small record-meta">¥{{item.amount}} · {{item.dateText || '未缴费'}}</view>
+    <view wx:if="{{canManage}}" class="action-row">
+      <view class="mini-btn ghost" data-id="{{item.id}}" data-status="{{item.status}}" bindtap="toggleRecord">
+        {{item.status === 'paid' ? '改为待缴' : '标记已缴'}}
+      </view>
+    </view>
+  </view>
+</view>

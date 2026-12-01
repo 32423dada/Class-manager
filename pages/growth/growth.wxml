@@ -1,0 +1,77 @@
+<view class="page">
+  <view class="card hero">
+    <view class="title">成长记录</view>
+    <view class="sub-title">{{roleLabel}}视角 · 成长档案、奖励记录、阶段报告</view>
+    <view class="stat-row">
+      <view class="stat-item">
+        <view class="stat-num">{{counts.total}}</view>
+        <view class="muted small">总记录</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num orange">{{counts.flowers}}</view>
+        <view class="muted small">累计红花</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num green">{{counts.report}}</view>
+        <view class="muted small">成长报告</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{canAdd}}" class="card">
+    <view class="section-head"><text class="name">添加成长记录</text></view>
+    <view class="form-field">
+      <text>学生姓名</text>
+      <input value="{{form.studentName}}" placeholder="请输入学生姓名" data-key="studentName" bindinput="onFormInput" />
+    </view>
+    <view class="form-field">
+      <text>记录类型</text>
+      <picker mode="selector" range="{{types}}" value="{{typeIndex}}" bindchange="onType">
+        <view class="picker-value">{{types[typeIndex]}} ›</view>
+      </picker>
+    </view>
+    <view class="form-field">
+      <text>记录标题</text>
+      <input value="{{form.title}}" placeholder="如：课堂发言进步明显" data-key="title" bindinput="onFormInput" />
+    </view>
+    <view wx:if="{{typeIndex === 1}}" class="form-field">
+      <text>红花数量</text>
+      <input type="number" value="{{form.flowers}}" data-key="flowers" bindinput="onFormInput" />
+    </view>
+    <view class="form-field column">
+      <text>记录内容</text>
+      <textarea placeholder="写下具体的表现或奖励原因" value="{{form.content}}" data-key="content" bindinput="onFormInput" />
+    </view>
+    <view class="action-row">
+      <view class="mini-btn ghost" bindtap="generateReport">生成报告</view>
+      <view class="mini-btn" bindtap="addRecord">保存记录</view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <text class="name">记录列表</text>
+    <text class="more">{{shown.length}} 条</text>
+  </view>
+
+  <scroll-view scroll-x class="filter-row">
+    <view
+      wx:for="{{filters}}"
+      wx:key="key"
+      class="filter-chip {{filter === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="setFilter"
+    >{{item.text}}</view>
+  </scroll-view>
+
+  <view wx:if="{{!shown.length}}" class="empty-tip">暂无成长记录</view>
+
+  <view wx:for="{{shown}}" wx:key="id" class="card record-card">
+    <view class="row between">
+      <view class="record-title"><text class="record-icon">{{item.typeIcon}}</text>{{item.title}}</view>
+      <text class="type-tag {{item.type}}">{{item.typeText}}</text>
+    </view>
+    <view class="muted small record-meta">{{item.studentName}} · {{item.dateText}} · {{item.author}}</view>
+    <view class="record-content">{{item.content}}</view>
+    <view wx:if="{{item.flowers > 0}}" class="flower-tag">🌸 {{item.flowers}} 朵红花</view>
+  </view>
+</view>

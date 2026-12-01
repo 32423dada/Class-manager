@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="card hero">
+    <view class="title">班级相册</view>
+    <view class="sub-title">{{roleLabel}}视角 · 资料共享、文件存储、班级相册</view>
+    <view class="stat-row">
+      <view class="stat-item">
+        <view class="stat-num">{{stats.total}}</view>
+        <view class="muted small">全部文件</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num green">{{stats.photos}}</view>
+        <view class="muted small">相册照片</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-num orange">{{stats.docs}}</view>
+        <view class="muted small">资料文件</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card upload-card">
+    <view class="section-head"><text class="name">上传</text></view>
+    <view class="upload-actions">
+      <view class="upload-btn" bindtap="uploadImage">＋ 上传照片</view>
+      <view class="upload-btn ghost" bindtap="uploadFile">＋ 上传文件</view>
+    </view>
+  </view>
+
+  <scroll-view scroll-x class="filter-row">
+    <view wx:for="{{tabs}}" wx:key="key" class="filter-chip {{tab === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="setTab">{{item.text}}</view>
+  </scroll-view>
+
+  <block wx:if="{{tab === 'files'}}">
+    <view wx:if="{{!files.length}}" class="empty-tip">暂无文件</view>
+    <view wx:for="{{files}}" wx:key="id" class="card file-card" data-id="{{item.id}}" bindtap="preview">
+      <view class="file-icon">{{item.icon}}</view>
+      <view class="file-main">
+        <view class="file-name">{{item.name}}</view>
+        <view class="muted small">{{item.uploader}} · {{item.sizeText}} · {{item.dateText}}</view>
+      </view>
+      <view wx:if="{{canManage || item.uploader === userName}}" class="delete-btn" data-id="{{item.id}}" catchtap="removeFile">删除</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{!album.length}}" class="empty-tip">暂无班级相册照片</view>
+    <view class="photo-grid">
+      <view wx:for="{{album}}" wx:key="id" class="photo-item" data-id="{{item.id}}" bindtap="preview">
+        <image wx:if="{{item.path}}" src="{{item.path}}" mode="aspectFill" class="photo-img" />
+        <view wx:else class="photo-placeholder">📷</view>
+        <view class="photo-name">{{item.name}}</view>
+      </view>
+    </view>
+  </block>
+</view>

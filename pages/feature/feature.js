@@ -43,6 +43,11 @@ const config = {
     ['奖励学生', '给学生发放奖励', '＋'],
     ['排行榜', '查看班级积分排行', '🏆']
   ],
+  growth: [
+    ['成长档案', '查看学生成长档案', '🌱'],
+    ['奖励记录', '查看红花与表扬记录', '🌸'],
+    ['成长报告', '生成阶段性成长总结', '📄']
+  ],
   reading: [
     ['发布跟读', '创建跟读任务', '＋'],
     ['发布听写', '创建听写任务', '🎧'],
@@ -57,6 +62,11 @@ const config = {
     ['班级课程表', '查看每周课程安排', '🗓'],
     ['编辑课程', '调整课程安排', '＋']
   ],
+  duty: [
+    ['本周值日', '查看本周值日安排', '🗓'],
+    ['值日轮换', '查看轮换分组与顺序', '🔄'],
+    ['值日记录', '查看每日完成情况', '✓']
+  ],
   payment: [
     ['费用项目', '创建班级费用项目', '＋'],
     ['缴费记录', '查看登记与统计', '💳']
@@ -65,10 +75,12 @@ const config = {
 // 首页入口只带 name，这里把中文名映射回模块 id
 const NAME_TO_ID = {
   '普通作业': 'homework', '打卡': 'checkin', '发成绩': 'score', '测验': 'exam',
-  '成绩分析': 'score', '签到': 'checkin', '快速登记': 'survey', '填表统计': 'survey',
+  '成绩分析': 'score', '签到': 'checkin', '填表统计': 'survey',
   '收退款': 'payment', '通知': 'notice', '接龙': 'survey', '家长签': 'survey',
   '展开更多': 'toolbox', '作业反馈统计': 'homework', '学生表现记录': 'flower',
-  '班级通知': 'notice', '班级相册': 'drive'
+  '班级通知': 'notice', '班级相册': 'drive',
+  '相册网盘': 'drive', '班级课表': 'calendar', '记账本': 'payment',
+  '值日表': 'duty', '成长记录': 'growth'
 };
 // 各模块「发布/创建」跳发布页时使用的 type
 const PUBLISH_TYPE = {
@@ -89,20 +101,22 @@ Page({
     recentDesc: '创建内容后，最近记录会显示在这里。'
   },
   onLoad(o) {
-    const id = o.id || NAME_TO_ID[decodeURIComponent(o.name || '')] || 'homework';
-    const f = features.find(x => x.id === id) || features[0];
+    const name = decodeURIComponent(o.name || '');
+    const id = o.id || NAME_TO_ID[name] || '';
+    const f = features.find(x => x.id === id);
+    const configured = config[id];
     this.setData({
       id,
-      name: decodeURIComponent(o.name || f.name),
-      desc: f.desc,
-      icon: f.icon,
-      entries: (config[id] || config.homework).map(x => ({
+      name: name || (f && f.name) || '功能',
+      desc: f ? f.desc : '该功能页面正在建设中',
+      icon: f ? f.icon : '🛠',
+      entries: (configured || []).map(x => ({
         label: x[0],
         desc: x[1],
         icon: x[2]
       })),
-      recentTitle: id === 'homework' ? '数学练习册第 32 页' : '最近一次班级活动',
-      recentDesc: '演示数据 · 三年级（2）班'
+      recentTitle: configured ? (id === 'homework' ? '数学练习册第 32 页' : '最近一次班级活动') : '暂无记录',
+      recentDesc: configured ? '演示数据 · 三年级（2）班' : '该功能尚未接入演示数据。'
     })
   },
   openEntry(e) {
