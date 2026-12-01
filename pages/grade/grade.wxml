@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="tip" wx:if="{{task}}">{{task.title}} · 共 {{subs.length}} 份提交</view>
+
+  <view class="card sub" wx:for="{{subs}}" wx:key="id">
+    <view class="row between">
+      <text class="name">{{item.studentName}}</text>
+      <text class="status {{item.status==='graded'?'done':''}}">{{item.statusText}}</text>
+    </view>
+    <view class="content" wx:if="{{item.content}}">{{item.content}}</view>
+    <view class="images" wx:if="{{item.images.length}}">
+      <image wx:for="{{item.images}}" wx:for-item="img" wx:for-index="idx" wx:key="*this"
+             src="{{img}}" mode="aspectFill" class="thumb"
+             data-id="{{item.id}}" data-index="{{idx}}" bindtap="preview"></image>
+    </view>
+    <view class="row between foot">
+      <text class="score">{{item.scoreText}}</text>
+      <text class="btn" data-id="{{item.id}}" bindtap="edit">批改</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{subs.length===0}}">还没有学生提交</view>
+
+  <view class="mask" wx:if="{{editing}}" bindtap="close">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-head">
+        <text class="cancel" bindtap="close">取消</text>
+        <text class="sheet-title">批改 {{editing.studentName}}</text>
+        <text class="save" bindtap="save">保存</text>
+      </view>
+      <view class="field">
+        <text class="label">得分</text>
+        <input type="number" placeholder="0 - 100" value="{{score}}" bindinput="inputScore"/>
+      </view>
+      <view class="field">
+        <text class="label">评语</text>
+        <textarea placeholder="写点评语，学生和家⻓都能看到" value="{{comment}}" bindinput="inputComment" maxlength="200"/>
+      </view>
+      <view class="field row">
+        <text class="label">设为优秀作业</text>
+        <switch checked="{{excellent}}" color="#2F7CF6" bindchange="toggleExcellent"/>
+      </view>
+    </view>
+  </view>
+</view>

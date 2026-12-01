@@ -1,0 +1,9 @@
+<view class="page" wx:if="{{msg}}">
+  <view class="card">
+    <view class="title">{{msg.title}}</view>
+    <view class="meta">{{msg.from}} · {{msg.time}}</view>
+    <view class="divider"></view>
+    <view class="content">{{msg.desc}}</view>
+  </view>
+  <view class="tip">该消息由班级小管家系统发出，仅保存在本机。</view>
+</view>

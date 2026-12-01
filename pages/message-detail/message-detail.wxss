@@ -1,0 +1,8 @@
+page{background:#F5F7FB}
+.page{padding:24rpx 28rpx 60rpx}
+.card{background:#fff;border-radius:22rpx;padding:30rpx}
+.title{font-size:32rpx;font-weight:700;color:#1F2A3D}
+.meta{font-size:22rpx;color:#9AA3AF;margin-top:12rpx}
+.divider{height:1rpx;background:#F0F2F6;margin:24rpx 0}
+.content{font-size:27rpx;color:#333;line-height:1.9;white-space:pre-wrap}
+.tip{text-align:center;font-size:21rpx;color:#B4BAC4;margin-top:30rpx}

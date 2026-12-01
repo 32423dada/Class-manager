@@ -1,0 +1,19 @@
+page{background:#F5F6F8}
+.page{min-height:100vh;padding:24rpx 28rpx 60rpx;background:#F5F6F8}
+.card{background:#fff;border-radius:24rpx;padding:26rpx}
+.card.empty{color:#9AA3AF;font-size:24rpx;text-align:center;padding:50rpx 0}
+.s-name{font-size:34rpx;font-weight:700;color:#222}
+.s-sub{font-size:22rpx;color:#9AA3AF;margin-top:8rpx}
+.section-title{font-size:26rpx;color:#6B7280;margin:30rpx 6rpx 14rpx}
+.list{padding:6rpx 26rpx}
+.row{display:flex;align-items:center;gap:18rpx;height:96rpx;border-bottom:1rpx solid #F2F4F7}
+.row:last-child{border-bottom:0}
+.dot{width:56rpx;height:56rpx;border-radius:50%;background:#EAF3FF;color:#2F7CF6;
+     font-size:24rpx;display:flex;align-items:center;justify-content:center}
+.rel{font-size:27rpx;color:#222;flex:1}
+.self{font-size:20rpx;color:#2F7CF6;background:#EAF3FF;border-radius:8rpx;padding:4rpx 10rpx}
+.none{color:#9AA3AF;font-size:24rpx;text-align:center;padding:30rpx 0}
+.primary{margin-top:36rpx;height:88rpx;line-height:88rpx;background:#2F7CF6;color:#fff;
+         font-size:30rpx;font-weight:600;border-radius:44rpx}
+.link{text-align:center;color:#2F7CF6;font-size:25rpx;padding:26rpx 0 0}
+.note{margin-top:20rpx;font-size:21rpx;color:#B4BAC4;text-align:center;line-height:1.7}

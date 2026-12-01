@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="card" wx:if="{{student}}">
+    <view class="s-name">{{student.name}}</view>
+    <view class="s-sub">{{className}} · {{student.relation || '家长'}}</view>
+  </view>
+  <view class="card empty" wx:else>还没有添加孩子，先去学生档案添加</view>
+
+  <view class="section-title">已绑定的家长（{{parents.length}}人）</view>
+  <view class="card list">
+    <view class="row" wx:for="{{parents}}" wx:key="id">
+      <view class="dot">{{item.initial}}</view>
+      <text class="rel">{{item.relation}}</text>
+      <text wx:if="{{item.self}}" class="self">我</text>
+    </view>
+    <view wx:if="{{parents.length===0}}" class="none">暂无绑定</view>
+  </view>
+
+  <button class="primary" bindtap="invite">邀请其他家长</button>
+  <view class="link" bindtap="addChild">＋ 添加/切换孩子</view>
+  <view class="note">一个孩子可以绑定多位家长，家长加入班级后即可看到同一份作业与通知。</view>
+</view>

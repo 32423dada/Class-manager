@@ -1,0 +1,26 @@
+page{background:#F5F7FB}
+.page{padding:24rpx 28rpx 60rpx}
+.row{display:flex;align-items:center}.between{justify-content:space-between}
+.card{background:#fff;border-radius:22rpx;padding:24rpx 26rpx;margin-bottom:18rpx}
+.tip{font-size:23rpx;color:#9AA3AF;padding:0 6rpx 18rpx}
+.name{font-size:28rpx;font-weight:600;color:#222}
+.status{font-size:21rpx;color:#F08A3C}
+.status.done{color:#2BB3A3}
+.content{font-size:25rpx;color:#4A5361;line-height:1.7;margin:12rpx 0 4rpx}
+.images{display:flex;gap:12rpx;flex-wrap:wrap;margin:12rpx 0}
+.thumb{width:130rpx;height:130rpx;border-radius:10rpx;background:#F5F6F8}
+.foot{margin-top:14rpx}
+.score{font-size:24rpx;color:#2F7CF6;font-weight:600}
+.btn{font-size:24rpx;color:#fff;background:#2F7CF6;border-radius:26rpx;padding:8rpx 26rpx}
+.empty{text-align:center;color:#9AA3AF;font-size:24rpx;padding:80rpx 0}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:20}
+.sheet{width:100%;background:#fff;border-radius:24rpx 24rpx 0 0;padding:20rpx 30rpx calc(30rpx + env(safe-area-inset-bottom))}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;height:80rpx;
+            font-size:26rpx;color:#6B7280;border-bottom:1rpx solid #F2F4F7}
+.sheet-title{font-size:27rpx;font-weight:600;color:#222}
+.save{color:#2F7CF6;font-weight:600}
+.field{display:flex;align-items:flex-start;gap:16rpx;padding:22rpx 0;border-bottom:1rpx solid #F7F8FA}
+.field.row{align-items:center;justify-content:space-between}
+.label{width:150rpx;font-size:26rpx;color:#4A5361;flex-shrink:0;line-height:52rpx}
+.field input{flex:1;height:52rpx;font-size:26rpx}
+.field textarea{flex:1;min-height:110rpx;font-size:26rpx}

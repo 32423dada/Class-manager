@@ -1,0 +1,86 @@
+<view class="mg-page">
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <block wx:else>
+    <!-- 班级信息与邀请 -->
+    <view class="hero">
+      <view class="hero-name">{{cls.name}}</view>
+      <view class="hero-sub">口令 {{code}} · {{cls.owner || '我'}}创建</view>
+      <view class="hero-actions">
+        <view class="hero-btn" bindtap="copyCode">复制口令</view>
+        <button class="hero-btn solid" open-type="share">邀请家长加入</button>
+      </view>
+    </view>
+
+    <!-- 统计 -->
+    <view class="stat-row">
+      <view class="stat">
+        <text class="stat-num">{{stats.total}}</text>
+        <text class="stat-label">学生</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num">{{stats.bound}}</text>
+        <text class="stat-label">已绑家长</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num highlight">{{stats.pending}}</text>
+        <text class="stat-label">待审核</text>
+      </view>
+    </view>
+
+    <!-- 入班审核 -->
+    <view wx:if="{{requests.length}}" class="card">
+      <view class="card-head">
+        <text>入班申请</text>
+        <text class="card-count">{{requests.length}}</text>
+      </view>
+      <view class="req" wx:for="{{requests}}" wx:key="id">
+        <view class="req-main">
+          <view class="req-name">{{item.name}}</view>
+          <view class="req-sub">{{item.relation}} · 学生 {{item.student}}</view>
+        </view>
+        <view class="req-btns">
+          <text class="btn-reject" data-id="{{item.id}}" bindtap="reject">拒绝</text>
+          <text class="btn-approve" data-id="{{item.id}}" bindtap="approve">同意</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 成员列表 -->
+    <view class="card">
+      <view class="card-head">
+        <text>班级成员</text>
+        <text class="card-count">{{list.length}}/{{stats.total}}</text>
+      </view>
+      <view class="search-row">
+        <input placeholder="搜索姓名 / 学号 / 家长" value="{{keyword}}" bindinput="onKeyword"/>
+      </view>
+      <view wx:if="{{!list.length}}" class="empty">没有匹配的成员</view>
+      <view class="member" wx:for="{{list}}" wx:key="id" data-index="{{index}}" bindtap="openMember">
+        <view class="m-no">{{item.studentNo}}</view>
+        <view class="m-main">
+          <view class="m-name">{{item.name}}<text wx:if="{{item.seat}}" class="m-seat">座位 {{item.seat}}</text></view>
+          <view class="m-parent {{item.parentBound ? '' : 'unbound'}}">{{item.parentBound ? item.parent : '未绑定家长'}}</view>
+        </view>
+        <text class="m-chevron">›</text>
+      </view>
+    </view>
+
+    <!-- 班级设置 -->
+    <view class="card">
+      <view class="card-head"><text>班级设置</text></view>
+      <view class="row" bindtap="rename">
+        <text>修改班级名称</text>
+        <text class="row-chevron">›</text>
+      </view>
+      <view class="row danger" bindtap="dissolve">
+        <text>解散班级</text>
+        <text class="row-chevron">›</text>
+      </view>
+    </view>
+
+    <view class="foot-tip">成员数据当前保存在本地，接入后端后由班级服务统一同步</view>
+  </block>
+
+</view>

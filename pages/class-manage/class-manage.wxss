@@ -1,0 +1,58 @@
+page{background:#F4F6F8}
+.mg-page{min-height:100vh;padding:24rpx 24rpx 60rpx;box-sizing:border-box}
+.loading{padding-top:200rpx;text-align:center;color:#8B93A3;font-size:26rpx}
+
+/* 班级信息卡 */
+.hero{background:linear-gradient(135deg,#3B8CF8,#2F6FE8);border-radius:26rpx;padding:30rpx 28rpx;color:#fff;box-shadow:0 10rpx 30rpx rgba(47,111,232,.22)}
+.hero-name{font-size:38rpx;font-weight:700}
+.hero-sub{font-size:23rpx;opacity:.86;margin-top:10rpx}
+.hero-actions{display:flex;gap:16rpx;margin-top:26rpx}
+.hero-btn{flex:1;height:68rpx;line-height:68rpx;text-align:center;border-radius:34rpx;font-size:25rpx;background:rgba(255,255,255,.18);color:#fff;padding:0;margin:0}
+.hero-btn.solid{background:#fff;color:#2F6FE8;font-weight:600}
+.hero-btn::after{border:none}
+
+/* 统计 */
+.stat-row{display:flex;gap:16rpx;margin-top:18rpx}
+.stat{flex:1;background:#fff;border-radius:22rpx;padding:22rpx 0;text-align:center;display:flex;flex-direction:column;gap:6rpx}
+.stat-num{font-size:38rpx;font-weight:700;color:#222}
+.stat-num.highlight{color:#F0793E}
+.stat-label{font-size:21rpx;color:#8B93A3}
+
+/* 卡片 */
+.card{background:#fff;border-radius:26rpx;padding:24rpx 26rpx;margin-top:18rpx}
+.card-head{display:flex;align-items:center;justify-content:space-between;font-size:28rpx;font-weight:700;color:#222;margin-bottom:18rpx}
+.card-count{font-size:22rpx;color:#8B93A3;font-weight:400}
+
+/* 入班申请 */
+.req{display:flex;align-items:center;padding:18rpx 0;border-top:1rpx solid #F1F3F7}
+.req:first-of-type{border-top:none}
+.req-main{flex:1}
+.req-name{font-size:26rpx;color:#222}
+.req-sub{font-size:21rpx;color:#8B93A3;margin-top:6rpx}
+.req-btns{display:flex;gap:14rpx}
+.btn-reject,.btn-approve{font-size:23rpx;padding:10rpx 26rpx;border-radius:26rpx}
+.btn-reject{color:#7A8290;background:#F3F5F8}
+.btn-approve{color:#fff;background:#2F7CF6}
+
+/* 搜索 */
+.search-row{margin-bottom:6rpx}
+.search-row input{height:66rpx;line-height:66rpx;background:#F5F7FA;border-radius:33rpx;padding:0 26rpx;font-size:24rpx}
+
+/* 成员 */
+.member{display:flex;align-items:center;padding:20rpx 0;border-top:1rpx solid #F1F3F7}
+.m-no{width:58rpx;font-size:23rpx;color:#A6AEBC;font-variant-numeric:tabular-nums}
+.m-main{flex:1;min-width:0}
+.m-name{font-size:26rpx;color:#222}
+.m-seat{font-size:20rpx;color:#A6AEBC;margin-left:12rpx}
+.m-parent{font-size:21rpx;color:#5C6675;margin-top:6rpx}
+.m-parent.unbound{color:#E0A03C}
+.m-chevron{color:#C8CFDA;font-size:28rpx;padding-left:10rpx}
+.empty{text-align:center;color:#A6AEBC;font-size:24rpx;padding:40rpx 0}
+
+/* 设置行 */
+.row{display:flex;align-items:center;justify-content:space-between;padding:26rpx 0;border-top:1rpx solid #F1F3F7;font-size:26rpx;color:#222}
+.row:first-of-type{border-top:none;padding-top:6rpx}
+.row.danger{color:#E5484D}
+.row-chevron{color:#C8CFDA;font-size:28rpx}
+
+.foot-tip{text-align:center;font-size:20rpx;color:#AEB6C2;margin-top:30rpx;line-height:1.7}

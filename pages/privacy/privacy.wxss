@@ -1,0 +1,8 @@
+page{background:#fff}
+.page{min-height:100vh;padding:30rpx 36rpx 60rpx;background:#fff}
+.title{font-size:38rpx;font-weight:700;color:#222}
+.date{font-size:22rpx;color:#9AA3AF;margin:12rpx 0 20rpx}
+.section{margin-top:34rpx}
+.s-title{font-size:29rpx;font-weight:600;color:#222;margin-bottom:14rpx}
+.p{font-size:26rpx;line-height:1.85;color:#4A5361;margin-bottom:8rpx}
+.footer{margin-top:50rpx;text-align:center;font-size:24rpx;color:#2F7CF6}
