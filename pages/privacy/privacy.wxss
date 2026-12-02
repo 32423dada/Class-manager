@@ -1,8 +1,1 @@
-page{background:#fff}
-.page{min-height:100vh;padding:30rpx 36rpx 60rpx;background:#fff}
-.title{font-size:38rpx;font-weight:700;color:#222}
-.date{font-size:22rpx;color:#9AA3AF;margin:12rpx 0 20rpx}
-.section{margin-top:34rpx}
-.s-title{font-size:29rpx;font-weight:600;color:#222;margin-bottom:14rpx}
-.p{font-size:26rpx;line-height:1.85;color:#4A5361;margin-bottom:8rpx}
-.footer{margin-top:50rpx;text-align:center;font-size:24rpx;color:#2F7CF6}
+.policy{padding:8rpx 28rpx}.policy-item{padding:28rpx 0;border-bottom:1rpx solid #EEF0F4}.policy-item:last-child{border:0}.policy-title{font-size:29rpx;font-weight:600;margin-bottom:12rpx}.policy-text{font-size:24rpx;color:#626D7B;line-height:1.75}.foot{margin:26rpx 8rpx;color:#9AA3AF;font-size:21rpx;line-height:1.6}
