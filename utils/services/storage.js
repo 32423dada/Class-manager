@@ -25,4 +25,17 @@ function remove(key) {
     console.warn('[storage] 删除失败', key, e);
   }
 }
-module.exports = { read, write, remove };
+// 清空本应用写入的缓存（注销账号用），不动其他小程序/微信自身的数据
+function clearAll() {
+  try {
+    const info = typeof wx.getStorageInfoSync === 'function' ? wx.getStorageInfoSync() : { keys: [] };
+    (info.keys || []).forEach(k => {
+      if (k.indexOf(PREFIX) === 0) wx.removeStorageSync(k);
+    });
+    return true;
+  } catch (e) {
+    console.warn('[storage] 清空失败', e);
+    return false;
+  }
+}
+module.exports = { PREFIX, read, write, remove, clearAll };

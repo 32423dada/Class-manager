@@ -1,19 +1,46 @@
 const taskService = require('../../utils/services/task');
 
 Page({
-  data: { task: null, subs: [], editing: null, score: '', comment: '', excellent: false },
-  onLoad(o) { this.taskId = o.taskId; },
-  onShow() { this.load(); },
+  data: {
+    task: null,
+    subs: [],
+    stats: { submitted: 0, graded: 0, excellent: 0 },
+    editing: null,
+    score: '',
+    comment: '',
+    excellent: false
+  },
+
+  onLoad(o) {
+    this.taskId = o.taskId || '';
+    if (!this.taskId) {
+      wx.showToast({ title: '缺少任务信息', icon: 'none' });
+      setTimeout(() => wx.navigateBack(), 600);
+    }
+  },
+
+  onShow() {
+    if (this.taskId) this.load();
+  },
+
   load() {
-    taskService.getTask(this.taskId).then(task => this.setData({ task }));
+    taskService.getTask(this.taskId).then(task => this.setData({ task })).catch(() => {});
     taskService.listSubmissions(this.taskId).then(subs => {
-      this.setData({
-        subs: subs.map(s => Object.assign({}, s, {
+      const list = subs.slice()
+        .sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0))
+        .map(s => Object.assign({}, s, {
           statusText: s.status === 'graded' ? '已批改' : '待批改',
           scoreText: (s.score === null || s.score === undefined) ? '未打分' : s.score + ' 分'
-        }))
+        }));
+      this.setData({
+        subs: list,
+        stats: {
+          submitted: list.length,
+          graded: list.filter(s => s.status === 'graded').length,
+          excellent: list.filter(s => s.isExcellent).length
+        }
       });
-    });
+    }).catch(() => {});
   },
   edit(e) {
     const id = e.currentTarget.dataset.id;

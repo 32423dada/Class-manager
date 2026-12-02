@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="card">
+    <view class="title">快速登记</view>
+    <view class="sub">签到、请假与未到一次完成，统计实时更新</view>
+    <view class="stat-row">
+      <view class="stat"><text class="num green">{{stats.arrived}}</text><text class="label">已到</text></view>
+      <view class="stat"><text class="num orange">{{stats.leave}}</text><text class="label">请假</text></view>
+      <view class="stat"><text class="num red">{{stats.absent}}</text><text class="label">未到</text></view>
+      <view class="stat"><text class="num">{{stats.none}}</text><text class="label">未登记</text></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">学生名单（{{rows.length}}）</view>
+    <view wx:if="{{!rows.length}}" class="empty">暂无学生，请先批量导入</view>
+    <view wx:for="{{rows}}" wx:key="name" class="student">
+      <view class="s-name">{{item.name}}</view>
+      <view class="chips">
+        <text class="chip {{item.status==='arrived'?'on':''}}" data-name="{{item.name}}" data-status="arrived" bindtap="setStatus">已到</text>
+        <text class="chip {{item.status==='leave'?'leave':''}}" data-name="{{item.name}}" data-status="leave" bindtap="setStatus">请假</text>
+        <text class="chip {{item.status==='absent'?'absent':''}}" data-name="{{item.name}}" data-status="absent" bindtap="setStatus">未到</text>
+      </view>
+      <text wx:if="{{item.note}}" class="note">{{item.note}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">填表 / 打卡统计</view>
+    <view wx:if="{{!forms.length}}" class="empty">暂无打卡或问卷任务</view>
+    <view wx:for="{{forms}}" wx:key="id" class="form" data-id="{{item.id}}" bindtap="openForm">
+      <view class="f-title">{{item.title}}<text class="f-type">{{item.typeText}}</text></view>
+      <view class="f-meta">提交 {{item.submitted}} 人 · 已批改 {{item.graded}} 人 · 优秀 {{item.excellent}} 人</view>
+    </view>
+  </view>
+</view>

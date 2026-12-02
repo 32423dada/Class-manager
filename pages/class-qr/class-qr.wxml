@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="card">
+    <view class="title">{{className || '我的班级'}}</view>
+    <view class="sub">家长扫码或分享口令加入班级</view>
+    <view class="qr-wrap">
+      <canvas type="2d" id="qrCanvas" class="qr"></canvas>
+    </view>
+    <view class="code">班级口令 {{code}}</view>
+    <view class="actions">
+      <view class="btn" bindtap="copyCode">复制口令</view>
+      <button class="btn primary" open-type="share">分享邀请</button>
+    </view>
+    <view class="tip">{{tip}}</view>
+  </view>
+</view>

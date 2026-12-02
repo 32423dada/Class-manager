@@ -1,13 +1,15 @@
 // pages/personal/personal.js 个人信息
 const userService = require('../../utils/services/user');
 const storage = require('../../utils/services/storage');
+const auth = require('../../utils/services/auth');
 
 Page({
   data: {
     name: '',
     phone: '',
     school: '',
-    phoneVisible: true
+    phoneVisible: true,
+    session: null
   },
 
   onShow() {
@@ -21,9 +23,44 @@ Page({
         name: (id && id.name) || '',
         school: (id && id.school) || '',
         phone: storage.read('profilePhone', '') || '',
-        phoneVisible: phoneVisible !== false
+        phoneVisible: phoneVisible !== false,
+        session: auth.getSession()
       });
     });
+  },
+
+  // 登录态：本地模拟登录 + 微信 code（换票待后端）
+  showSession() {
+    const s = this.data.session || auth.getSession();
+    if (!s.uid) {
+      auth.ensureLogin().then(() => {
+        this.setData({ session: auth.getSession() });
+        wx.showToast({ title: '已重新登录', icon: 'success' });
+      });
+      return;
+    }
+    const time = s.loginAt ? new Date(s.loginAt) : null;
+    const fmt = time ? time.getFullYear() + '-' + (time.getMonth() + 1) + '-' + time.getDate()
+      + ' ' + time.getHours() + ':' + String(time.getMinutes()).padStart(2, '0') : '未知';
+    wx.showModal({
+      title: '登录状态',
+      content: '方式：本地模拟登录（无后端换票）\n用户 ID：' + s.uid
+        + '\n微信 code：' + (s.code ? s.code.slice(0, 8) + '…' : '未获取')
+        + '\n登录时间：' + fmt,
+      confirmText: '重新登录',
+      cancelText: '关闭',
+      success: r => {
+        if (!r.confirm) return;
+        auth.refresh().then(res => {
+          this.setData({ session: auth.getSession() });
+          wx.showToast({ title: res.code ? '已刷新登录态' : '已登录（无 code）', icon: 'none' });
+        });
+      }
+    });
+  },
+
+  openAccountManagement() {
+    wx.navigateTo({ url: '/pages/account-management/account-management' });
   },
 
   /* ===== 编辑三项 ===== */
@@ -32,21 +69,36 @@ Page({
   },
 
   editPhone() {
+    const bound = !!this.data.phone;
     wx.showModal({
-      title: '手机号',
+      title: bound ? '更换手机号' : '绑定手机号',
       editable: true,
-      placeholderText: '请输入手机号',
+      placeholderText: '请输入 11 位手机号',
       content: this.data.phone,
       success: r => {
         if (!r.confirm) return;
         const v = (r.content || '').trim();
         if (!v) return;
-        if (!/^1\d{10}$/.test(v)) {
+        if (!/^1[3-9]\d{9}$/.test(v)) {
           return wx.showToast({ title: '手机号格式不正确', icon: 'none' });
         }
         storage.write('profilePhone', v);
         this.setData({ phone: v });
-        wx.showToast({ title: '已保存', icon: 'success' });
+        wx.showToast({ title: bound ? '已换绑' : '已绑定', icon: 'success' });
+      }
+    });
+  },
+
+  unbindPhone() {
+    wx.showModal({
+      title: '解绑手机号',
+      content: '解绑后将无法接收作业提醒短信（演示版仅清除本机记录）。',
+      confirmColor: '#F04438',
+      success: r => {
+        if (!r.confirm) return;
+        storage.remove('profilePhone');
+        this.setData({ phone: '' });
+        wx.showToast({ title: '已解绑', icon: 'success' });
       }
     });
   },
@@ -120,11 +172,6 @@ Page({
 
   /* ===== 隐私 ===== */
   policy() {
-    wx.showModal({
-      title: '隐私保护指引',
-      content: '本项目为教学演示用的本地版本：姓名、手机号、学校等信息仅保存在你的手机本地，不会上传服务器。请仅用于本班教学管理。',
-      showCancel: false,
-      confirmText: '我知道了'
-    });
+    wx.navigateTo({ url: '/pages/privacy/privacy' });
   }
 });

@@ -5,5 +5,8 @@
   <view class="row" bindtap="open" data-page="visibility-settings">他人可见性及可批改设置 <text>›</text></view>
   <view class="row" bindtap="systemPermission">微信系统权限管理 <text>›</text></view>
  </view>
+ <view class="group">
+  <view class="row" bindtap="open" data-page="privacy">隐私协议 <text>›</text></view>
+ </view>
  <view class="tip">微信系统权限由微信客户端统一管理，点击后可查看操作说明。</view>
 </view>

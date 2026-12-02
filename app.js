@@ -1,13 +1,20 @@
 const userService = require('./utils/services/user');
+const auth = require('./utils/services/auth');
 
 App({
   globalData: {
     user: { name: '林老师', role: '教师', school: '向阳实验小学' },
     currentClass: '三年级（2）班',
     hasIdentity: false,
-    userReady: null
+    userReady: null,
+    uid: ''
   },
   onLaunch() {
+    // 本地模拟登录：先落地设备用户 id，家长绑定据此区分不同家长
+    this.globalData.loginReady = auth.ensureLogin().then(res => {
+      this.globalData.uid = (res && res.uid) || '';
+      return res;
+    }).catch(() => null);
     // 冷启动从身份服务恢复身份，避免每次启动丢失身份
     this.globalData.userReady = userService.getIdentity().then(identity => {
       this.applyIdentity(identity);

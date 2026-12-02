@@ -1,0 +1,22 @@
+page{background:#F4F6F8}
+.page{padding:24rpx 24rpx 60rpx}
+.card{background:#fff;border-radius:26rpx;padding:28rpx;margin-bottom:18rpx}
+.card-head{font-size:28rpx;font-weight:700;color:#222;margin-bottom:18rpx}
+.row.between{display:flex;align-items:center;justify-content:space-between}
+.group{padding:22rpx 0;border-top:1rpx solid #F1F3F7}
+.g-name{font-size:27rpx;font-weight:600;color:#222}
+.g-actions{display:flex;gap:20rpx;font-size:22rpx;color:#2F7CF6}
+.g-actions .del{color:#C27070}
+.g-names{font-size:22rpx;color:#7A8797;line-height:1.6;margin-top:12rpx}
+.bar{height:10rpx;background:#F0F3F8;border-radius:8rpx;margin-top:16rpx;overflow:hidden}
+.bar-in{height:100%;background:#2F7CF6;border-radius:8rpx}
+.g-stat{font-size:20rpx;color:#9AA3AF;margin-top:10rpx}
+.name-input{height:76rpx;background:#F7F9FC;border-radius:20rpx;padding:0 24rpx;font-size:25rpx;color:#222}
+.tip{font-size:21rpx;color:#9AA3AF;margin:22rpx 0 14rpx}
+.chips{display:flex;flex-wrap:wrap;gap:14rpx}
+.chip{font-size:23rpx;color:#7A8797;background:#F3F5F8;border-radius:24rpx;padding:12rpx 26rpx}
+.chip.on{background:#2F7CF6;color:#fff}
+.btns{display:flex;gap:18rpx;margin-top:30rpx}
+.btn{flex:1;height:76rpx;line-height:76rpx;text-align:center;border-radius:38rpx;background:#F0F4FA;color:#2F7CF6;font-size:26rpx}
+.btn.primary{background:#2F7CF6;color:#fff}
+.empty{text-align:center;color:#A6AEBC;font-size:24rpx;padding:44rpx 0}

@@ -34,4 +34,7 @@
   </view>
 
   <view class="footer" bindtap="openDoc">查看微信官方隐私保护指引 ›</view>
+
+  <view wx:if="{{agreed}}" class="agreed-tip">你已于 {{agreedText}} 同意本指引</view>
+  <button wx:else class="agree-btn" bindtap="agree">同意并继续</button>
 </view>

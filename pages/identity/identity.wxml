@@ -28,7 +28,18 @@
         <text wx:if="{{activeRole==='班委/家委'}}" class="current-tag">当前</text>
         <view class="chevron"><view></view></view>
       </view>
-      <view class="school-link" bindtap="schoolVersion">小管家学校版 <text>›</text></view>
+      <view class="school-link" bindtap="schoolVersion">
+        <text>小管家学校版</text>
+        <text wx:if="{{activeRole==='学校管理员'}}" class="school-current">当前身份</text>
+        <text class="school-arrow">›</text>
+      </view>
+      <view class="school-tip">校级管理员身份在学校版中创建与切换</view>
+    </view>
+
+    <view class="agree" bindtap="toggleAgree">
+      <view class="checkbox {{agreed?'on':''}}">{{agreed?'✓':''}}</view>
+      <text class="agree-text">我已阅读并同意</text>
+      <text class="agree-link" catchtap="openPrivacy">《隐私保护指引》</text>
     </view>
 
     <view class="learn-area">

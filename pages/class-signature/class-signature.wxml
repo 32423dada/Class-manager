@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="card">
+    <view class="title">家长手写签名</view>
+    <view class="desc">在下方手写签名，保存后可预览、导出到相册。</view>
+    <view class="form-row">
+      <text>签名人</text>
+      <input value="{{name}}" placeholder="请输入姓名" data-key="name" bindinput="onInput" />
+    </view>
+    <view class="form-row">
+      <text>学生</text>
+      <input value="{{studentName}}" placeholder="选填" data-key="studentName" bindinput="onInput" />
+    </view>
+    <canvas type="2d" id="signCanvas" class="canvas" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd"></canvas>
+    <view class="btns">
+      <view class="btn" bindtap="clear">清空</view>
+      <view class="btn primary" bindtap="save">保存签名</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">签名记录（{{records.length}}）</view>
+    <view wx:if="{{!records.length}}" class="empty">暂无签名记录</view>
+    <view wx:for="{{records}}" wx:key="id" class="record">
+      <image class="thumb" src="{{item.path}}" mode="aspectFit" data-index="{{index}}" bindtap="preview" />
+      <view class="info">
+        <view class="r-name">{{item.name}}<text wx:if="{{item.studentName}}" class="r-student"> · {{item.studentName}}</text></view>
+        <view class="r-time">{{item.timeText}}</view>
+      </view>
+      <text class="r-action" data-index="{{index}}" bindtap="export">导出</text>
+      <text class="r-del" data-id="{{item.id}}" bindtap="remove">删除</text>
+    </view>
+  </view>
+</view>

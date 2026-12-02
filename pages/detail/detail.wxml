@@ -1,15 +1,77 @@
 <view class="page">
-  <view class="card detail">
-    <view class="row between"><text class="tag">数学 · 作业</text><text class="status">待提交</text></view>
-    <view class="title detail-title">{{task.title}}</view>
-    <view class="muted small">林老师发布 · 三年级（2）班</view>
-    <view class="divider"></view>
-    <view class="label">作业要求</view><view class="content">{{task.detail}}</view>
-    <view class="meta">截止时间：{{task.deadline}}</view>
-    <view class="meta">提交方式：图片、文字或附件</view>
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+
+  <block wx:elif="{{task}}">
+    <view class="card detail">
+      <view class="row between">
+        <text class="tag">{{task.subject || '综合'}} · {{task.typeText}}</text>
+        <text class="status {{statusClass}}">{{statusText}}</text>
+      </view>
+      <view class="title detail-title">{{task.title}}</view>
+      <view class="muted small">{{task.creatorName || '老师'}}发布<text wx:if="{{className}}"> · {{className}}</text></view>
+      <view class="divider"></view>
+      <view class="label">内容与要求</view>
+      <view class="content">{{task.content || '暂无详细说明'}}</view>
+      <view class="meta">截止时间：{{task.deadlineText || '不限'}}</view>
+      <view class="meta" wx:if="{{task.type==='homework'}}">提交方式：文字（图片 / 文件后续接入）</view>
+    </view>
+
+    <view wx:if="{{task.isDemo}}" class="card demo-tip">这是演示任务：提交、批改和统计从 0 开始记录。</view>
+
+    <block wx:if="{{isTeacher}}">
+      <view class="section-head">
+        <text class="name">提交情况</text>
+        <text class="more">{{stats.submitted}} 人已提交<text wx:if="{{totalStudents}}"> / 共 {{totalStudents}} 人</text></text>
+      </view>
+      <view class="card stats">
+        <view class="stat-row"><text>已提交</text><text class="green">{{stats.submitted}} 人</text></view>
+        <view class="stat-row"><text>已批改</text><text class="blue">{{stats.graded}} 人</text></view>
+        <view class="stat-row"><text>优秀作业</text><text class="orange">{{stats.excellent}} 人</text></view>
+        <view class="bar" wx:if="{{totalStudents}}"><view style="width:{{submitRate}}%"></view></view>
+        <button class="primary-btn grade-btn" bindtap="openGrade">去批改 / 查看统计</button>
+      </view>
+
+      <view wx:if="{{subs.length}}" class="card sub-list">
+        <view class="label">提交名单（{{subs.length}}）</view>
+        <view class="sub-row" wx:for="{{subs}}" wx:key="id">
+          <text class="sub-name">{{item.studentName}}</text>
+          <text class="sub-status {{item.status==='graded'?'done':''}}">{{item.statusText}}</text>
+          <text class="sub-score">{{item.scoreText}}</text>
+        </view>
+      </view>
+      <view wx:else class="card empty-small">还没有学生提交，把任务分享到群里提醒一下。</view>
+    </block>
+
+    <block wx:if="{{isStudent}}">
+      <view wx:if="{{children.length > 1}}" class="card child-card">
+        <view class="label">为哪个孩子提交</view>
+        <view class="chips">
+          <view wx:for="{{children}}" wx:key="id"
+                class="chip {{item.id===studentKey?'on':''}}"
+                data-id="{{item.id}}" bindtap="switchChild">{{item.name}}</view>
+        </view>
+        <view class="muted small">提交记录会记在当前选择的孩子名下。</view>
+      </view>
+      <view wx:else class="submit-who">提交人：{{studentName}}</view>
+      <view class="card submit-box">
+        <view class="label">我的提交</view>
+        <view wx:if="{{mySub}}" class="my-sub">
+          <view class="sub-row"><text>状态</text><text class="{{mySub.status==='graded'?'green':'orange'}}">{{mySub.statusText}}</text></view>
+          <view wx:if="{{mySub.hasScore}}" class="sub-row"><text>得分</text><text class="blue">{{mySub.scoreText}}</text></view>
+          <view wx:if="{{mySub.comment}}" class="teacher-comment">老师评语：{{mySub.comment}}</view>
+        </view>
+        <block wx:if="{{canSubmit}}">
+          <textarea placeholder="{{submitPlaceholder}}" value="{{answer}}" bindinput="inputAnswer" maxlength="500"/>
+          <button class="primary-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">{{submitLabel}}</button>
+        </block>
+        <view wx:elif="{{mySub && mySub.status==='graded'}}" class="muted small">老师已批改，无需再次提交。</view>
+        <view wx:elif="{{statusText==='已截止'}}" class="muted small">该任务已截止，无法提交。</view>
+      </view>
+    </block>
+  </block>
+
+  <view wx:else class="empty">
+    <view>任务不存在或已被删除</view>
+    <button class="primary-btn back-btn" bindtap="goBack">返回</button>
   </view>
-  <view class="section-head"><text class="name">提交情况</text><text class="more">{{task.done}}/{{task.total}} 人已完成</text></view>
-  <view class="card stats"><view class="row between"><text>已提交</text><text class="green">{{task.done}} 人</text></view><view class="bar"><view style="width:{{task.done/task.total*100}}%"></view></view><view class="row between"><text>未提交</text><text class="orange">{{task.total-task.done}} 人</text></view></view>
-  <view wx:if="{{canSubmit}}" class="card submit-box"><view class="label">我的提交</view><textarea placeholder="填写文字说明（演示）" value="{{answer}}" bindinput="inputAnswer"/><view class="upload" bindtap="upload">＋ 添加图片 / 文件</view><button class="primary-btn" bindtap="submit">提交作业</button></view>
-  <view wx:else class="card submit-box"><view class="label">老师视角</view><view class="muted small">老师无需提交作业，可在此查看学生完成情况。</view></view>
 </view>

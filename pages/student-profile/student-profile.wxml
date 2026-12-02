@@ -1,45 +1,80 @@
 <view class="page">
-  <!-- 我的孩子：一个家长可绑定多个孩子 -->
-  <view class="children">
-    <view class="child {{item.id===editingId?'on':''}}" wx:for="{{children}}" wx:key="id"
-          data-id="{{item.id}}" bindtap="pickChild">
-      <text>{{item.name}}</text>
+  <!-- 家人通过分享进入：绑定到已存在的孩子档案，不新建 -->
+  <block wx:if="{{bindId}}">
+    <view class="bind-card">
+      <view class="bind-label">家人邀请你一起关注</view>
+      <view class="bind-name">{{bindName || '该学生'}}</view>
+      <view class="bind-tip">绑定后可以共同查看作业、通知和打卡记录，孩子档案由家人创建，不会重复。</view>
+      <view class="bind-field">
+        <text class="label">与你关系</text>
+        <picker class="picker" mode="selector" range="{{relations}}" bindchange="onRelation">
+          <view class="picker-text {{relation?'':'placeholder'}}">{{relation || '请选择关系'}}</view>
+        </picker>
+        <text class="chevron">›</text>
+      </view>
+      <button class="primary" bindtap="confirmBind">确认绑定</button>
+      <view class="link" bindtap="cancelBind">暂不绑定</view>
     </view>
-    <view class="child add" bindtap="addChild">＋ 添加孩子</view>
-  </view>
+  </block>
 
-  <view class="avatar-row" bindtap="chooseAvatar">
-    <image wx:if="{{avatar}}" class="avatar" src="{{avatar}}" mode="aspectFill"></image>
-    <view wx:else class="avatar placeholder">＋</view>
-    <view class="avatar-tip">点击更换头像</view>
-  </view>
+  <block wx:else>
+    <!-- 我的孩子：一个家长可绑定多个孩子 -->
+    <view class="children">
+      <view class="child {{item.id===editingId?'on':''}}" wx:for="{{children}}" wx:key="id"
+            data-id="{{item.id}}" bindtap="pickChild">
+        <text>{{item.name}}</text>
+      </view>
+      <view class="child add" bindtap="addChild">＋ 添加孩子</view>
+    </view>
 
-  <view class="form">
-    <view class="field">
-      <text class="label">学生姓名</text>
-      <input class="value" placeholder="请填写学生姓名" value="{{name}}" data-key="name" bindinput="onInput"/>
+    <view class="avatar-row" bindtap="chooseAvatar">
+      <image wx:if="{{avatar}}" class="avatar" src="{{avatar}}" mode="aspectFill"></image>
+      <view wx:else class="avatar placeholder">＋</view>
+      <view class="avatar-tip">点击更换头像</view>
     </view>
-    <view class="field">
-      <text class="label">学号</text>
-      <input class="value" type="number" placeholder="选填" value="{{studentNo}}" data-key="studentNo" bindinput="onInput"/>
-    </view>
-    <view class="field">
-      <text class="label">座位号</text>
-      <input class="value" placeholder="选填" value="{{seat}}" data-key="seat" bindinput="onInput"/>
-    </view>
-    <view class="field">
-      <text class="label">与你关系</text>
-      <picker class="picker" mode="selector" range="{{relations}}" bindchange="onRelation">
-        <view class="picker-text {{relation?'':'placeholder'}}">{{relation || '请选择关系'}}</view>
-      </picker>
-      <text class="chevron">›</text>
-    </view>
-    <view class="field last">
-      <text class="label">所在班级</text>
-      <text class="value muted">{{className}}</text>
-    </view>
-  </view>
 
-  <button class="primary" bindtap="save">{{editingId ? '保存修改' : '添加孩子'}}</button>
-  <view class="note">一个孩子可以绑定多个家长，一个家长也可以绑定多个孩子。</view>
+    <view class="form">
+      <view class="field">
+        <text class="label">学生姓名</text>
+        <input class="value" placeholder="请填写学生姓名" value="{{name}}" data-key="name" bindinput="onInput"/>
+      </view>
+      <view class="field">
+        <text class="label">学号</text>
+        <input class="value" type="number" placeholder="选填" value="{{studentNo}}" data-key="studentNo" bindinput="onInput"/>
+      </view>
+      <view class="field">
+        <text class="label">座位号</text>
+        <input class="value" placeholder="选填" value="{{seat}}" data-key="seat" bindinput="onInput"/>
+      </view>
+      <view class="field">
+        <text class="label">与你关系</text>
+        <picker class="picker" mode="selector" range="{{relations}}" bindchange="onRelation">
+          <view class="picker-text {{relation?'':'placeholder'}}">{{relation || '请选择关系'}}</view>
+        </picker>
+        <text class="chevron">›</text>
+      </view>
+      <view class="field {{editingId?'':'last'}}">
+        <text class="label">所在班级</text>
+        <text class="value muted">{{className}}</text>
+      </view>
+      <view class="field last" wx:if="{{editingId}}">
+        <text class="label">绑定家长</text>
+        <text class="value muted">{{parentCount}} 人</text>
+      </view>
+    </view>
+
+    <button class="primary" bindtap="save">{{editingId ? '保存修改' : '添加孩子'}}</button>
+
+    <view wx:if="{{parentCount}}" class="parents">
+      <view class="parents-title">共同关注这个孩子的家人</view>
+      <view class="parent" wx:for="{{parents}}" wx:key="id">
+        <text class="p-name">{{item.name}}</text>
+        <text class="p-rel">{{item.relation}}</text>
+        <text wx:if="{{item.self}}" class="p-self">我</text>
+      </view>
+    </view>
+
+    <view class="note">一个孩子可以绑定多个家长，一个家长也可以绑定多个孩子。</view>
+    <view wx:if="{{editingId}}" class="unbind" bindtap="unbind">解除与该学生的绑定</view>
+  </block>
 </view>

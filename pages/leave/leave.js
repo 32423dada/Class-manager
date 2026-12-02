@@ -4,14 +4,16 @@ const STATUS_TEXT = {
   pending: '待审批',
   approved: '已通过',
   rejected: '已驳回',
-  withdrawn: '已撤回'
+  withdrawn: '已撤回',
+  canceled: '已销假'
 };
 
 const FILTERS = [
   { key: 'all', text: '全部' },
   { key: 'pending', text: '待审批' },
   { key: 'approved', text: '已通过' },
-  { key: 'rejected', text: '已驳回' }
+  { key: 'rejected', text: '已驳回' },
+  { key: 'canceled', text: '已销假' }
 ];
 
 const TYPES = ['病假', '事假', '其他'];
@@ -37,7 +39,8 @@ Page({
     filters: FILTERS,
     types: TYPES,
     filter: 'all',
-    form: { studentName: '', type: '病假', startDate: today(), endDate: today(), reason: '' },
+    form: { studentName: '', type: '病假', startDate: today(), endDate: today(), reason: '', signature: '' },
+    showSign: false,
     requests: [],
     shown: [],
     counts: { pending: 0, approved: 0, rejected: 0, total: 0 }
@@ -114,6 +117,97 @@ Page({
     this.setData({ 'form.type': TYPES[Number(e.detail.value)] });
   },
 
+  toggleSign() {
+    const next = !this.data.showSign;
+    this.setData({ showSign: next }, () => { if (next) setTimeout(() => this.initSign(), 50); });
+  },
+
+  initSign() {
+    if (!wx.createSelectorQuery) return;
+    wx.createSelectorQuery().select('#leaveSignCanvas').fields({ node: true, size: true }).exec(res => {
+      const item = res && res[0];
+      if (!item || !item.node) return;
+      const canvas = item.node;
+      const ctx = canvas.getContext('2d');
+      const dpr = (wx.getSystemInfoSync && wx.getSystemInfoSync().pixelRatio) || 1;
+      canvas.width = Math.floor(item.width * dpr);
+      canvas.height = Math.floor(item.height * dpr);
+      ctx.scale(dpr, dpr);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, item.width, item.height);
+      ctx.strokeStyle = '#1F2937';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      this.signCanvas = canvas;
+      this.signCtx = ctx;
+      wx.createSelectorQuery().select('#leaveSignCanvas').boundingClientRect(rect => {
+        this.signRect = rect;
+      }).exec();
+    });
+  },
+
+  signPoint(e) {
+    const touch = (e.touches || [])[0];
+    if (!touch) return null;
+    if (this.signRect && touch.clientX !== undefined) {
+      return { x: touch.clientX - this.signRect.left, y: touch.clientY - this.signRect.top };
+    }
+    return { x: touch.x, y: touch.y };
+  },
+
+  onSignStart(e) {
+    if (!this.signCtx) return;
+    const p = this.signPoint(e);
+    if (!p) return;
+    this.lastSignPoint = p;
+    this.signCtx.beginPath();
+    this.signCtx.moveTo(p.x, p.y);
+    this.signCtx.lineTo(p.x + 0.1, p.y + 0.1);
+    this.signCtx.stroke();
+  },
+
+  onSignMove(e) {
+    if (!this.signCtx || !this.lastSignPoint) return;
+    const p = this.signPoint(e);
+    if (!p) return;
+    this.signCtx.beginPath();
+    this.signCtx.moveTo(this.lastSignPoint.x, this.lastSignPoint.y);
+    this.signCtx.lineTo(p.x, p.y);
+    this.signCtx.stroke();
+    this.lastSignPoint = p;
+  },
+
+  onSignEnd() {
+    this.lastSignPoint = null;
+  },
+
+  clearSign() {
+    if (!this.signCtx || !this.signCanvas) return;
+    const w = this.signCanvas.width;
+    const h = this.signCanvas.height;
+    this.signCtx.save();
+    this.signCtx.setTransform(1, 0, 0, 1, 0, 0);
+    this.signCtx.fillStyle = '#FFFFFF';
+    this.signCtx.fillRect(0, 0, w, h);
+    this.signCtx.restore();
+  },
+
+  saveSign() {
+    if (!this.signCanvas) return wx.showToast({ title: '画布未就绪', icon: 'none' });
+    wx.canvasToTempFilePath({
+      canvas: this.signCanvas,
+      fileType: 'png',
+      success: res => this.setData({ 'form.signature': res.tempFilePath, showSign: false }),
+      fail: () => wx.showToast({ title: '生成签名失败', icon: 'none' })
+    });
+  },
+
+  previewSign() {
+    const path = this.data.form.signature;
+    if (path) wx.previewImage({ urls: [path], current: path });
+  },
+
   async submitApply() {
     if (!this.data.canApply) {
       return wx.showToast({ title: '只有学生和家长可以请假', icon: 'none' });
@@ -122,6 +216,7 @@ Page({
     if (!f.studentName.trim()) return wx.showToast({ title: '请填写学生姓名', icon: 'none' });
     if (!f.reason.trim()) return wx.showToast({ title: '请填写请假事由', icon: 'none' });
     if (f.endDate < f.startDate) return wx.showToast({ title: '结束日期不能早于开始日期', icon: 'none' });
+    if (!f.signature) return wx.showToast({ title: '请先手写家长签名', icon: 'none' });
     try {
       await leaveService.add({
         studentName: f.studentName.trim(),
@@ -129,9 +224,10 @@ Page({
         startDate: f.startDate,
         endDate: f.endDate,
         reason: f.reason.trim(),
-        applicantName: this.data.userName || f.studentName.trim()
+        applicantName: this.data.userName || f.studentName.trim(),
+        signature: f.signature
       });
-      this.setData({ 'form.reason': '' });
+      this.setData({ 'form.reason': '', 'form.signature': '' });
       wx.showToast({ title: '请假已提交' });
       this.load();
     } catch (e) {
@@ -193,6 +289,24 @@ Page({
     try {
       await leaveService.update(row.id, { status: 'withdrawn', decidedAt: Date.now() });
       wx.showToast({ title: '已撤回' });
+      this.load();
+    } catch (err) {
+      wx.showToast({ title: '操作失败', icon: 'none' });
+    }
+  },
+
+  async cancelLeave(e) {
+    if (!this.data.canApprove) {
+      return wx.showToast({ title: '只有老师可以销假', icon: 'none' });
+    }
+    const id = e.currentTarget.dataset.id;
+    try {
+      await leaveService.update(id, {
+        status: 'canceled',
+        cancelAt: Date.now(),
+        comment: '已销假，学生已返校。'
+      });
+      wx.showToast({ title: '已销假' });
       this.load();
     } catch (err) {
       wx.showToast({ title: '操作失败', icon: 'none' });

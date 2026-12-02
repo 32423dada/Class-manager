@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-icon">校</view>
+    <view class="hero-title">小管家学校版</view>
+    <view class="hero-desc">面向校长、副校长、教导主任、年级主任、后勤主任等校级管理人员</view>
+  </view>
+
+  <view wx:if="{{!identity}}" class="card">
+    <view class="card-title">选择校级身份</view>
+    <picker mode="selector" range="{{positions}}" value="{{positionIndex}}" bindchange="onPositionChange">
+      <view class="field">
+        <text class="label">职务</text>
+        <text class="value">{{positions[positionIndex]}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+    <view class="field">
+      <text class="label">姓名</text>
+      <input class="input" value="{{name}}" placeholder="请输入姓名" bindinput="onNameInput" />
+    </view>
+    <view class="field">
+      <text class="label">学校</text>
+      <input class="input" value="{{school}}" placeholder="请输入学校名称" bindinput="onSchoolInput" />
+    </view>
+    <view class="agree" bindtap="toggleAgree">
+      <view class="checkbox {{agreed?'on':''}}">{{agreed?'✓':''}}</view>
+      <text class="agree-text">我已阅读并同意</text>
+      <text class="agree-link" catchtap="openPrivacy">《隐私保护指引》</text>
+    </view>
+    <button class="primary" loading="{{submitting}}" bindtap="enterSchool">进入学校版</button>
+  </view>
+
+  <view wx:else class="card">
+    <view class="card-title">当前校级身份</view>
+    <view class="current-card">
+      <view class="current-avatar">校</view>
+      <view class="current-info">
+        <view class="current-name">{{identity.name}}<text class="current-tag">当前</text></view>
+        <view class="current-meta">学校管理员 · {{identity.relation}}</view>
+        <view class="current-meta">{{identity.school}}</view>
+      </view>
+    </view>
+    <view class="actions">
+      <button class="primary" bindtap="goHome">返回班级小管家</button>
+      <button class="ghost" bindtap="goSwitch">切换身份</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">校级管理功能</view>
+    <view class="feature-grid">
+      <view wx:for="{{features}}" wx:key="title" class="feature" bindtap="openFeature" data-title="{{item.title}}">
+        <view class="feature-icon">{{item.icon}}</view>
+        <view class="feature-title">{{item.title}}</view>
+        <view class="feature-desc">{{item.desc}}</view>
+      </view>
+    </view>
+    <view class="hint">学校版为独立产品线，校级管理功能正在建设中。</view>
+  </view>
+</view>

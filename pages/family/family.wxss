@@ -13,6 +13,10 @@ page{background:#F5F6F8}
 .rel{font-size:27rpx;color:#222;flex:1}
 .self{font-size:20rpx;color:#2F7CF6;background:#EAF3FF;border-radius:8rpx;padding:4rpx 10rpx}
 .none{color:#9AA3AF;font-size:24rpx;text-align:center;padding:30rpx 0}
+.p-main{flex:1;min-width:0}
+.p-name{font-size:27rpx;color:#222}
+.p-rel{font-size:21rpx;color:#9AA3AF;margin-top:4rpx}
+.tip{margin-top:18rpx;font-size:21rpx;color:#9AA3AF;text-align:center;line-height:1.7}
 .primary{margin-top:36rpx;height:88rpx;line-height:88rpx;background:#2F7CF6;color:#fff;
          font-size:30rpx;font-weight:600;border-radius:44rpx}
 .link{text-align:center;color:#2F7CF6;font-size:25rpx;padding:26rpx 0 0}

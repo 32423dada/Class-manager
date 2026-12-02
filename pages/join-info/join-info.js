@@ -14,6 +14,7 @@ const SCHOOLS = ['向阳实验小学', '第二实验小学', '第一中学', '�
 
 Page({
   data: {
+    classId: '',
     className: '',
     owner: '',
     banner: '',
@@ -32,10 +33,12 @@ Page({
   },
   onLoad(o) {
     const role = o.role || 'student';
+    const classId = decodeURIComponent(o.classId || '');
     const className = decodeURIComponent(o.className || '');
     const owner = decodeURIComponent(o.owner || '老师');
     const me = (getApp().globalData.user || {}).name || '您';
     this.setData({
+      classId,
       role,
       roleText: ROLE_TEXT[role] || '学生',
       subText: ROLE_SUB[role] || ROLE_SUB.student,
@@ -61,12 +64,7 @@ Page({
     this.setData({ agreed: !this.data.agreed });
   },
   openPrivacy() {
-    wx.showModal({
-      title: '用户隐私协议',
-      content: '当前为本地演示版：姓名、手机号、学校只保存在本机缓存，不会上传服务器，也不会对外展示。',
-      showCancel: false,
-      confirmText: '我知道了'
-    });
+    wx.navigateTo({ url: '/pages/privacy/privacy' });
   },
   save() {
     if (this.data.saving) return;
@@ -77,24 +75,43 @@ Page({
     if (!/^1\d{10}$/.test(phone)) return wx.showToast({ title: '请填写正确的手机号', icon: 'none' });
     if (!this.data.agreed) return wx.showToast({ title: '请先同意用户隐私协议', icon: 'none' });
 
+    const cls = {
+      id: this.data.classId,
+      name: this.data.className || '未加入班级',
+      owner: this.data.owner || ''
+    };
     this.setData({ saving: true });
-    classService.getJoined().then(cls => {
-      return userService.saveIdentity({
-        name,
-        role: ROLE_MAP[this.data.role] || '家长/学生',
-        school: this.data.school || '未填写',
-        relation: this.data.relation || '',
-        className: (cls && cls.name) || this.data.className || '未加入班级'
-      });
+    userService.saveIdentity({
+      name,
+      role: ROLE_MAP[this.data.role] || '家长/学生',
+      school: this.data.school || '未填写',
+      relation: this.data.relation || '',
+      className: cls.name
     }).then(identity => {
       storage.write('phone', phone);
       getApp().applyIdentity(identity);
-      this.setData({ saving: false });
+      // 老师直接入班；家长/学生提交申请，等老师审核
       if (identity.role === '教师') {
-        wx.navigateTo({ url: '/pages/teach-range/teach-range' });
-      } else {
-        wx.switchTab({ url: '/pages/home/home' });
+        const done = cls.id ? classService.join(cls) : Promise.resolve(null);
+        return done.then(() => {
+          this.setData({ saving: false });
+          wx.navigateTo({ url: '/pages/teach-range/teach-range' });
+        });
       }
+      if (!cls.id) {
+        this.setData({ saving: false });
+        wx.switchTab({ url: '/pages/home/home' });
+        return;
+      }
+      return classService.requestJoin(cls, {
+        student: name,
+        relation: this.data.relation,
+        phone
+      }).then(() => {
+        this.setData({ saving: false });
+        wx.showToast({ title: '已提交申请，等待老师同意', icon: 'none' });
+        setTimeout(() => wx.switchTab({ url: '/pages/home/home' }), 800);
+      });
     }).catch(err => {
       this.setData({ saving: false });
       wx.showToast({ title: (err && err.message) || '保存失败，请重试', icon: 'none' });

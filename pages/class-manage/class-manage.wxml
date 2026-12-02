@@ -13,6 +13,14 @@
       </view>
     </view>
 
+    <!-- 班级工具 -->
+    <view class="quick-grid">
+      <view wx:for="{{quickActions}}" wx:key="key" class="quick" data-url="{{item.url}}" bindtap="openTool">
+        <view class="quick-icon">{{item.icon}}</view>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+
     <!-- 统计 -->
     <view class="stat-row">
       <view class="stat">
@@ -61,8 +69,9 @@
         <view class="m-no">{{item.studentNo}}</view>
         <view class="m-main">
           <view class="m-name">{{item.name}}<text wx:if="{{item.seat}}" class="m-seat">座位 {{item.seat}}</text></view>
-          <view class="m-parent {{item.parentBound ? '' : 'unbound'}}">{{item.parentBound ? item.parent : '未绑定家长'}}</view>
+          <view class="m-parent {{item.parentBound ? '' : 'unbound'}}">{{item.parentBound ? item.parent : '未绑定家长'}}<text wx:if="{{item.groupName}}" class="m-group">{{item.groupName}}</text></view>
         </view>
+        <text class="m-role" data-name="{{item.name}}" catchtap="setRole">{{item.studentRole}}</text>
         <text class="m-chevron">›</text>
       </view>
     </view>
@@ -72,6 +81,10 @@
       <view class="card-head"><text>班级设置</text></view>
       <view class="row" bindtap="rename">
         <text>修改班级名称</text>
+        <text class="row-chevron">›</text>
+      </view>
+      <view class="row" bindtap="transfer">
+        <text>管理员转让</text>
         <text class="row-chevron">›</text>
       </view>
       <view class="row danger" bindtap="dissolve">

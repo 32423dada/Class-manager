@@ -15,6 +15,7 @@
       <text class="label">手机号</text>
       <view class="v-wrap">
         <text class="value {{phone ? '' : 'ph'}}">{{phone || '请填写手机号'}}</text>
+        <text wx:if="{{phone}}" class="unbind" catchtap="unbindPhone">解绑</text>
         <text class="chev">›</text>
       </view>
     </view>
@@ -33,11 +34,20 @@
       <switch class="sw" checked="{{phoneVisible}}" color="#428AF6" bindchange="onVisible" />
     </view>
 
+    <view class="row" bindtap="showSession">
+      <text class="label">登录状态</text>
+      <view class="v-wrap">
+        <text class="value">{{session.uid ? '本地模拟登录' : '未登录'}}</text>
+        <text class="chev">›</text>
+      </view>
+    </view>
+
   </view>
 
   <!-- ===== 身份操作 ===== -->
   <view class="actions">
     <view class="btn-primary" bindtap="switchIdentity">切换(添加)身份</view>
+    <view class="btn-plain" bindtap="openAccountManagement">账户管理与注销</view>
     <view class="btn-danger" bindtap="deleteIdentity">删除该身份</view>
   </view>
 

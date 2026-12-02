@@ -50,6 +50,22 @@
       <text>请假事由</text>
       <textarea placeholder="请说明请假原因" value="{{form.reason}}" data-key="reason" bindinput="onFormInput" />
     </view>
+    <view class="form-field column">
+      <text>家长签名</text>
+      <view wx:if="{{form.signature}}" class="sign-preview" bindtap="previewSign">
+        <image src="{{form.signature}}" mode="aspectFit" />
+        <text>查看 / 重新签名</text>
+      </view>
+      <view wx:else class="sign-entry" bindtap="toggleSign">点击手写签名</view>
+    </view>
+    <view wx:if="{{showSign}}" class="sign-board">
+      <canvas type="2d" id="leaveSignCanvas" class="sign-canvas" bindtouchstart="onSignStart" bindtouchmove="onSignMove" bindtouchend="onSignEnd"></canvas>
+      <view class="sign-actions">
+        <view class="mini-btn ghost" bindtap="clearSign">清空</view>
+        <view class="mini-btn ghost" bindtap="toggleSign">取消</view>
+        <view class="mini-btn" bindtap="saveSign">确认签名</view>
+      </view>
+    </view>
     <view class="primary-btn apply-btn" bindtap="submitApply">提交请假申请</view>
   </view>
 
@@ -84,10 +100,14 @@
     <view class="request-reason">{{item.reason}}</view>
     <view wx:if="{{item.comment}}" class="comment">审批意见：{{item.comment}}</view>
     <view wx:if="{{item.approver}}" class="muted small request-meta">审批人：{{item.approver}}</view>
+    <image wx:if="{{item.signature}}" class="leave-sign" src="{{item.signature}}" mode="aspectFit" />
 
     <view wx:if="{{canApprove && item.status === 'pending'}}" class="action-row">
       <view class="mini-btn ghost" data-id="{{item.id}}" bindtap="reject">驳回</view>
       <view class="mini-btn" data-id="{{item.id}}" bindtap="approve">批准</view>
+    </view>
+    <view wx:if="{{canApprove && item.status === 'approved'}}" class="action-row">
+      <view class="mini-btn" data-id="{{item.id}}" bindtap="cancelLeave">销假</view>
     </view>
     <view wx:if="{{item.canWithdraw}}" class="action-row">
       <view class="mini-btn ghost" data-id="{{item.id}}" bindtap="withdraw">撤回申请</view>

@@ -17,7 +17,11 @@
     </view>
 
     <view class="class-card" bindtap="openClass">
-      <text class="class-name">{{joined.name}}</text>
+      <view class="class-name-wrap">
+        <text class="class-name">{{joined.name}}</text>
+        <text wx:if="{{myClasses.length > 1}}" class="class-count">共 {{myClasses.length}} 个班级，可切换</text>
+      </view>
+      <text wx:if="{{myClasses.length > 1}}" class="class-switch" catchtap="openSwitcher">切换</text>
       <text wx:if="{{canManageClass}}" class="class-mgr" catchtap="openClassMgr">班级管理 ›</text>
       <text class="class-chevron">›</text>
     </view>
@@ -73,7 +77,7 @@
           <view class="task-meta">{{item.subject}} · 截止 {{item.deadline}}</view>
           <view class="progress-bar"><view class="progress-inner" style="width:{{item.rate}}%"></view></view>
           <view class="task-foot">
-            <text>完成 {{item.progressText}}</text>
+            <text>{{item.progressText}}</text>
             <text>{{item.rate}}%</text>
           </view>
         </view>
@@ -92,6 +96,7 @@
   </block>
 
   <block wx:else>
+    <view wx:if="{{pendingJoin}}" class="join-pending">已提交加入「{{pendingJoin}}」的申请，等待老师同意</view>
     <view class="action-cards">
       <view class="action-card create" bindtap="openCreateJoin"><view class="hint">我是老师、代课老师</view><view class="action-content"><view class="class-icon">✚</view><view class="action-text">创建班级<br/>加入班级</view></view></view>
       <view class="action-card school" bindtap="chooseSchoolRole"><view class="hint purple">我是校长/年级主任...</view><view class="action-content"><view class="school-icon">♟</view><view class="action-text">学校版</view></view></view>
@@ -104,11 +109,27 @@
       <view class="sheet-head"><text bindtap="closeSheet">取消</text><text>{{sheetTitle}}</text><text></text></view>
       <view wx:if="{{sheet==='createJoin'}}" class="sheet-option blue-option" bindtap="createClass"><text class="sheet-icon">✚</text><view><view class="opt-title">创建班级</view><view class="opt-desc">管理员可转让</view></view><text class="opt-arrow">›</text></view>
       <view wx:if="{{sheet==='createJoin'}}" class="sheet-option yellow-option" bindtap="joinClass"><text class="sheet-icon">➜</text><view><view class="opt-title">加入班级</view><view class="opt-desc">加入已存在的班级</view></view><text class="opt-arrow">›</text></view>
+      <block wx:if="{{sheet==='switch'}}">
+        <view
+          wx:for="{{myClasses}}"
+          wx:key="id"
+          class="switch-item {{item.current?'on':''}}"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          bindtap="switchClass"
+        >
+          <view class="switch-main">
+            <view class="switch-name">{{item.name}}</view>
+            <view class="switch-sub">{{item.owner || '未填创建人'}} · {{item.school || '未填学校'}}</view>
+          </view>
+          <text wx:if="{{item.current}}" class="switch-flag">当前</text>
+          <text wx:else class="switch-arrow">›</text>
+        </view>
+        <view class="sheet-option blue-option" bindtap="createClass"><text class="sheet-icon">✚</text><view><view class="opt-title">创建班级</view><view class="opt-desc">新建一个班级</view></view><text class="opt-arrow">›</text></view>
+        <view class="sheet-option yellow-option" bindtap="joinClass"><text class="sheet-icon">➜</text><view><view class="opt-title">加入班级</view><view class="opt-desc">用班级口令加入</view></view><text class="opt-arrow">›</text></view>
+      </block>
       <view wx:if="{{sheet==='role'}}" class="role-options">
         <view bindtap="setRole" data-role="老师">我是老师</view><view bindtap="setRole" data-role="班委/家委">我是班委/家委</view>
-      </view>
-      <view wx:if="{{sheet==='schoolRole'}}" class="role-options">
-        <view bindtap="setRole" data-role="学生/家长">学生/家长</view><view bindtap="setRole" data-role="普通老师">普通老师</view><view bindtap="setRole" data-role="学校管理员">学校管理员<text class="opt-desc">校长、副校长、教导主任、年级主任、后勤主任等</text></view>
       </view>
     </view>
   </view>

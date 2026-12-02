@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="card">
+    <view class="title">批量添加学生</view>
+    <view class="desc">支持从 Excel 复制粘贴（制表符分隔），或选择 CSV / TXT 文件。列顺序：姓名、学号、手机号、座位号。</view>
+    <textarea class="editor" placeholder="李明&#9;01&#9;13900000001&#9;1排2座&#10;张浩&#9;02&#9;13900000002" value="{{raw}}" bindinput="onInput" />
+    <view class="btns">
+      <view class="btn" bindtap="chooseFile">选择文件</view>
+      <view class="btn primary" bindtap="parse">解析名单</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{rows.length}}">
+    <view class="card-head"><text>预览（{{rows.length}} 人）</text></view>
+    <view class="preview" wx:for="{{rows}}" wx:key="index">
+      <text class="p-name">{{item.name}}</text>
+      <text class="p-no">{{item.studentNo || '无学号'}}</text>
+      <text class="p-phone">{{item.phone || '无手机号'}}</text>
+    </view>
+    <view class="primary-btn" bindtap="confirm">确认导入 {{rows.length}} 人</view>
+  </view>
+</view>

@@ -1,1 +1,22 @@
-.detail{padding:28rpx}.tag{font-size:21rpx;color:#3478F6;background:#EEF4FF;padding:8rpx 14rpx;border-radius:18rpx}.status{font-size:21rpx;color:#E99A43}.detail-title{font-size:34rpx;margin:22rpx 0 12rpx}.label{font-size:25rpx;font-weight:600;margin-bottom:15rpx}.content{font-size:25rpx;line-height:1.7;color:#566276}.meta{font-size:21rpx;color:#929BAB;margin-top:14rpx}.stats{padding:25rpx;font-size:23rpx;color:#6F7B8D}.bar{height:12rpx;background:#EEF1F6;border-radius:10rpx;margin:15rpx 0 22rpx;overflow:hidden}.bar view{height:100%;background:#38BD88;border-radius:10rpx}.green{color:#2EBB82}.orange{color:#F09A42}.submit-box textarea{width:100%;height:150rpx;background:#F7F8FA;border-radius:14rpx;padding:18rpx;font-size:23rpx;margin-bottom:18rpx}.upload{border:2rpx dashed #DCE3ED;border-radius:14rpx;padding:22rpx;text-align:center;color:#7F8A9A;font-size:22rpx;margin-bottom:24rpx}
+.detail{padding:28rpx}.tag{font-size:21rpx;color:#3478F6;background:#EEF4FF;padding:8rpx 14rpx;border-radius:18rpx}.status{font-size:21rpx;color:#E99A43}.status.done{color:#2EBB82}.status.muted{color:#9AA3AF}.detail-title{font-size:34rpx;margin:22rpx 0 12rpx}.label{font-size:25rpx;font-weight:600;margin-bottom:15rpx}.content{font-size:25rpx;line-height:1.7;color:#566276}.meta{font-size:21rpx;color:#929BAB;margin-top:14rpx}.stats{padding:25rpx;font-size:23rpx;color:#6F7B8D}.bar{height:12rpx;background:#EEF1F6;border-radius:10rpx;margin:15rpx 0 22rpx;overflow:hidden}.bar view{height:100%;background:#38BD88;border-radius:10rpx}.green{color:#2EBB82}.orange{color:#F09A42}.blue{color:#3478F6}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:8rpx 0}
+.grade-btn{margin-top:18rpx;width:100%}
+.submit-box textarea{width:100%;height:150rpx;background:#F7F8FA;border-radius:14rpx;padding:18rpx;font-size:23rpx;margin-bottom:18rpx}
+.sub-list .label{margin-bottom:6rpx}
+.sub-row{display:flex;align-items:center;justify-content:space-between;font-size:23rpx;padding:14rpx 0;border-bottom:1rpx solid #F4F6FA}
+.sub-row:last-child{border-bottom:none}
+.sub-name{flex:1;color:#3D4653}
+.sub-status{color:#E99A43;margin-right:16rpx}
+.sub-status.done{color:#2EBB82}
+.sub-score{color:#3478F6}
+.my-sub{background:#F7F9FC;border-radius:14rpx;padding:6rpx 18rpx;margin-bottom:16rpx}
+.my-sub .sub-row{border-bottom:none;padding:10rpx 0}
+.teacher-comment{font-size:22rpx;color:#6F7B8D;line-height:1.6;padding:12rpx 0 8rpx;border-top:1rpx solid #E9EEF6;margin-top:4rpx}
+.demo-tip{font-size:22rpx;color:#8A93A2;line-height:1.6;padding:20rpx 24rpx}
+.empty-small{font-size:23rpx;color:#9AA3AF;line-height:1.6;padding:26rpx}
+.child-card .chips{display:flex;flex-wrap:wrap;gap:14rpx;margin:6rpx 0 14rpx}
+.chip{padding:12rpx 26rpx;border-radius:999rpx;background:#F4F6FA;color:#566276;font-size:24rpx}
+.chip.on{background:#EAF2FF;color:#3478F6;font-weight:600}
+.submit-who{font-size:22rpx;color:#929BAB;padding:0 6rpx 16rpx}
+.empty{text-align:center;color:#9AA3AF;font-size:24rpx;padding:100rpx 0}
+.back-btn{width:220rpx !important;margin-top:28rpx}

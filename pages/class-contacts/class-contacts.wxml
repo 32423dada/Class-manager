@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="search-row">
+    <input placeholder="搜索姓名 / 学生 / 手机号" value="{{keyword}}" bindinput="onKeyword" />
+  </view>
+  <view class="count">共 {{shown.length}} 位成员</view>
+
+  <view wx:if="{{!shown.length}}" class="empty">没有匹配的成员</view>
+  <view wx:for="{{shown}}" wx:key="id" class="card">
+    <view class="row between">
+      <view class="name">{{item.name}}<text class="role">{{item.roleText}}</text></view>
+      <view class="student" wx:if="{{item.studentName}}">学生 {{item.studentName}}<text wx:if="{{item.studentNo}}" class="no">（{{item.studentNo}}）</text></view>
+    </view>
+    <view class="row between phone-row">
+      <text class="phone">{{item.phoneText || '未填手机号'}}</text>
+      <view class="actions">
+        <text class="action" data-phone="{{item.phone}}" bindtap="copy">复制</text>
+        <text class="action call" data-phone="{{item.phone}}" bindtap="call">拨打</text>
+      </view>
+    </view>
+  </view>
+</view>

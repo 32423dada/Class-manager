@@ -1,5 +1,12 @@
 <view class="page">
-  <view class="tip" wx:if="{{task}}">{{task.title}} · 共 {{subs.length}} 份提交</view>
+  <view class="tip" wx:if="{{task}}">{{task.title}} · 共 {{stats.submitted}} 份提交</view>
+  <view class="tip" wx:else>任务信息不存在，仅显示提交记录</view>
+
+  <view class="overview">
+    <view class="overview-item"><text class="num">{{stats.submitted}}</text><text>已提交</text></view>
+    <view class="overview-item"><text class="num blue">{{stats.graded}}</text><text>已批改</text></view>
+    <view class="overview-item"><text class="num orange">{{stats.excellent}}</text><text>优秀</text></view>
+  </view>
 
   <view class="card sub" wx:for="{{subs}}" wx:key="id">
     <view class="row between">

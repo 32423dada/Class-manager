@@ -47,9 +47,13 @@ Page({
  },
  tapAvatar(){this.setData({tipVisible:false});this.switchIdentity();},
  switchIdentity(){
-   const list=['老师','家长/学生','班委/家委'];
-   const roles=['教师','家长/学生','班委/家委'];
+   const list=['老师','家长/学生','班委/家委','学校管理员'];
+   const roles=['教师','家长/学生','班委/家委','学校管理员'];
    wx.showActionSheet({itemList:list,success:r=>{
+     if(roles[r.tapIndex]==='学校管理员'){
+       wx.navigateTo({url:'/pages/school-version/school-version'});
+       return;
+     }
      userService.saveIdentity({role:roles[r.tapIndex]}).then(identity=>{
        getApp().applyIdentity(identity);
        this.refreshRole();

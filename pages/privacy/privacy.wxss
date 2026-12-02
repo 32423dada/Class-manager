@@ -6,3 +6,5 @@ page{background:#fff}
 .s-title{font-size:29rpx;font-weight:600;color:#222;margin-bottom:14rpx}
 .p{font-size:26rpx;line-height:1.85;color:#4A5361;margin-bottom:8rpx}
 .footer{margin-top:50rpx;text-align:center;font-size:24rpx;color:#2F7CF6}
+.agreed-tip{margin-top:40rpx;text-align:center;font-size:22rpx;color:#9AA3AF}
+.agree-btn{margin-top:46rpx;height:92rpx;line-height:92rpx;border-radius:46rpx;background:#2F7CF6;color:#fff;font-size:29rpx;font-weight:600}

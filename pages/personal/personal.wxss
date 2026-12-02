@@ -58,6 +58,16 @@ page { background: #F5F5F5; }
   margin-left: 10rpx;
 }
 
+.unbind {
+  margin-left: 16rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: #FDEDEC;
+  color: #F04438;
+  font-size: 20rpx;
+  flex-shrink: 0;
+}
+
 .dot {
   width: 14rpx;
   height: 14rpx;
@@ -71,7 +81,7 @@ page { background: #F5F5F5; }
 
 /* ===== 身份按钮 ===== */
 .actions {
-  margin-top: 120rpx;
+  margin-top: 90rpx;
 }
 
 .btn-primary {
@@ -96,6 +106,18 @@ page { background: #F5F5F5; }
   color: #fff;
   font-size: 31rpx;
   font-weight: 600;
+}
+
+.btn-plain {
+  margin-top: 24rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  border-radius: 48rpx;
+  background: #fff;
+  border: 1rpx solid #E6E9EF;
+  color: #4A5361;
+  font-size: 29rpx;
 }
 
 /* ===== 隐私 ===== */

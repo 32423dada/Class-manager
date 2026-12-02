@@ -1,1 +1,7 @@
-page{background:#F6F6F6}.page{padding:28rpx}.card{position:relative;background:#fff;border-radius:22rpx;padding:34rpx 30rpx;box-shadow:0 7rpx 18rpx rgba(0,0,0,.035)}.title{font-size:29rpx;color:#333;font-weight:600;margin-bottom:20rpx}.desc{font-size:23rpx;color:#AAA}.arrow{position:absolute;right:25rpx;top:40rpx;font-size:45rpx;color:#888}.notice{font-size:21rpx;color:#999;line-height:1.7;padding:25rpx 8rpx}
+page{background:#F6F6F6}
+.page{padding:28rpx}
+.card{background:#fff;border-radius:22rpx;padding:34rpx 30rpx;box-shadow:0 7rpx 18rpx rgba(0,0,0,.035)}
+.title{font-size:29rpx;color:#333;font-weight:600;margin-bottom:20rpx}
+.desc{font-size:23rpx;color:#AAA;line-height:1.7}
+.notice{font-size:21rpx;color:#999;line-height:1.7;padding:25rpx 8rpx}
+.danger-btn{margin-top:30rpx;height:88rpx;line-height:88rpx;border-radius:44rpx;background:#F04438;color:#fff;font-size:29rpx;font-weight:600}

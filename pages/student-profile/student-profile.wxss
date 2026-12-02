@@ -18,3 +18,21 @@ page{background:#F5F6F8}
 .primary{margin-top:40rpx;height:88rpx;line-height:88rpx;background:#2F7CF6;color:#fff;
          font-size:30rpx;font-weight:600;border-radius:44rpx}
 .note{margin-top:24rpx;font-size:21rpx;color:#B4BAC4;text-align:center;line-height:1.7}
+
+/* 家人邀请绑定 */
+.bind-card{background:#fff;border-radius:24rpx;padding:36rpx 30rpx 30rpx;text-align:center}
+.bind-label{font-size:23rpx;color:#9AA3AF}
+.bind-name{margin-top:12rpx;font-size:40rpx;font-weight:600;color:#222}
+.bind-tip{margin-top:16rpx;font-size:22rpx;color:#8A93A2;line-height:1.7;text-align:left;background:#F7F9FC;border-radius:16rpx;padding:18rpx 20rpx}
+.bind-field{display:flex;align-items:center;min-height:104rpx;border-bottom:1rpx solid #F2F4F7;gap:16rpx;margin-top:14rpx}
+.link{margin-top:26rpx;font-size:23rpx;color:#9AA3AF}
+
+/* 共同关注的家长 */
+.parents{margin-top:26rpx;background:#fff;border-radius:24rpx;padding:8rpx 26rpx}
+.parents-title{font-size:22rpx;color:#9AA3AF;padding:22rpx 0 6rpx}
+.parent{display:flex;align-items:center;padding:20rpx 0;border-bottom:1rpx solid #F4F6FA;font-size:25rpx;color:#3D4653}
+.parent:last-child{border-bottom:0}
+.p-name{flex:1;font-weight:500}
+.p-rel{font-size:22rpx;color:#9AA3AF;margin-right:14rpx}
+.p-self{padding:4rpx 14rpx;border-radius:999rpx;background:#EAF2FF;color:#2F7CF6;font-size:19rpx}
+.unbind{margin-top:34rpx;text-align:center;font-size:23rpx;color:#E5645C;padding:10rpx 0}

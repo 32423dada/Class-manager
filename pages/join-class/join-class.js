@@ -7,6 +7,12 @@ Page({
     result: null,
     loading: false
   },
+  onLoad(options) {
+    const code = options && options.code;
+    if (!code) return;
+    this.setData({ tab: 'code', keyword: code });
+    this.search();
+  },
   switchTab(e) {
     this.setData({ tab: e.currentTarget.dataset.tab, keyword: '', result: null });
   },
@@ -23,16 +29,14 @@ Page({
       wx.showToast({ title: (err && err.message) || '未找到班级', icon: 'none' });
     });
   },
+  // 真实加入 / 提交申请放到「完善信息」之后，按身份区分
   join() {
     const r = this.data.result;
     if (!r) return;
-    classService.join(r).then(cls => {
-      wx.navigateTo({
-        url: '/pages/join-role/join-role?className=' + encodeURIComponent(cls.name) +
-             '&owner=' + encodeURIComponent(cls.owner)
-      });
-    }).catch(err => {
-      wx.showToast({ title: (err && err.message) || '加入失败', icon: 'none' });
+    wx.navigateTo({
+      url: '/pages/join-role/join-role?classId=' + encodeURIComponent(r.id) +
+           '&className=' + encodeURIComponent(r.name) +
+           '&owner=' + encodeURIComponent(r.owner)
     });
   },
   noCode() {

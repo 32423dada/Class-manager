@@ -11,6 +11,11 @@ page{background:#F4F6F8}
 .hero-btn.solid{background:#fff;color:#2F6FE8;font-weight:600}
 .hero-btn::after{border:none}
 
+/* 班级工具 */
+.quick-grid{display:flex;flex-wrap:wrap;gap:14rpx;margin-top:18rpx}
+.quick{width:calc(33.33% - 10rpx);box-sizing:border-box;background:#fff;border-radius:22rpx;padding:22rpx 10rpx;text-align:center;font-size:22rpx;color:#4A5568}
+.quick-icon{width:52rpx;height:52rpx;line-height:52rpx;border-radius:18rpx;background:#EBF3FF;color:#2F7CF6;font-size:26rpx;font-weight:700;margin:0 auto 12rpx}
+
 /* 统计 */
 .stat-row{display:flex;gap:16rpx;margin-top:18rpx}
 .stat{flex:1;background:#fff;border-radius:22rpx;padding:22rpx 0;text-align:center;display:flex;flex-direction:column;gap:6rpx}
@@ -46,6 +51,8 @@ page{background:#F4F6F8}
 .m-seat{font-size:20rpx;color:#A6AEBC;margin-left:12rpx}
 .m-parent{font-size:21rpx;color:#5C6675;margin-top:6rpx}
 .m-parent.unbound{color:#E0A03C}
+.m-group{margin-left:12rpx;color:#2F7CF6;background:#EBF3FF;border-radius:16rpx;padding:2rpx 12rpx;font-size:19rpx}
+.m-role{flex:none;color:#2F7CF6;font-size:21rpx;padding:8rpx 16rpx;background:#EBF3FF;border-radius:20rpx}
 .m-chevron{color:#C8CFDA;font-size:28rpx;padding-left:10rpx}
 .empty{text-align:center;color:#A6AEBC;font-size:24rpx;padding:40rpx 0}
 

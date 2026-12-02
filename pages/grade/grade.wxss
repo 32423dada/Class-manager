@@ -3,6 +3,11 @@ page{background:#F5F7FB}
 .row{display:flex;align-items:center}.between{justify-content:space-between}
 .card{background:#fff;border-radius:22rpx;padding:24rpx 26rpx;margin-bottom:18rpx}
 .tip{font-size:23rpx;color:#9AA3AF;padding:0 6rpx 18rpx}
+.overview{display:flex;background:#fff;border-radius:22rpx;padding:22rpx 10rpx;margin-bottom:18rpx}
+.overview-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:6rpx;font-size:20rpx;color:#8A93A2}
+.overview-item .num{font-size:34rpx;font-weight:600;color:#3D4653}
+.overview-item .num.blue{color:#2F7CF6}
+.overview-item .num.orange{color:#F09A42}
 .name{font-size:28rpx;font-weight:600;color:#222}
 .status{font-size:21rpx;color:#F08A3C}
 .status.done{color:#2BB3A3}

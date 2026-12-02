@@ -5,12 +5,14 @@ const ROLES = [
 ];
 
 Page({
-  data: { className: '', owner: '', banner: '', roles: ROLES },
+  data: { classId: '', className: '', owner: '', banner: '', roles: ROLES },
   onLoad(o) {
+    const classId = decodeURIComponent(o.classId || '');
     const className = decodeURIComponent(o.className || '本班');
     const owner = decodeURIComponent(o.owner || '老师');
     const me = (getApp().globalData.user || {}).name || '您';
     this.setData({
+      classId,
       className,
       owner,
       banner: me + '刚刚加入了小管家，目前已加入3人'
@@ -20,6 +22,7 @@ Page({
     const key = e.currentTarget.dataset.key;
     wx.navigateTo({
       url: '/pages/join-info/join-info?role=' + key +
+           '&classId=' + encodeURIComponent(this.data.classId) +
            '&className=' + encodeURIComponent(this.data.className) +
            '&owner=' + encodeURIComponent(this.data.owner)
     });

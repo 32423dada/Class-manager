@@ -1,0 +1,24 @@
+page{background:#F4F6F8}
+.page{padding:24rpx 24rpx 60rpx}
+.card{background:#fff;border-radius:26rpx;padding:28rpx;margin-bottom:18rpx}
+.title{font-size:32rpx;font-weight:700;color:#222}
+.sub{font-size:22rpx;color:#8B93A3;margin-top:10rpx}
+.stat-row{display:flex;gap:14rpx;margin-top:24rpx}
+.stat{flex:1;background:#F7F9FC;border-radius:20rpx;padding:20rpx 0;text-align:center;display:flex;flex-direction:column;gap:6rpx}
+.num{font-size:34rpx;font-weight:700;color:#2C3545}
+.num.green{color:#39A96B}.num.orange{color:#E69A3C}.num.red{color:#E5484D}
+.label{font-size:20rpx;color:#9AA3AF}
+.card-head{font-size:28rpx;font-weight:700;color:#222;margin-bottom:16rpx}
+.student{padding:20rpx 0;border-top:1rpx solid #F1F3F7}
+.s-name{font-size:26rpx;color:#222}
+.chips{display:flex;gap:14rpx;margin-top:14rpx}
+.chip{font-size:22rpx;color:#7A8797;background:#F3F5F8;border-radius:22rpx;padding:8rpx 26rpx}
+.chip.on{background:#E7F5EC;color:#39A96B}
+.chip.leave{background:#FFF2E2;color:#E69A3C}
+.chip.absent{background:#FDECEC;color:#E5484D}
+.note{display:block;font-size:20rpx;color:#A6AEBC;margin-top:12rpx}
+.form{padding:20rpx 0;border-top:1rpx solid #F1F3F7}
+.f-title{font-size:26rpx;color:#222}
+.f-type{font-size:20rpx;color:#2F7CF6;background:#EBF3FF;border-radius:18rpx;padding:2rpx 12rpx;margin-left:12rpx}
+.f-meta{font-size:22rpx;color:#8B93A3;margin-top:8rpx}
+.empty{text-align:center;color:#A6AEBC;font-size:24rpx;padding:46rpx 0}

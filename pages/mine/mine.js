@@ -3,6 +3,8 @@ const {label}=require('../../utils/identity-label');
 
 const TEACHER_ITEMS=[
  {name:'我的打印订单',icon:'▤',color:'blue'},
+ {name:'学生档案',icon:'✎',color:'blue'},
+ {name:'家庭成员',icon:'♧',color:'mint'},
  {name:'帮助与客服',icon:'?',color:'mint'},
  {name:'推荐给其他老师',icon:'➤',color:'orange'},
  {name:'添加到我的小程序',icon:'∞',color:'yellow'},
@@ -13,6 +15,8 @@ const TEACHER_ITEMS=[
 ];
 
 const STUDENT_ITEMS=[
+ {name:'学生档案',icon:'✎',color:'blue'},
+ {name:'家庭成员',icon:'♧',color:'mint'},
  {name:'帮助与客服',icon:'?',color:'mint'},
  {name:'推荐给其他老师',icon:'➤',color:'orange'},
  {name:'添加到我的小程序',icon:'∞',color:'yellow'},
@@ -25,7 +29,7 @@ const COMMITTEE_ITEMS=[
 ].concat(TEACHER_ITEMS);
 
 Page({
- data:{topHeight:20,roleLabel:'老师',displayName:'老师',isStudent:false,items:TEACHER_ITEMS,version:'0.6.0',showAddGuide:false,showShareGuide:false},
+ data:{topHeight:20,roleLabel:'老师',displayName:'老师',isStudent:false,items:TEACHER_ITEMS,version:'0.6.8',showAddGuide:false,showShareGuide:false},
  onLoad(){const {statusBarHeight}=getNav();this.setData({topHeight:statusBarHeight});},
  onShow(){
    const u=getApp().globalData.user||{};
@@ -69,6 +73,8 @@ Page({
  },
  noop(){},
  openMenu(e){const n=e.currentTarget.dataset.name;
+ if(n==='学生档案'){wx.navigateTo({url:'/pages/student-profile/student-profile'});return;}
+ if(n==='家庭成员'){wx.navigateTo({url:'/pages/family/family'});return;}
  if(n==='回收站'){wx.navigateTo({url:'/pages/recycle/recycle'});return;}
  if(n==='帮助与客服'){wx.navigateTo({url:'/pages/help/help'});return;}
  if(n==='清除缓存'){wx.showModal({title:'清除缓存',content:'确定清除本地临时缓存吗？',success:r=>{if(r.confirm)wx.showToast({title:'缓存已清理',icon:'success'});}});return;}

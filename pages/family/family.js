@@ -7,6 +7,17 @@ Page({
   onShow() {
     this.load();
   },
+  onShareAppMessage() {
+    const s = this.data.student;
+    if (!s) {
+      return { title: '班级小管家', path: '/pages/home/home' };
+    }
+    return {
+      title: '邀请你一起关注' + s.name + '的学习',
+      path: '/pages/student-profile/student-profile?bind='
+        + encodeURIComponent(s.id) + '&name=' + encodeURIComponent(s.name)
+    };
+  },
   load() {
     Promise.all([classService.getJoined(), studentService.getCurrent()]).then(res => {
       const cls = res[0];
@@ -16,30 +27,19 @@ Page({
       return studentService.listParents(stu.id).then(list => {
         const uid = auth.getUid();
         this.setData({
-          parents: list.map(b => ({
-            id: b.id,
-            relation: b.relation || '家长',
-            initial: (b.relation || '家').substring(0, 1),
-            self: b.userId === uid
-          }))
+          parents: list.map(b => {
+            const name = b.userName || (b.userId === uid ? '我' : '家人');
+            return {
+              id: b.id,
+              name,
+              relation: b.relation || '家长',
+              initial: name.substring(0, 1),
+              self: !!uid && b.userId === uid
+            };
+          })
         });
       });
     }).catch(() => {});
-  },
-  invite() {
-    const s = this.data.student;
-    if (!s) return wx.showToast({ title: '请先在学生档案里添加孩子', icon: 'none' });
-    const link = 'xgj://join?student=' + s.id;
-    wx.setClipboardData({
-      data: link,
-      success: () => {
-        wx.showModal({
-          title: '邀请链接已复制',
-          content: '把链接发给家人，对方加入班级后可以绑定同一个孩子，共同查看作业与通知。',
-          showCancel: false
-        });
-      }
-    });
   },
   addChild() {
     wx.navigateTo({ url: '/pages/student-profile/student-profile' });

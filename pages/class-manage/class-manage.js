@@ -10,7 +10,17 @@ Page({
     list: [],
     requests: [],
     stats: { total: 0, bound: 0, pending: 0 },
-    keyword: ''
+    keyword: '',
+    roleOptions: [],
+    groups: [],
+    quickActions: [
+      { key: 'import', name: '批量导入', icon: '导', url: '/pages/class-import/class-import' },
+      { key: 'contacts', name: '通讯录', icon: '讯', url: '/pages/class-contacts/class-contacts' },
+      { key: 'signature', name: '家长签', icon: '签', url: '/pages/class-signature/class-signature' },
+      { key: 'checkin', name: '签到登记', icon: '到', url: '/pages/class-checkin/class-checkin' },
+      { key: 'group', name: '小组分组', icon: '组', url: '/pages/class-group/class-group' },
+      { key: 'qr', name: '班级二维码', icon: '码', url: '/pages/class-qr/class-qr' }
+    ]
   },
 
   onShow() {
@@ -25,7 +35,9 @@ Page({
         code: info.code,
         members: info.members,
         requests: info.requests,
-        stats: info.stats
+        stats: info.stats,
+        groups: info.groups || [],
+        roleOptions: info.roleOptions || []
       }, () => this.applyFilter(this.data.keyword));
     }).catch(err => {
       this.setData({ loading: false });
@@ -86,6 +98,29 @@ Page({
     });
   },
 
+  // 批量导入 / 通讯录 / 签名 / 签到 / 小组 / 二维码
+  openTool(e) {
+    const url = e.currentTarget.dataset.url;
+    if (url) wx.navigateTo({ url });
+  },
+
+  // 设置班长 / 家委会 / 课代表
+  setRole(e) {
+    const name = e.currentTarget.dataset.name;
+    const options = this.data.roleOptions || [];
+    if (!name || !options.length) return;
+    wx.showActionSheet({
+      itemList: options,
+      success: res => {
+        if (res.tapIndex < 0) return;
+        classService.setStudentRole(name, options[res.tapIndex]).then(() => {
+          wx.showToast({ title: '已设置', icon: 'success' });
+          this.load();
+        }).catch(err => wx.showToast({ title: (err && err.message) || '设置失败', icon: 'none' }));
+      }
+    });
+  },
+
   // 修改班级名称
   rename() {
     const self = this;
@@ -99,6 +134,31 @@ Page({
           self.setData({ cls });
           wx.showToast({ title: '已修改', icon: 'success' });
         }).catch(err => wx.showToast({ title: (err && err.message) || '修改失败', icon: 'none' }));
+      }
+    });
+  },
+
+  // 管理员转让（二次确认）
+  transfer() {
+    const self = this;
+    wx.showModal({
+      title: '管理员转让',
+      content: '请输入新管理员姓名，转让后由对方管理班级。',
+      editable: true,
+      placeholderText: '新管理员姓名',
+      success(res) {
+        if (!res.confirm || !res.content) return;
+        wx.showModal({
+          title: '确认转让',
+          content: '确定把管理员转让给「' + res.content.trim() + '」吗？',
+          success: confirm => {
+            if (!confirm.confirm) return;
+            classService.transferOwner(res.content).then(cls => {
+              self.setData({ cls });
+              wx.showToast({ title: '已转让', icon: 'success' });
+            }).catch(err => wx.showToast({ title: (err && err.message) || '转让失败', icon: 'none' }));
+          }
+        });
       }
     });
   },

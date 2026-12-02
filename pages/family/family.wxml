@@ -9,13 +9,17 @@
   <view class="card list">
     <view class="row" wx:for="{{parents}}" wx:key="id">
       <view class="dot">{{item.initial}}</view>
-      <text class="rel">{{item.relation}}</text>
+      <view class="p-main">
+        <view class="p-name">{{item.name}}</view>
+        <view class="p-rel">{{item.relation}}</view>
+      </view>
       <text wx:if="{{item.self}}" class="self">我</text>
     </view>
     <view wx:if="{{parents.length===0}}" class="none">暂无绑定</view>
   </view>
 
-  <button class="primary" bindtap="invite">邀请其他家长</button>
+  <button class="primary" open-type="share" disabled="{{!student}}">邀请其他家长</button>
+  <view class="tip">对方打开分享卡片即可绑定同一个孩子，不会新建重复档案。</view>
   <view class="link" bindtap="addChild">＋ 添加/切换孩子</view>
   <view class="note">一个孩子可以绑定多位家长，家长加入班级后即可看到同一份作业与通知。</view>
 </view>
