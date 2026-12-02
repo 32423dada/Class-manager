@@ -1,4 +1,4 @@
-// utils/services/message.js —— 站内消息：首次读取时种入演示消息
+﻿// utils/services/message.js —— 站内消息：首次读取时种入演示消息
 const storage = require('./storage');
 const KEY = 'messages';
 const KEY_SEEDED = 'messagesSeeded';
@@ -83,3 +83,4 @@ function add(payload) {
 }
 
 module.exports = { list, get, unreadCount, markRead, markAll, add, syncTabBadge };
+try { require('./remote').applyMessage(module.exports); } catch (e) { console.warn('remote 未加载，使用本地数据', e && e.message); }

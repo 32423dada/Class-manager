@@ -1,4 +1,4 @@
-// utils/services/task.js —— 任务与提交：先存本地，接后端时只改这一层
+﻿// utils/services/task.js —— 任务与提交：先存本地，接后端时只改这一层
 const storage = require('./storage');
 const KEY_TASKS = 'tasks';
 const KEY_SUBS = 'submissions';
@@ -387,3 +387,4 @@ module.exports = {
   updateSubmission, getSubmission, listExcellent, addPraise, stats,
   markReminded, weeklyReport, exportSubmissions, getTemplates, getScenes
 };
+try { require('./remote').applyTask(module.exports); } catch (e) { console.warn('remote 未加载，使用本地数据', e && e.message); }

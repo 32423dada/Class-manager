@@ -1,4 +1,4 @@
-// utils/services/student.js —— 学生档案与家长绑定：先存本地，接后端时只改这一层
+﻿// utils/services/student.js —— 学生档案与家长绑定：先存本地，接后端时只改这一层
 const storage = require('./storage');
 const auth = require('./auth');
 const KEY_STUDENTS = 'students';
@@ -157,3 +157,4 @@ module.exports = {
   bindExisting,
   removeStudent
 };
+try { require('./remote').applyStudent(module.exports); } catch (e) { console.warn('remote 未加载，使用本地数据', e && e.message); }

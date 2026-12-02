@@ -1,4 +1,4 @@
-// utils/services/class.js —— 班级查找/加入/详情管理：当前用演示数据，接后端时只改这一层
+﻿// utils/services/class.js —— 班级查找/加入/详情管理：当前用演示数据，接后端时只改这一层
 const storage = require('./storage');
 const auth = require('./auth');
 const KEY_JOINED = 'joinedClass';
@@ -637,3 +637,4 @@ module.exports = {
   getCheckinStats,
   transferOwner
 };
+try { require('./remote').applyClass(module.exports); } catch (e) { console.warn('remote 未加载，使用本地数据', e && e.message); }
