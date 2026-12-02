@@ -1,0 +1,6 @@
+<view class="page">
+  <view wx:if="{{cls}}" class="card hero"><view class="class-name">{{cls.name}}</view><view class="meta">{{cls.school||'学校未填写'}} · {{cls.grade||'年级未填写'}}</view><view class="meta">创建/加入：{{cls.owner||'班级管理员'}}</view><view class="invite-line" wx:if="{{cls.inviteCode || cls.code}}"><text>班级口令：{{cls.inviteCode || cls.code}}</text><text class="copy" bindtap="copyInviteCode">复制</text></view><view class="actions"><button class="primary-btn" bindtap="manage">班级管理</button><button class="plain-btn" open-type="share">邀请成员</button></view></view>
+  <view wx:else class="card empty">当前尚未加入班级</view>
+  <view class="section-head"><text class="section-name">成员与家庭档案</text><text class="link" bindtap="family">家庭成员 ›</text></view>
+  <view class="card member-card"><view wx:for="{{members}}" wx:key="name" class="member"><view class="avatar">{{item.avatarChar}}</view><text>{{item.name}}</text><text class="meta">{{item.role}}</text></view><view wx:if="{{!members.length}}" class="empty small">暂无本地成员档案</view></view>
+</view>

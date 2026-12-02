@@ -80,7 +80,10 @@
     "pages/order-detail/order-detail",
     "pages/refund/refund",
     "pages/identity-switch/identity-switch",
-    "pages/tool/tool"
+    "pages/tool/tool",
+    "pages/class-detail/class-detail",
+    "pages/module-center/module-center",
+    "pages/search/search"
   ],
   "window": {
     "navigationBarTitleText": "班级小管家",
