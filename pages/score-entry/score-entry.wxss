@@ -1,0 +1,22 @@
+page{background:#F4F6F8}
+.page{padding:24rpx 24rpx 60rpx}
+.head{padding:8rpx 6rpx 18rpx}
+.title{font-size:32rpx;font-weight:600;color:#222}
+.sub{font-size:21rpx;color:#8B93A3;margin-top:8rpx}
+.card{background:#fff;border-radius:24rpx;padding:24rpx;margin-bottom:16rpx}
+.label{font-size:25rpx;font-weight:600;color:#333;margin-bottom:12rpx}
+textarea{width:100%;min-height:150rpx;background:#F7F9FC;border-radius:14rpx;padding:16rpx;font-size:23rpx;box-sizing:border-box}
+.import-actions{display:flex;justify-content:space-between;margin-top:14rpx;font-size:22rpx;color:#2F7CF6}
+.primary{font-weight:600}
+.row.between{display:flex;justify-content:space-between;align-items:center}
+.count{font-size:21rpx;color:#8B93A3}
+.row-item{padding:16rpx 0;border-bottom:1rpx solid #F2F5F9}
+.row-item:last-child{border-bottom:0}
+.row-top{display:flex;justify-content:space-between;align-items:center}
+.name{font-size:25rpx;color:#3D4756}
+.score-box{display:flex;align-items:center;gap:8rpx;font-size:21rpx;color:#9AA3AF}
+.score-box input{width:130rpx;background:#F7F9FC;border-radius:12rpx;padding:12rpx;font-size:24rpx;text-align:right}
+.comment{margin-top:10rpx;background:#F7F9FC;border-radius:12rpx;padding:12rpx 16rpx;font-size:22rpx}
+.primary-btn{margin-top:8rpx;background:#2F7CF6;color:#fff;border-radius:44rpx;font-size:27rpx}
+.report-link{text-align:center;font-size:23rpx;color:#2F7CF6;margin-top:20rpx}
+.empty-small{text-align:center;color:#9AA3AF;font-size:23rpx;padding:40rpx 0}

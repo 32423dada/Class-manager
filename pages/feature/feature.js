@@ -19,8 +19,12 @@ const config = {
     ['打卡统计', '查看连续打卡与完成率', '📈']
   ],
   survey: [
-    ['创建问卷', '新建问卷、投票或报名', '＋'],
-    ['问卷列表', '查看已发布问卷', '📋'],
+    ['创建问卷', '单选、多选、填空、评分、传图', '＋'],
+    ['发起接龙', '报名接龙、信息接龙', '🔗'],
+    ['发起投票', '单选或多选投票', '🗳'],
+    ['活动报名', '名额限制、自动查重', '📝'],
+    ['填表收集', '自定义表单项与顺序', '▤'],
+    ['问卷列表', '查看已发布问卷与收集', '📋'],
     ['结果统计', '查看并导出填写结果', '📊']
   ],
   exam: [
@@ -121,6 +125,28 @@ Page({
   },
   openEntry(e) {
     const label = e.currentTarget.dataset.label;
+    const id = this.data.id;
+    if (id === 'exam') {
+      if (label.indexOf('题库') >= 0) return wx.navigateTo({ url: '/pages/exam-bank/exam-bank' });
+      if (label.indexOf('记录') >= 0) return wx.navigateTo({ url: '/pages/task/task' });
+      return wx.navigateTo({ url: '/pages/publish/publish?type=exam' });
+    }
+    if (id === 'score') {
+      if (label.indexOf('录入') >= 0) return wx.navigateTo({ url: '/pages/score-entry/score-entry' });
+      if (label.indexOf('分析') >= 0 || label.indexOf('列表') >= 0) return wx.navigateTo({ url: '/pages/score-report/score-report' });
+      return wx.navigateTo({ url: '/pages/publish/publish?type=score' });
+    }
+    if (id === 'reading') {
+      return wx.navigateTo({ url: '/pages/reading-practice/reading-practice' });
+    }
+    if (id === 'survey') {
+      if (label.indexOf('接龙') >= 0) return wx.navigateTo({ url: '/pages/collect-create/collect-create?kind=chain' });
+      if (label.indexOf('投票') >= 0) return wx.navigateTo({ url: '/pages/collect-create/collect-create?kind=poll' });
+      if (label.indexOf('报名') >= 0) return wx.navigateTo({ url: '/pages/collect-create/collect-create?kind=signup' });
+      if (label.indexOf('填表') >= 0) return wx.navigateTo({ url: '/pages/collect-create/collect-create?kind=form' });
+      if (label.indexOf('创建问卷') >= 0) return wx.navigateTo({ url: '/pages/collect-create/collect-create?kind=questionnaire' });
+      return wx.navigateTo({ url: '/pages/collect/collect' });
+    }
     if (label.indexOf('发布') >= 0 || label.indexOf('创建') >= 0 || label.indexOf('发起') >= 0 || label.indexOf('录入') >= 0 || label.indexOf('上传') >= 0 || label.indexOf('奖励学生') >= 0) {
       wx.navigateTo({
         url: '/pages/publish/publish?type=' + (PUBLISH_TYPE[this.data.id] || 'homework')

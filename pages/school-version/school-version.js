@@ -3,10 +3,10 @@ const userService = require('../../utils/services/user');
 
 const POSITIONS = ['校长', '副校长', '教导主任', '年级主任', '后勤主任', '其他校级管理员'];
 const FEATURES = [
-  { title: '全校一键发布', desc: '面向全校师生与家长', icon: '发' },
-  { title: '全校数据汇总导出', desc: '汇总各班级数据', icon: '汇' },
-  { title: '授权已有班级 / 新建班级', desc: '管理班级接入', icon: '班' },
-  { title: '教职工请假与考勤', desc: '校级考勤管理', icon: '勤' }
+  { title: '全校一键发布', desc: '面向全校师生与家长', icon: '发', url: '/pages/school-publish/school-publish' },
+  { title: '全校数据汇总导出', desc: '汇总各班级数据', icon: '汇', url: '/pages/school-summary/school-summary' },
+  { title: '授权已有班级 / 新建班级', desc: '管理班级接入', icon: '班', url: '/pages/school-classes/school-classes' },
+  { title: '教职工请假与考勤', desc: '校级考勤管理', icon: '勤', url: '/pages/school-attendance/school-attendance' }
 ];
 
 Page({
@@ -99,7 +99,16 @@ Page({
   },
 
   openFeature(e) {
-    const title = e.currentTarget.dataset.title;
-    wx.showToast({ title: title + '建设中', icon: 'none' });
+    const idx = Number(e.currentTarget.dataset.index);
+    const feature = FEATURES[idx];
+    if (!feature || !feature.url) {
+      wx.showToast({ title: '功能建设中', icon: 'none' });
+      return;
+    }
+    if (!this.data.identity) {
+      wx.showToast({ title: '请先进入学校版', icon: 'none' });
+      return;
+    }
+    wx.navigateTo({ url: feature.url });
   }
 });

@@ -1,0 +1,18 @@
+page{background:#F4F6F8}
+.page{padding:24rpx 24rpx 60rpx}
+.card{background:#fff;border-radius:24rpx;padding:26rpx;margin-bottom:16rpx}
+.hero{background:linear-gradient(135deg,#2F7CF6,#5AA4FF);color:#fff}
+.row.between{display:flex;justify-content:space-between;align-items:center}
+.title{font-size:32rpx;font-weight:600}
+.status{font-size:21rpx;background:rgba(255,255,255,.22);border-radius:16rpx;padding:5rpx 14rpx}
+.status.on{background:rgba(255,255,255,.32)}
+.desc{font-size:23rpx;line-height:1.7;opacity:.9;margin-top:14rpx}
+.mode{font-size:20rpx;opacity:.8;margin-top:10rpx}
+.primary-btn{margin-top:22rpx;background:#fff;color:#2F7CF6;border-radius:40rpx;font-size:26rpx}
+.label{font-size:25rpx;font-weight:600;color:#333;margin-bottom:10rpx}
+.type-row{display:flex;justify-content:space-between;align-items:center;padding:16rpx 0;border-bottom:1rpx solid #F2F5F9}
+.type-row:last-child{border-bottom:0}
+.type-name{font-size:25rpx;color:#3D4756}
+.type-key{font-size:19rpx;color:#A0A8B5;margin-top:4rpx}
+.tip{font-size:21rpx;color:#8B93A3;line-height:1.7;margin:8rpx 0 16rpx}
+.plain-btn{margin-top:12rpx;background:#EBF3FF;color:#2F7CF6;border-radius:40rpx;font-size:25rpx}

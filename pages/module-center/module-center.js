@@ -19,8 +19,8 @@ const MODULES = {
   ocr: { title: '拍照识字', desc: '文字识别需要 OCR 服务，目前可选择图片并保存到本地打印/资料流程。', actions: [{ label: '选择图片', path: '/pages/upload-image/upload-image' }] },
   points: { title: '我的积分', desc: '当前版本没有积分服务器，可在本机记录成长事项。', actions: [{ label: '添加成长记录' }, { label: '查看成长档案', path: '/pages/family/family' }] },
   school: { title: '学校管理', desc: '学校级组织、教职工与全校数据需要学校版服务端支持。', actions: [{ label: '查看班级', path: '/pages/class-detail/class-detail' }, { label: '创建班级', path: '/pages/create-class/create-class' }] },
-  info: { title: '信息核查', desc: '通过本地记录模拟信息收集。Excel 导入、多人协同确认需要后端支持。', actions: [{ label: '创建信息收集任务', path: '/pages/publish/publish?type=survey' }, { label: '查看任务', path: '/pages/task/task' }] },
-  registration: { title: '活动报名与接龙', desc: '创建报名/接龙任务并在本地记录。', actions: [{ label: '创建报名接龙', path: '/pages/publish/publish?type=survey' }, { label: '查看任务', path: '/pages/task/task' }] },
+  info: { title: '信息核查', desc: '通过本地记录模拟信息收集。Excel 导入、多人协同确认需要后端支持。', actions: [{ label: '创建信息收集任务', path: '/pages/collect-create/collect-create?kind=form' }, { label: '查看收集列表', path: '/pages/collect/collect' }] },
+  registration: { title: '活动报名与接龙', desc: '创建报名/接龙任务并在本地记录。', actions: [{ label: '创建报名接龙', path: '/pages/collect-create/collect-create?kind=chain' }, { label: '查看收集列表', path: '/pages/collect/collect' }] },
   statistics: { title: '统计与报表', desc: '查看当前本地任务数据，导出报表功能需要后续接入。', actions: [{ label: '查看任务', path: '/pages/task/task' }, { label: '添加统计备注' }] },
   calendar: { title: '课程表', desc: '维护课程安排备忘。', actions: [{ label: '添加课程安排' }, { label: '查看班级', path: '/pages/class-detail/class-detail' }] },
   payment: { title: '费用管理', desc: '真实收款、退款和对账需要微信支付商户及服务端，本原型只记录费用事项。', actions: [{ label: '登记费用事项' }, { label: '查看帮助', path: '/pages/help/help' }] }

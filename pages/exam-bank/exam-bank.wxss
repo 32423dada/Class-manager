@@ -1,0 +1,31 @@
+page{background:#F4F6F8}
+.page{padding:24rpx 24rpx 60rpx}
+.tabs{display:flex;background:#E9EFF8;border-radius:20rpx;padding:6rpx;margin-bottom:18rpx}
+.tabs text{flex:1;text-align:center;font-size:25rpx;color:#5C6675;padding:14rpx 0;border-radius:16rpx}
+.tabs text.on{background:#fff;color:#2F7CF6;font-weight:600}
+.card{background:#fff;border-radius:24rpx;padding:24rpx;margin-bottom:16rpx}
+.row.between{display:flex;justify-content:space-between;align-items:center}
+.label{font-size:25rpx;font-weight:600;color:#333}
+.add{font-size:22rpx;color:#2F7CF6}
+.q-form{margin-top:16rpx}
+.field{display:flex;gap:14rpx;align-items:flex-start;padding:12rpx 0;border-bottom:1rpx solid #F2F5F9}
+.field-label{width:150rpx;font-size:23rpx;color:#7A8797;padding-top:12rpx}
+.field input,.field textarea{flex:1;font-size:24rpx;background:#F7F9FC;border-radius:12rpx;padding:12rpx 16rpx}
+.field textarea{min-height:100rpx;width:auto}
+.field picker{flex:1}
+.select{font-size:24rpx;color:#2F7CF6;background:#F7F9FC;border-radius:12rpx;padding:12rpx 16rpx}
+.primary-btn{margin-top:22rpx;background:#2F7CF6;color:#fff;border-radius:40rpx;font-size:26rpx}
+.q-card.selected{border:2rpx solid #2F7CF6}
+.q-tags{display:flex;gap:10rpx}
+.tag{font-size:19rpx;color:#2F7CF6;background:#EBF3FF;border-radius:14rpx;padding:4rpx 12rpx}
+.tag.light{color:#7A8797;background:#F3F5F9}
+.check{width:40rpx;height:40rpx;line-height:40rpx;text-align:center;border-radius:50%;background:#F0F4FA;color:#fff;font-size:22rpx}
+.q-card.selected .check{background:#2F7CF6}
+.stem{font-size:26rpx;color:#333;line-height:1.6;margin-top:14rpx}
+.options{display:flex;flex-wrap:wrap;gap:10rpx;margin-top:10rpx}
+.options text{font-size:21rpx;color:#5C6675;background:#F7F9FC;border-radius:12rpx;padding:6rpx 14rpx}
+.answer{font-size:20rpx;color:#9AA3AF;margin-top:12rpx;line-height:1.5}
+.paper-title{font-size:26rpx;font-weight:600;color:#222}
+.use{font-size:22rpx;color:#2F7CF6}
+.paper-sub{font-size:21rpx;color:#8B93A3;margin-top:8rpx}
+.tip{font-size:21rpx;color:#9AA3AF;margin-top:14rpx;line-height:1.6}

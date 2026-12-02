@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="card hero">
+    <view class="row between">
+      <text class="title">订阅消息</text>
+      <text class="status {{enabled?'on':''}}">{{enabled?'已开启':'未开启'}}</text>
+    </view>
+    <view class="desc">开启后，老师发布作业、通知、打卡和成绩时，会向消息中心推送提醒。</view>
+    <view class="mode">当前方式：{{modeText}}</view>
+    <button class="primary-btn" loading="{{requesting}}" disabled="{{requesting}}" bindtap="request">{{enabled?'重新授权':'开启订阅'}}</button>
+  </view>
+
+  <view class="card">
+    <view class="label">提醒类型</view>
+    <view wx:for="{{types}}" wx:key="key" class="type-row">
+      <view>
+        <view class="type-name">{{item.name}}</view>
+        <view class="type-key">{{item.key}}</view>
+      </view>
+      <switch checked="{{item.enabled}}" color="#2F7CF6" data-key="{{item.key}}" bindchange="toggle" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">测试与说明</view>
+    <view class="tip">当前为原型：已接入客户端订阅授权与站内消息推送；真实微信订阅消息需要后端使用模板 ID 下发。</view>
+    <button class="plain-btn" bindtap="testPush">发送一条测试消息</button>
+    <button class="plain-btn" bindtap="openMessage">前往消息中心</button>
+  </view>
+</view>

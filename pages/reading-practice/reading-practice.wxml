@@ -1,0 +1,107 @@
+<view class="page">
+  <view class="mode-tabs">
+    <text wx:for="{{modes}}" wx:key="key" class="{{mode===item.key?'on':''}}" data-mode="{{item.key}}" bindtap="switchMode">{{item.text}}</text>
+  </view>
+
+  <view class="card unit-card">
+    <view class="row between">
+      <text class="label">练习单元</text>
+      <picker range="{{units}}" range-key="name" value="{{unitIndex}}" bindchange="unitChange">
+        <view class="unit-name">{{unitName}} ›</view>
+      </picker>
+    </view>
+  </view>
+
+  <block wx:if="{{mode==='read'}}">
+    <view class="card">
+      <view class="label">跟读内容</view>
+      <textarea placeholder="输入或粘贴课文/句子，也可以拍照识别" value="{{sourceText}}" bindinput="inputSource" maxlength="2000" />
+      <view class="tools">
+        <text bindtap="chooseImage">拍照识别</text>
+        <text class="primary" bindtap="generateSentences">生成逐句练习</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="row between"><text class="label">逐句跟读</text><text class="hint">已录 {{recordings.length}} / {{sentences.length}} 句</text></view>
+      <view wx:for="{{sentences}}" wx:key="*this" class="sentence">
+        <view class="sentence-text">{{index+1}}. {{item}}</view>
+        <view class="sentence-actions">
+          <text class="rec-btn {{recordingIndex===index?'recording':''}}" data-index="{{index}}" bindtap="toggleRecord">{{recordingIndex===index?'停止':(recordings[index]?'重录':'录音')}}</text>
+          <text wx:if="{{recordings[index]}}" class="play-btn" data-index="{{index}}" bindtap="playRecording">播放</text>
+        </view>
+      </view>
+      <button class="primary-btn" bindtap="submitReading">提交跟读</button>
+    </view>
+  </block>
+
+  <block wx:elif="{{mode==='dictation' || mode==='unit'}}">
+    <view class="card">
+      <view class="label">听写设置</view>
+      <view wx:if="{{mode==='dictation'}}" class="field">
+        <text class="field-label">自定义词表</text>
+        <textarea placeholder="每行一个词，或逗号分隔；留空则从单元词表随机生成" value="{{customWords}}" bindinput="inputCustomWords" />
+      </view>
+      <view class="field">
+        <text class="field-label">本次词数</text>
+        <input type="number" value="{{wordCount}}" bindinput="inputWordCount" />
+      </view>
+      <view class="tools"><text class="primary" bindtap="generateWords">生成听写</text></view>
+    </view>
+
+    <view class="card">
+      <view class="row between"><text class="label">听写作答</text><text class="hint">{{words.length}} 个词</text></view>
+      <view wx:for="{{words}}" wx:key="*this" class="word-row">
+        <text class="word-index">{{index+1}}</text>
+        <input placeholder="写出听到的词语" value="{{answers[index]}}" data-index="{{index}}" bindinput="inputWord" />
+        <text wx:if="{{result}}" class="word-result {{result.rows[index].correct?'right':'wrong'}}">{{result.rows[index].correct?'✓':'✗'}}</text>
+      </view>
+      <button class="primary-btn" bindtap="checkWords">提交并判分</button>
+      <view wx:if="{{result}}" class="result-box">
+        <view class="result-score">{{result.score}} 分</view>
+        <view class="result-sub">答对 {{result.correct}} / {{result.total}}</view>
+        <view wx:for="{{result.rows}}" wx:key="index" class="result-line">
+          <text>{{item.word}}</text>
+          <text class="{{item.correct?'right':'wrong'}}">{{item.correct?'正确':'你的答案：' + (item.answer || '空')}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:elif="{{mode==='listening'}}">
+    <view class="card">
+      <view class="label">课前听</view>
+      <view class="listen-desc">先听课文音频，再逐句跟读。当前原型支持选择本地音频播放。</view>
+      <view class="tools">
+        <text bindtap="chooseAudio">{{audioPath?'更换音频':'选择课文音频'}}</text>
+        <text class="primary" bindtap="toggleAudio">{{audioPlaying?'暂停播放':'播放音频'}}</text>
+      </view>
+    </view>
+    <view class="card">
+      <view class="label">课文句子</view>
+      <view wx:for="{{sentences}}" wx:key="*this" class="listen-line">{{index+1}}. {{item}}</view>
+    </view>
+  </block>
+
+  <block wx:elif="{{mode==='speak'}}">
+    <view class="card">
+      <view class="label">听口练习</view>
+      <view wx:for="{{prompts}}" wx:key="id" class="prompt">
+        <view class="prompt-text">{{index+1}}. {{item.text}}</view>
+        <view class="prompt-tip">提示：{{item.tip}}</view>
+        <view class="sentence-actions">
+          <text class="rec-btn {{recordingIndex===1000+index?'recording':''}}" data-index="{{index}}" bindtap="togglePromptRecord">{{recordingIndex===1000+index?'停止':(promptRecordings[index]?'重录':'录音回答')}}</text>
+          <text wx:if="{{promptRecordings[index]}}" class="play-btn" data-index="{{index}}" bindtap="playPrompt">播放</text>
+        </view>
+      </view>
+      <button class="primary-btn" bindtap="submitSpeak">提交听口练习</button>
+    </view>
+  </block>
+
+  <view wx:if="{{submitted}}" class="card submit-result">
+    <view class="label">已提交</view>
+    <view class="result-score">{{submitted.score}} 分</view>
+    <view class="result-sub">{{submitted.correct}} / {{submitted.total}}</view>
+    <text class="again" bindtap="clearResult">再练一次</text>
+  </view>
+</view>

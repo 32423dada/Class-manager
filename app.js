@@ -1,5 +1,6 @@
 const userService = require('./utils/services/user');
 const auth = require('./utils/services/auth');
+const messageService = require('./utils/services/message');
 
 App({
   globalData: {
@@ -20,6 +21,9 @@ App({
       this.applyIdentity(identity);
       return this.globalData.user;
     }).catch(() => this.globalData.user);
+  },
+  onShow() {
+    messageService.syncTabBadge();
   },
   // 页面保存身份后统一回写全局，页面不再直接改 globalData.user
   applyIdentity(identity) {

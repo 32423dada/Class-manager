@@ -1,0 +1,34 @@
+page{background:#F4F6F8}
+.page{padding:24rpx 24rpx 60rpx}
+.card{background:#fff;border-radius:24rpx;padding:24rpx;margin-bottom:16rpx}
+.row.between{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:20rpx;color:#2F7CF6;background:#EBF3FF;border-radius:16rpx;padding:5rpx 14rpx}
+.timer{font-size:30rpx;font-weight:600;color:#E5484D;font-variant-numeric:tabular-nums}
+.title{font-size:34rpx;font-weight:600;color:#222;margin-top:14rpx}
+.sub{font-size:21rpx;color:#8B93A3;margin-top:8rpx}
+.ready-title{font-size:30rpx;font-weight:600;color:#222}
+.ready-desc{font-size:24rpx;color:#7A8797;line-height:1.7;margin-top:12rpx}
+.primary-btn{margin-top:22rpx;background:#2F7CF6;color:#fff;border-radius:44rpx;font-size:27rpx}
+.plain-btn{margin-top:14rpx;background:#EBF3FF;color:#2F7CF6;border-radius:44rpx;font-size:25rpx}
+.q-head{display:flex;align-items:center;gap:14rpx}
+.q-index{width:44rpx;height:44rpx;line-height:44rpx;text-align:center;border-radius:50%;background:#EBF3FF;color:#2F7CF6;font-size:23rpx;font-weight:600}
+.q-type{font-size:21rpx;color:#8B93A3}
+.stem{font-size:27rpx;color:#333;line-height:1.7;margin:14rpx 0}
+.option{font-size:25rpx;color:#4A5361;background:#F7F9FC;border-radius:14rpx;padding:18rpx 22rpx;margin-top:10rpx;border:2rpx solid transparent}
+.option.on{color:#2F7CF6;background:#EBF3FF;border-color:#2F7CF6}
+.answer-input{background:#F7F9FC;border-radius:14rpx;padding:18rpx;font-size:25rpx;margin-top:10rpx}
+.submit{margin:10rpx 0 30rpx}
+.score-card{text-align:center;background:linear-gradient(135deg,#2F7CF6,#5AA4FF);color:#fff}
+.score-label{font-size:22rpx;opacity:.85}
+.score-num{font-size:60rpx;font-weight:700;margin-top:8rpx}
+.score-num text{font-size:26rpx;font-weight:400;opacity:.85}
+.score-sub{font-size:22rpx;opacity:.9;margin-top:8rpx}
+.result-tag{font-size:20rpx;color:#8B93A3;background:#F3F5F9;border-radius:16rpx;padding:5rpx 14rpx}
+.result-tag.right{color:#2E8B57;background:#E9F7EF}
+.result-tag.wrong{color:#E5484D;background:#FFF1F0}
+.your{font-size:23rpx;color:#5C6675;margin-top:8rpx}
+.correct{font-size:23rpx;color:#2E8B57;margin-top:6rpx}
+.analysis{font-size:22rpx;color:#8B93A3;line-height:1.6;margin-top:8rpx;background:#F7F9FC;border-radius:12rpx;padding:12rpx 16rpx}
+.empty{text-align:center;color:#A6AEBC;font-size:24rpx;padding:120rpx 0}
+.empty-small{text-align:center;color:#9AA3AF;font-size:24rpx;padding:60rpx 0}
+.muted.small{font-size:22rpx;color:#9AA3AF;line-height:1.6}

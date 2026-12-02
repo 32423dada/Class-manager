@@ -1,6 +1,8 @@
 .intro{margin-top:10rpx}
 .head-row{display:flex;align-items:flex-start;justify-content:space-between}
 .publish{font-size:23rpx;color:#3478F6;padding:8rpx 0 0 20rpx;flex-shrink:0}
+.header-actions{display:flex;align-items:center;gap:18rpx;font-size:23rpx;color:#3478F6;flex-shrink:0}
+.header-actions .publish{padding-left:0}
 .filters{display:flex;gap:14rpx;margin:28rpx 0}
 .filters text{padding:13rpx 24rpx;border-radius:30rpx;background:#fff;color:#7F8999;font-size:22rpx}
 .filters .on{background:#EAF2FF;color:#3478F6}
@@ -11,5 +13,7 @@
 .meta{font-size:20rpx;color:#A1AAB7}
 .bottom{border-top:1rpx solid #F0F2F6;padding-top:18rpx;margin-top:18rpx;font-size:21rpx;color:#929BAB}
 .link{color:#3478F6}
+.bottom-links{display:flex;align-items:center;gap:22rpx}
+.manage{color:#7F8999;border:1rpx solid #DCE3ED;border-radius:20rpx;padding:4rpx 16rpx;font-size:20rpx}
 .empty{text-align:center;color:#9AA3AF;font-size:24rpx;padding:100rpx 0;line-height:1.8}
 .publish-btn{width:240rpx !important;margin-top:26rpx}

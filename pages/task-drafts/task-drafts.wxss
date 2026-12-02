@@ -1,0 +1,15 @@
+page{background:#F4F6F8}
+.page{padding:24rpx}
+.tabs{display:flex;gap:18rpx;margin-bottom:22rpx}
+.tabs text{font-size:25rpx;color:#7A8797;background:#fff;border-radius:26rpx;padding:14rpx 26rpx}
+.tabs text.on{background:#2F7CF6;color:#fff}
+.card{background:#fff;border-radius:24rpx;padding:26rpx;margin-bottom:16rpx}
+.row.between{display:flex;justify-content:space-between;align-items:center}
+.name{font-size:28rpx;font-weight:600;color:#222}
+.scope{font-size:20rpx;color:#2F7CF6;background:#EBF3FF;border-radius:18rpx;padding:4rpx 14rpx}
+.desc{font-size:23rpx;color:#7A8797;line-height:1.6;margin-top:14rpx}
+.meta{font-size:21rpx;color:#A6AEBC;margin-top:12rpx}
+.actions{display:flex;gap:30rpx;justify-content:flex-end;margin-top:20rpx;font-size:23rpx;color:#2F7CF6}
+.actions .del{color:#C27070}
+.empty{text-align:center;color:#A6AEBC;font-size:24rpx;padding:90rpx 0}
+.btn{display:inline-block;margin-top:24rpx;padding:14rpx 36rpx;background:#2F7CF6;color:#fff;border-radius:32rpx;font-size:24rpx}

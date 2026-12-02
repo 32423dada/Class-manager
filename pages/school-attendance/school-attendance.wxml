@@ -1,0 +1,117 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">教职工请假与考勤</view>
+    <view class="hero-desc">今日应到 {{stats.staffCount}} 人，已到 {{stats.present}} 人，请假 {{stats.onLeave}} 人。</view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{tab === 'attendance' ? 'on' : ''}}" data-tab="attendance" bindtap="switchTab">考勤</view>
+    <view class="tab {{tab === 'leave' ? 'on' : ''}}" data-tab="leave" bindtap="switchTab">请假审批</view>
+  </view>
+
+  <block wx:if="{{tab === 'attendance'}}">
+    <view class="stats">
+      <view class="stat"><view class="stat-num ok">{{stats.present}}</view><view class="stat-label">已签到</view></view>
+      <view class="stat"><view class="stat-num warn">{{stats.onLeave}}</view><view class="stat-label">请假</view></view>
+      <view class="stat"><view class="stat-num muted">{{stats.absent}}</view><view class="stat-label">未签到</view></view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">今日考勤</view>
+      <view class="staff-row" wx:for="{{staff}}" wx:key="id">
+        <view class="staff-main">
+          <view class="staff-name">{{item.name}}<text class="staff-role">{{item.role}}</text></view>
+          <view class="staff-meta">{{item.inTime ? '签到 ' + item.inTime : '未签到'}}{{item.outTime ? ' · 签退 ' + item.outTime : ''}}</view>
+        </view>
+        <view class="staff-right">
+          <text class="status {{item.status}}">{{item.statusText}}</text>
+          <view wx:if="{{item.status === 'none'}}" class="mini primary" data-id="{{item.id}}" data-type="in" bindtap="punch">签到</view>
+          <view wx:elif="{{item.status === 'in'}}" class="mini ghost" data-id="{{item.id}}" data-type="out" bindtap="punch">签退</view>
+        </view>
+      </view>
+      <view wx:if="{{!staff.length}}" class="empty-text">暂无教职工</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">教职工名单</view>
+      <view wx:if="{{showAdd}}">
+        <view class="field">
+          <text class="label">姓名</text>
+          <input class="input" value="{{addForm.name}}" placeholder="教职工姓名" data-key="name" bindinput="onAddInput" />
+        </view>
+        <view class="field">
+          <text class="label">职务</text>
+          <input class="input" value="{{addForm.role}}" placeholder="如：语文教师" data-key="role" bindinput="onAddInput" />
+        </view>
+        <view class="field">
+          <text class="label">手机号</text>
+          <input class="input" type="number" value="{{addForm.phone}}" placeholder="选填" data-key="phone" bindinput="onAddInput" />
+        </view>
+        <button class="primary" loading="{{submitting}}" bindtap="submitAdd">保存</button>
+      </view>
+      <button wx:else class="ghost" bindtap="toggleAdd">+ 添加教职工</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card">
+      <view class="card-title">请假审批</view>
+      <view class="leave-row" wx:for="{{leaveList}}" wx:key="id">
+        <view class="leave-main">
+          <view class="leave-title">{{item.name}} · {{item.type}}</view>
+          <view class="leave-meta">{{item.rangeText}} · {{item.role}}</view>
+          <view wx:if="{{item.reason}}" class="leave-reason">{{item.reason}}</view>
+          <view wx:if="{{item.approver}}" class="leave-reason">审批人：{{item.approver}}</view>
+        </view>
+        <view class="leave-right">
+          <text class="status {{item.status}}">{{item.statusText}}</text>
+          <view wx:if="{{item.status === 'pending'}}" class="leave-actions">
+            <view class="mini primary" data-id="{{item.id}}" data-approved="1" bindtap="decide">通过</view>
+            <view class="mini ghost" data-id="{{item.id}}" data-approved="0" bindtap="decide">驳回</view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{!leaveList.length}}" class="empty-text">暂无请假申请</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">提交请假</view>
+      <view wx:if="{{showLeave}}">
+        <picker mode="selector" range="{{staff}}" range-key="name" value="{{leaveForm.staffIndex}}" data-key="staffIndex" bindchange="onLeavePicker">
+          <view class="field">
+            <text class="label">教职工</text>
+            <text class="value">{{staff[leaveForm.staffIndex].name || '请选择'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+        <picker mode="selector" range="{{leaveTypes}}" value="{{leaveForm.typeIndex}}" data-key="typeIndex" bindchange="onLeavePicker">
+          <view class="field">
+            <text class="label">类型</text>
+            <text class="value">{{leaveTypes[leaveForm.typeIndex]}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+        <picker mode="date" value="{{leaveForm.startDate}}" data-key="startDate" bindchange="onLeaveInput">
+          <view class="field">
+            <text class="label">开始</text>
+            <text class="value {{leaveForm.startDate ? '' : 'placeholder'}}">{{leaveForm.startDate || '选择日期'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+        <picker mode="date" value="{{leaveForm.endDate}}" data-key="endDate" bindchange="onLeaveInput">
+          <view class="field">
+            <text class="label">结束</text>
+            <text class="value {{leaveForm.endDate ? '' : 'placeholder'}}">{{leaveForm.endDate || '选择日期'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+        <view class="field column">
+          <text class="label">事由</text>
+          <textarea class="textarea" value="{{leaveForm.reason}}" placeholder="填写请假事由" data-key="reason" bindinput="onLeaveInput" />
+        </view>
+        <button class="primary" loading="{{submitting}}" bindtap="submitLeave">提交申请</button>
+      </view>
+      <button wx:else class="ghost" bindtap="toggleLeave">+ 提交请假</button>
+    </view>
+  </block>
+</view>

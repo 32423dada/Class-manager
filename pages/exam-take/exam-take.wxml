@@ -1,0 +1,73 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+
+  <block wx:elif="{{task}}">
+    <view class="card head">
+      <view class="row between">
+        <text class="tag">在线测验</text>
+        <text wx:if="{{status==='doing'}}" class="timer">{{remainingText}}</text>
+      </view>
+      <view class="title">{{task.title}}</view>
+      <view class="sub">{{paper ? paper.title + ' · ' + paper.rows.length + ' 题 · ' + paper.duration + ' 分钟' : '尚未选择试卷'}}</view>
+    </view>
+
+    <view wx:if="{{isTeacher}}" class="card">
+      <view class="muted small">教师可查看测验统计、逐题正确率与主观题批改。</view>
+      <button class="primary-btn" bindtap="openStats">查看测验统计</button>
+      <button class="plain-btn" bindtap="openBank">题库 / 组卷</button>
+    </view>
+
+    <block wx:elif="{{!paper}}">
+      <view class="card empty-small">老师还没有为这次测验选择试卷。</view>
+    </block>
+
+    <block wx:elif="{{status==='ready'}}">
+      <view class="card">
+        <view class="ready-title">准备开始</view>
+        <view class="ready-desc">共 {{questions.length}} 题，限时 {{paper.duration}} 分钟。开始后计时，时间到自动交卷。</view>
+        <button class="primary-btn" bindtap="startExam">开始答题</button>
+      </view>
+    </block>
+
+    <block wx:elif="{{status==='doing'}}">
+      <view wx:for="{{questions}}" wx:key="id" class="card q-card">
+        <view class="q-head">
+          <text class="q-index">{{index+1}}</text>
+          <text class="q-type">{{item.typeText}} · {{item.score}} 分</text>
+        </view>
+        <view class="stem">{{item.stem}}</view>
+
+        <block wx:if="{{item.type==='single' || item.type==='judge'}}">
+          <view wx:for="{{item.options}}" wx:for-item="opt" wx:key="*this" class="option {{item.userAnswer===opt?'on':''}}" data-qid="{{item.id}}" data-value="{{opt}}" bindtap="pick">{{opt}}</view>
+        </block>
+        <block wx:elif="{{item.type==='multiple'}}">
+          <view wx:for="{{item.options}}" wx:for-item="opt" wx:key="*this" class="option {{item.userAnswer.indexOf(opt)>-1?'on':''}}" data-qid="{{item.id}}" data-value="{{opt}}" bindtap="pick">{{opt}}</view>
+        </block>
+        <input wx:else class="answer-input" placeholder="填写答案" value="{{item.userAnswer}}" data-qid="{{item.id}}" bindinput="input" />
+      </view>
+      <button class="primary-btn submit" loading="{{submitting}}" bindtap="submit">交卷</button>
+    </block>
+
+    <block wx:elif="{{status==='result'}}">
+      <view class="card score-card">
+        <view class="score-label">本次得分</view>
+        <view class="score-num">{{session.totalScore == null ? '待批改' : session.totalScore}}<text wx:if="{{session.totalPossible}}"> / {{session.totalPossible}}</text></view>
+        <view class="score-sub">客观题 {{session.objectiveScore}} 分<text wx:if="{{session.status==='submitted'}}"> · 主观题待老师批改</text><text wx:else> · 主观题 {{session.subjectiveScore}} 分</text></view>
+      </view>
+
+      <view wx:for="{{questions}}" wx:key="id" class="card q-card">
+        <view class="row between">
+          <text class="q-type">{{index+1}} · {{item.typeText}} · {{item.score}} 分</text>
+          <text class="result-tag {{item.isCorrect===true?'right':(item.isCorrect===false?'wrong':'')}}">{{item.isCorrect===true?'正确':(item.isCorrect===false?'错误':'待批')}}</text>
+        </view>
+        <view class="stem">{{item.stem}}</view>
+        <view class="your">你的答案：{{item.userAnswer || '未作答'}}</view>
+        <view class="correct">正确答案：{{item.correctAnswer}}</view>
+        <view wx:if="{{item.analysis}}" class="analysis">解析：{{item.analysis}}</view>
+      </view>
+      <button class="plain-btn" bindtap="openStats">查看班级测验统计</button>
+    </block>
+  </block>
+
+  <view wx:else class="empty">测验不存在或已被删除</view>
+</view>

@@ -1,7 +1,14 @@
 {
   "description": "班级管理小程序前端原型（本地模拟数据版）",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      { "type": "file", "value": "README.md" },
+      { "type": "folder", "value": "docs" },
+      { "type": "file", "value": "tmp-27-test.js" },
+      { "type": "file", "value": "tmp-216-test.js" },
+      { "type": "file", "value": "tmp-217-test.js" },
+      { "type": "file", "value": ".gitignore" }
+    ],
     "include": []
   },
   "setting": {
@@ -10,7 +17,7 @@
     "enhance": true,
     "postcss": true,
     "preloadBackgroundData": false,
-    "minified": false,
+    "minified": true,
     "newFeature": true,
     "autoAudits": false,
     "compileHotReLoad": true,
@@ -27,7 +34,7 @@
     "packNpmRelationList": [],
     "compileWorklet": false,
     "uglifyFileName": false,
-    "uploadWithSourceMap": true,
+    "uploadWithSourceMap": false,
     "minifyWXSS": true,
     "minifyWXML": true,
     "localPlugins": false,

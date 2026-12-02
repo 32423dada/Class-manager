@@ -68,7 +68,7 @@ Page({
  search(){wx.showToast({title:this.data.keyword?'搜索：'+this.data.keyword:'请输入搜索内容',icon:'none'});},
  openFeature(e){const name=e.currentTarget.dataset.name;wx.navigateTo({url:'/pages/feature/feature?name='+encodeURIComponent(name)});},
  openTemplate(e){const name=e.currentTarget.dataset.name;
-   if(name.indexOf('查看更多')>=0){wx.showToast({title:'更多模板待接入',icon:'none'});return;}
+   if(name.indexOf('查看更多')>=0){wx.navigateTo({url:'/pages/template-library/template-library'});return;}
    wx.navigateTo({url:'/pages/publish/publish?type=checkin&template='+encodeURIComponent(name)});},
  goPublish(){wx.navigateTo({url:'/pages/publish/publish?type=homework'});},
  openMessage(){wx.navigateTo({url:'/pages/message/message'});},

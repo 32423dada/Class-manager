@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="card hero">
+    <view class="title">作业周报</view>
+    <view class="sub">近 7 天发布的任务与提交汇总</view>
+    <view class="stats">
+      <view class="stat"><text class="num">{{report.taskCount}}</text><text>任务</text></view>
+      <view class="stat"><text class="num blue">{{report.submitted}}</text><text>提交</text></view>
+      <view class="stat"><text class="num green">{{report.graded}}</text><text>批改</text></view>
+      <view class="stat"><text class="num orange">{{report.excellent}}</text><text>优秀</text></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="head">任务明细（{{report.rows.length}}）</view>
+    <view wx:if="{{!report.rows.length}}" class="empty">近 7 天还没有发布任务</view>
+    <view wx:for="{{report.rows}}" wx:key="id" class="row">
+      <view class="between">
+        <text class="name">{{item.title}}</text>
+        <text class="type">{{item.typeText}}</text>
+      </view>
+      <view class="meta">提交 {{item.submitted}} / 批改 {{item.graded}} / 优秀 {{item.excellent}} · {{item.scopeText}}</view>
+      <view class="actions">
+        <text data-id="{{item.id}}" bindtap="openTask">查看任务</text>
+        <text data-id="{{item.id}}" bindtap="exportCsv">导出明细</text>
+      </view>
+    </view>
+  </view>
+  <view class="tip">导出内容为 CSV 表格，可用 Excel 打开；签名图片路径在最后一列。</view>
+</view>

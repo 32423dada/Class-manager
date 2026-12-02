@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">全校一键发布</view>
+    <view class="hero-desc">一次编辑，同步发送到已授权的 {{authorizedCount}} 个班级，同时写入站内消息。</view>
+    <view class="hero-actions">
+      <text class="hero-link" bindtap="openClasses">班级授权</text>
+      <text class="hero-link" bindtap="openSummary">数据汇总</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">发布内容</view>
+    <picker mode="selector" range="{{types}}" range-key="name" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="field">
+        <text class="label">类型</text>
+        <text class="value">{{types[typeIndex].name}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+    <view class="field">
+      <text class="label">标题</text>
+      <input class="input" value="{{title}}" placeholder="如：本周校园安全提醒" bindinput="onTitleInput" maxlength="40" />
+    </view>
+    <view class="field column">
+      <text class="label">内容</text>
+      <textarea class="textarea" value="{{content}}" placeholder="填写面向全校师生与家长的内容" bindinput="onContentInput" maxlength="500" />
+    </view>
+    <picker mode="date" value="{{deadline}}" bindchange="onDeadlineChange">
+      <view class="field">
+        <text class="label">截止</text>
+        <text class="value {{deadline ? '' : 'placeholder'}}">{{deadline || '不设置截止日期'}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+    <view wx:if="{{deadline}}" class="clear-line" bindtap="clearDeadline">清除截止日期</view>
+
+    <view class="targets">
+      <view class="targets-title">发送到</view>
+      <view class="target-list">
+        <text wx:for="{{classes}}" wx:key="id" class="target {{item.authorized ? 'on' : ''}}">{{item.name}}{{item.authorized ? '' : '（未授权）'}}</text>
+      </view>
+    </view>
+
+    <button class="primary" loading="{{submitting}}" bindtap="submit">发布到全校</button>
+    <view class="hint">发布后会为每个已授权班级生成一条任务，家长可在消息中心查看。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">发布记录</view>
+    <view wx:if="{{batches.length}}">
+      <view class="batch" wx:for="{{batches}}" wx:key="id">
+        <view class="batch-main">
+          <view class="batch-title">{{item.title}}</view>
+          <view class="batch-meta">{{item.typeText}} · {{item.count}} 个班级 · {{item.timeText}}</view>
+        </view>
+        <view class="batch-tag">全校</view>
+      </view>
+    </view>
+    <view wx:else class="empty-text">还没有全校发布记录</view>
+  </view>
+</view>

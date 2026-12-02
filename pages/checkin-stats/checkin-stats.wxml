@@ -1,0 +1,34 @@
+<view class="page">
+  <view wx:if="{{task}}" class="head">
+    <view class="title">{{task.checkinTheme || task.title}}</view>
+    <view class="sub">{{task.title}} · {{task.checkinStart || '即日'}} 至 {{task.checkinEnd || '长期'}}</view>
+  </view>
+
+  <view class="summary">
+    <view class="sum-item"><text class="num">{{stats.studentCount}}</text><text class="lab">学生数</text></view>
+    <view class="sum-item"><text class="num">{{stats.participants}}</text><text class="lab">已参与</text></view>
+    <view class="sum-item"><text class="num">{{stats.totalDone}}</text><text class="lab">打卡人次</text></view>
+    <view class="sum-item"><text class="num">{{stats.avgRate}}%</text><text class="lab">平均完成率</text></view>
+  </view>
+
+  <view class="card">
+    <view class="row between head-row">
+      <text class="label">学生打卡明细</text>
+      <text class="export" bindtap="exportCsv">导出 Excel</text>
+    </view>
+    <view wx:if="{{!stats.rows.length}}" class="empty">还没有学生数据</view>
+    <view wx:for="{{stats.rows}}" wx:key="name" class="row-item">
+      <view class="row-top">
+        <text class="name">{{item.name}}</text>
+        <text class="rate">{{item.done}} / {{item.required}} 天 · {{item.rate}}%</text>
+      </view>
+      <view class="bar"><view style="width:{{item.rate}}%"></view></view>
+      <view class="row-foot">
+        <text>连续 {{item.streak}} 天</text>
+        <text wx:if="{{item.makeup}}">补卡 {{item.makeup}} 次</text>
+        <text wx:if="{{item.lastDate}}">最近 {{item.lastDate}}</text>
+        <text wx:else>尚未打卡</text>
+      </view>
+    </view>
+  </view>
+</view>

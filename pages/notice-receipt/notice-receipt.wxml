@@ -1,0 +1,22 @@
+<view class="page">
+  <view wx:if="{{task}}" class="card">
+    <view class="tag">通知回执</view>
+    <view class="title">{{task.title}}</view>
+    <view wx:if="{{task.contentHtml}}" class="content"><rich-text nodes="{{task.contentHtml}}"></rich-text></view>
+    <view wx:else class="content">{{task.content || '暂无详细内容'}}</view>
+    <view class="who">确认人：{{studentName}}</view>
+  </view>
+
+  <view class="card">
+    <view class="label">家长签名 <text class="required">*</text></view>
+    <view class="sign-canvas-wrap">
+      <canvas type="2d" id="receiptSignCanvas" class="sign-canvas" bindtouchstart="start" bindtouchmove="move" bindtouchend="end"></canvas>
+      <view class="sign-actions">
+        <view class="mini-btn ghost" bindtap="clear">清空</view>
+        <view class="mini-btn" bindtap="saveSign">确认签名</view>
+      </view>
+    </view>
+    <view wx:if="{{signed}}" class="signed-tip">签名已完成，点击下方按钮提交回执。</view>
+    <button class="primary-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="confirm">确认收到并提交回执</button>
+  </view>
+</view>

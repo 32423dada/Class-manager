@@ -1,11 +1,17 @@
 <view class="page">
  <view class="group">
+  <view class="row" bindtap="open" data-page="subscription-settings">订阅消息设置 <text>›</text></view>
   <view class="row" bindtap="open" data-page="wechat-auth">微信授权设置 <text>›</text></view>
   <view class="row" bindtap="open" data-page="reminder-settings">消息提醒设置 <text>›</text></view>
   <view class="row" bindtap="open" data-page="visibility-settings">他人可见性及可批改设置 <text>›</text></view>
   <view class="row" bindtap="systemPermission">微信系统权限管理 <text>›</text></view>
  </view>
  <view class="group">
+  <view class="row" bindtap="clearCache">清理临时缓存 <text class="value">{{cacheText}} ›</text></view>
+  <view class="row" bindtap="open" data-page="widget-guide">桌面快捷入口 <text>›</text></view>
+  <view class="row" bindtap="open" data-page="help">帮助中心 <text>›</text></view>
+  <view class="row" bindtap="open" data-page="feedback">意见反馈 <text>›</text></view>
+  <view class="row" bindtap="open" data-page="service">人工客服 <text>›</text></view>
   <view class="row" bindtap="open" data-page="privacy">隐私协议 <text>›</text></view>
  </view>
  <view class="tip">微信系统权限由微信客户端统一管理，点击后可查看操作说明。</view>

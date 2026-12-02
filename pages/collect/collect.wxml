@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">接龙与收集</view>
+    <view class="hero-desc">问卷、投票、报名、接龙和填表统一管理，结果可汇总并导出 Excel。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">新建收集</view>
+    <view class="kind-grid">
+      <view class="kind" wx:for="{{kinds}}" wx:key="key" data-kind="{{item.key}}" bindtap="create">
+        <view class="kind-icon">{{item.icon}}</view>
+        <view class="kind-name">{{item.name}}</view>
+        <view class="kind-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">已发布（{{tasks.length}}）</view>
+    <view wx:if="{{tasks.length}}">
+      <view class="task" wx:for="{{tasks}}" wx:key="id">
+        <view class="task-main">
+          <view class="task-title">{{item.title}}</view>
+          <view class="task-meta">
+            <text class="task-tag {{item.kind ? '' : 'muted'}}">{{item.kindText}}</text>
+            <text>{{item.responseCount}} 人已参与</text>
+            <text>截止 {{item.deadlineText || '不限'}}</text>
+          </view>
+        </view>
+        <view class="task-actions">
+          <text class="action" data-id="{{item.id}}" bindtap="openStats">汇总</text>
+          <text wx:if="{{item.kind}}" class="action" data-id="{{item.id}}" bindtap="openFill">填写</text>
+          <text wx:else class="action" data-id="{{item.id}}" bindtap="configure">去配置</text>
+        </view>
+      </view>
+    </view>
+    <view wx:elif="{{!loading}}" class="empty-small">还没有收集任务，先新建一个吧。</view>
+  </view>
+</view>

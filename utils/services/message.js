@@ -29,6 +29,17 @@ function unreadCount() {
   return list().then(arr => arr.filter(x => !x.read).length);
 }
 
+function syncTabBadge() {
+  return unreadCount().then(n => {
+    if (typeof wx.setTabBarBadge !== 'function') return n;
+    try {
+      if (n > 0) wx.setTabBarBadge({ index: 3, text: n > 99 ? '99+' : String(n) });
+      else if (typeof wx.removeTabBarBadge === 'function') wx.removeTabBarBadge({ index: 3 });
+    } catch (e) {}
+    return n;
+  }).catch(() => 0);
+}
+
 function markRead(id) {
   ensureSeed();
   const arr = storage.read(KEY, []);
@@ -37,6 +48,7 @@ function markRead(id) {
     item.readAt = Date.now();
     storage.write(KEY, arr);
   }
+  syncTabBadge();
   return Promise.resolve(true);
 }
 
@@ -46,7 +58,28 @@ function markAll() {
   const now = Date.now();
   arr.forEach(x => { if (!x.readAt) x.readAt = now; });
   storage.write(KEY, arr);
+  syncTabBadge();
   return Promise.resolve(true);
 }
 
-module.exports = { list, get, unreadCount, markRead, markAll };
+function add(payload) {
+  ensureSeed();
+  const p = payload || {};
+  const arr = storage.read(KEY, []);
+  const item = {
+    id: 'm-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+    type: p.type || 'task',
+    title: p.title || '新消息',
+    desc: p.desc || '',
+    from: p.from || '系统消息',
+    time: '刚刚',
+    createdAt: Date.now(),
+    readAt: 0
+  };
+  arr.unshift(item);
+  storage.write(KEY, arr);
+  syncTabBadge();
+  return Promise.resolve(item);
+}
+
+module.exports = { list, get, unreadCount, markRead, markAll, add, syncTabBadge };

@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">全校数据汇总</view>
+    <view class="hero-desc">统计日期 {{summary.dateText || '—'}} · 已授权 {{summary.classCount || 0}} 个班级</view>
+    <view class="hero-actions">
+      <text class="hero-link" bindtap="openPublish">全校发布</text>
+      <text class="hero-link" bindtap="openClasses">班级授权</text>
+    </view>
+  </view>
+
+  <view class="stats">
+    <view class="stat">
+      <view class="stat-num">{{summary.studentCount || 0}}</view>
+      <view class="stat-label">学生总数</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{summary.taskCount || 0}}</view>
+      <view class="stat-label">全校任务</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{summary.submitCount || 0}}</view>
+      <view class="stat-label">累计提交</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{summary.present || 0}}/{{summary.staffCount || 0}}</view>
+      <view class="stat-label">今日出勤</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">班级数据</view>
+    <view class="table-head">
+      <text class="col name">班级</text>
+      <text class="col num">学生</text>
+      <text class="col num">任务</text>
+      <text class="col num">提交</text>
+      <text class="col rate">完成率</text>
+    </view>
+    <view wx:if="{{summary.rows.length}}">
+      <view class="table-row" wx:for="{{summary.rows}}" wx:key="id">
+        <view class="col name">
+          <view class="row-name">{{item.name}}</view>
+          <view class="row-sub">{{item.teacher}}</view>
+        </view>
+        <text class="col num">{{item.students}}</text>
+        <text class="col num">{{item.taskCount}}</text>
+        <text class="col num">{{item.submitCount}}</text>
+        <text class="col rate">{{item.rate}}%</text>
+      </view>
+    </view>
+    <view wx:else class="empty-text">暂无已授权班级</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">教职工考勤</view>
+    <view class="staff-line">
+      <text>应到 {{summary.staffCount || 0}} 人</text>
+      <text class="ok">已到 {{summary.present || 0}}</text>
+      <text class="warn">请假 {{summary.onLeave || 0}}</text>
+      <text class="muted">未到 {{summary.absent || 0}}</text>
+    </view>
+    <view class="hint">汇总包含班级任务完成情况与今日教职工考勤，可导出为 CSV。</view>
+  </view>
+
+  <button class="primary" loading="{{exporting}}" bindtap="exportCsv">导出全校汇总</button>
+  <view class="tip">导出后可直接用 Excel 打开，也可复制后粘贴到表格。</view>
+</view>

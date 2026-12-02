@@ -1,0 +1,13 @@
+page{background:#F4F6F8}
+.page{padding:24rpx 24rpx 60rpx}
+.tip{font-size:22rpx;color:#8B93A3;line-height:1.6;padding:0 6rpx 20rpx}
+.tabs{display:flex;gap:14rpx;margin-bottom:20rpx}
+.tabs text{font-size:23rpx;color:#7A8797;background:#fff;border-radius:24rpx;padding:12rpx 26rpx}
+.tabs text.on{background:#2F7CF6;color:#fff}
+.card{background:#fff;border-radius:24rpx;padding:26rpx;margin-bottom:16rpx}
+.row.between{display:flex;justify-content:space-between;align-items:center}
+.name{font-size:27rpx;font-weight:600;color:#222}
+.type{font-size:20rpx;color:#2F7CF6;background:#EBF3FF;border-radius:18rpx;padding:4rpx 14rpx}
+.title{font-size:24rpx;color:#4A5568;margin-top:16rpx}
+.desc{font-size:22rpx;color:#9AA3AF;line-height:1.6;margin-top:8rpx}
+.use{text-align:right;font-size:22rpx;color:#2F7CF6;margin-top:16rpx}

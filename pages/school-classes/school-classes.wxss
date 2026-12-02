@@ -1,0 +1,23 @@
+page { background: #F5F6F8; }
+.page { min-height: 100vh; padding: 32rpx 28rpx 60rpx; box-sizing: border-box; }
+.hero { background: #E9F7EF; border-radius: 32rpx; padding: 36rpx 32rpx; }
+.hero-title { font-size: 38rpx; font-weight: 700; color: #263B32; }
+.hero-desc { font-size: 24rpx; line-height: 1.6; color: #6B8175; margin-top: 12rpx; }
+.hero-actions { display: flex; margin-top: 24rpx; }
+.hero-link { font-size: 25rpx; color: #258FF0; margin-right: 36rpx; }
+.card { background: #fff; border-radius: 30rpx; margin-top: 24rpx; padding: 32rpx 30rpx; }
+.card-title { font-size: 31rpx; font-weight: 700; color: #2C3545; margin-bottom: 22rpx; }
+.class-row { display: flex; align-items: center; padding: 22rpx 0; border-bottom: 2rpx solid #F3F5F8; }
+.class-row:last-child { border-bottom: none; }
+.class-main { flex: 1; min-width: 0; margin-right: 18rpx; }
+.class-name { font-size: 28rpx; font-weight: 600; color: #2C3545; }
+.class-meta { font-size: 23rpx; color: #98A2B1; margin-top: 8rpx; }
+.field { min-height: 96rpx; display: flex; align-items: center; border-bottom: 2rpx solid #F0F2F6; }
+.label { font-size: 27rpx; color: #5F6B7A; width: 130rpx; flex: none; }
+.input, .value { flex: 1; font-size: 28rpx; color: #2C3545; }
+.arrow { font-size: 38rpx; color: #B4BDC9; padding-left: 12rpx; }
+.primary, .ghost { height: 86rpx; line-height: 86rpx; border-radius: 24rpx; font-size: 29rpx; font-weight: 600; border: none; margin-top: 26rpx; }
+.primary { background: #258FF0; color: #fff; }
+.ghost { background: #EFF4FB; color: #258FF0; }
+.empty-text { font-size: 25rpx; color: #A2ACB9; text-align: center; padding: 26rpx 0; }
+.hint { font-size: 22rpx; color: #A2ACB9; line-height: 1.6; margin-top: 18rpx; }

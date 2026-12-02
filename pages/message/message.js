@@ -1,4 +1,5 @@
 const messageService = require('../../utils/services/message');
+const subscription = require('../../utils/services/subscription');
 
 const ICONS = { task: '📝', notice: '📢', system: '🔔' };
 const KINDS = { task: 'task', notice: 'notice', system: 'system' };
@@ -18,9 +19,11 @@ function decorate(m) {
 }
 
 Page({
-  data: { tab: 'all', all: [], shown: [], unread: 0 },
+  data: { tab: 'all', all: [], shown: [], unread: 0, subEnabled: false },
   onShow() {
     this.load();
+    subscription.get().then(s => this.setData({ subEnabled: !!s.enabled })).catch(() => {});
+    messageService.syncTabBadge();
   },
   load() {
     return messageService.list().then(list => {
@@ -30,7 +33,11 @@ Page({
         shown: this.filter(this.data.tab, all),
         unread: all.filter(x => x.unread).length
       });
+      messageService.syncTabBadge();
     }).catch(() => {});
+  },
+  openSubscription() {
+    wx.navigateTo({ url: '/pages/subscription-settings/subscription-settings' });
   },
   filter(tab, all) {
     return tab === 'all' ? all : all.filter(x => x.type === tab);

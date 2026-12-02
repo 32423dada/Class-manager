@@ -1,0 +1,7 @@
+page{background:#F4F6F8}
+.page{padding:24rpx}
+.tip{font-size:22rpx;color:#8B93A3;line-height:1.6;margin-bottom:18rpx}
+.canvas{width:100%;height:900rpx;background:#fff;border-radius:20rpx}
+.actions{display:flex;gap:18rpx;margin-top:24rpx}
+.btn{flex:1;height:80rpx;line-height:80rpx;text-align:center;border-radius:40rpx;background:#F0F4FA;color:#2F7CF6;font-size:26rpx}
+.btn.primary{background:#2F7CF6;color:#fff}

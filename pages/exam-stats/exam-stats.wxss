@@ -1,0 +1,37 @@
+page{background:#F4F6F8}
+.page{padding:24rpx 24rpx 60rpx}
+.head{padding:8rpx 6rpx 20rpx}
+.title{font-size:32rpx;font-weight:600;color:#222}
+.sub{font-size:21rpx;color:#8B93A3;margin-top:8rpx}
+.summary{display:flex;background:#fff;border-radius:24rpx;padding:24rpx 8rpx}
+.sum-item{flex:1;display:flex;flex-direction:column;align-items:center}
+.sum-item .num{font-size:32rpx;font-weight:600;color:#2F7CF6}
+.sum-item .lab{font-size:19rpx;color:#8B93A3;margin-top:4rpx}
+.card{background:#fff;border-radius:24rpx;padding:24rpx;margin-top:18rpx}
+.label{font-size:25rpx;font-weight:600;color:#333;margin-bottom:12rpx}
+.q-row{padding:12rpx 0;border-bottom:1rpx solid #F2F5F9}
+.q-stem{font-size:23rpx;color:#4A5361;line-height:1.5}
+.q-meta{display:flex;justify-content:space-between;font-size:20rpx;color:#9AA3AF;margin-top:6rpx}
+.rate{color:#2F7CF6}
+.bar{height:8rpx;background:#F0F4FA;border-radius:5rpx;margin-top:8rpx;overflow:hidden}
+.bar view{height:100%;background:#2F7CF6;border-radius:5rpx}
+.record{padding:16rpx 0;border-bottom:1rpx solid #F2F5F9}
+.record:last-child{border-bottom:0}
+.row.between{display:flex;justify-content:space-between;align-items:center}
+.name{font-size:25rpx;color:#3D4756;font-weight:500}
+.score{font-size:23rpx;color:#2F7CF6}
+.record-sub{font-size:20rpx;color:#9AA3AF;margin-top:6rpx;display:flex;justify-content:space-between}
+.grade-link{color:#2F7CF6}
+.empty-small{text-align:center;color:#9AA3AF;font-size:23rpx;padding:40rpx 0}
+.mask{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(18,26,38,.45);display:flex;align-items:flex-end;z-index:20}
+.sheet{width:100%;max-height:82vh;overflow-y:auto;background:#fff;border-radius:28rpx 28rpx 0 0;padding:26rpx 26rpx 60rpx;box-sizing:border-box}
+.sheet-title{font-size:27rpx;font-weight:600;color:#222}
+.close{font-size:23rpx;color:#8B93A3;padding:8rpx 14rpx}
+.subjective{padding:18rpx 0;border-bottom:1rpx solid #F2F5F9}
+.sub-stem{font-size:24rpx;color:#333;line-height:1.6}
+.sub-answer{font-size:22rpx;color:#7A8797;line-height:1.6;margin-top:8rpx;background:#F7F9FC;border-radius:12rpx;padding:12rpx 16rpx}
+.score-row{display:flex;gap:12rpx;margin-top:12rpx}
+.score-row input{background:#F7F9FC;border-radius:12rpx;padding:14rpx 16rpx;font-size:23rpx}
+.score-row input:first-child{width:140rpx}
+.score-row input:last-child{flex:1}
+.primary-btn{margin-top:24rpx;background:#2F7CF6;color:#fff;border-radius:44rpx;font-size:27rpx}

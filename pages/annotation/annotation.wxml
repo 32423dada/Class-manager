@@ -1,0 +1,8 @@
+<view class="page">
+  <view class="tip">在作业图片上圈画批注，保存后会附在提交记录中。</view>
+  <canvas type="2d" id="annotCanvas" class="canvas" bindtouchstart="start" bindtouchmove="move" bindtouchend="end"></canvas>
+  <view class="actions">
+    <view class="btn" bindtap="clear">清空</view>
+    <view class="btn primary" bindtap="save">保存批注</view>
+  </view>
+</view>

@@ -1,0 +1,36 @@
+<view class="page">
+  <view wx:if="{{task}}" class="head">
+    <view class="title">{{task.title}}</view>
+    <view class="sub">满分 {{fullScore}} 分 · 仅家长本人可查看自己孩子的成绩</view>
+  </view>
+
+  <view class="card">
+    <view class="label">批量导入（Excel 复制或 CSV）</view>
+    <textarea placeholder="每行：姓名,分数,评语（评语可选）" value="{{importText}}" bindinput="inputImport" maxlength="2000" />
+    <view class="import-actions">
+      <text bindtap="importFile">选择 CSV / TXT 文件</text>
+      <text class="primary" bindtap="parseImport">解析并填入</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <text class="label">手动录入</text>
+      <text class="count">{{rows.length}} 人</text>
+    </view>
+    <view wx:if="{{!rows.length}}" class="empty-small">班级还没有学生，先加入学生后再录入。</view>
+    <view wx:for="{{rows}}" wx:key="studentName" class="row-item">
+      <view class="row-top">
+        <text class="name">{{item.studentName}}</text>
+        <view class="score-box">
+          <input type="digit" placeholder="分数" value="{{item.score}}" data-index="{{index}}" bindinput="inputScore" />
+          <text>/ {{fullScore}}</text>
+        </view>
+      </view>
+      <input class="comment" placeholder="教师评语（选填）" value="{{item.comment}}" data-index="{{index}}" bindinput="inputComment" />
+    </view>
+  </view>
+
+  <button class="primary-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="save">保存成绩</button>
+  <view class="report-link" bindtap="openReport">查看成绩单、分析与导出 ›</view>
+</view>

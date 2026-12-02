@@ -7,6 +7,11 @@
     <view class="overview-item"><text class="num blue">{{stats.graded}}</text><text>已批改</text></view>
     <view class="overview-item"><text class="num orange">{{stats.excellent}}</text><text>优秀</text></view>
   </view>
+  <view class="export-row">
+    <text bindtap="exportDetail">导出明细 Excel</text>
+    <text bindtap="exportSignatures">导出签名文件</text>
+    <text bindtap="openShowcase">优秀作业展示</text>
+  </view>
 
   <view class="card sub" wx:for="{{subs}}" wx:key="id">
     <view class="row between">
@@ -19,9 +24,13 @@
              src="{{img}}" mode="aspectFill" class="thumb"
              data-id="{{item.id}}" data-index="{{idx}}" bindtap="preview"></image>
     </view>
+    <view wx:if="{{item.annotation}}" class="annotation"><image src="{{item.annotation}}" mode="aspectFit" /></view>
     <view class="row between foot">
       <text class="score">{{item.scoreText}}</text>
-      <text class="btn" data-id="{{item.id}}" bindtap="edit">批改</text>
+      <view class="foot-actions">
+        <text class="btn ghost" data-id="{{item.id}}" bindtap="annotate">圈画</text>
+        <text class="btn" data-id="{{item.id}}" bindtap="edit">批改</text>
+      </view>
     </view>
   </view>
 
@@ -36,15 +45,31 @@
       </view>
       <view class="field">
         <text class="label">得分</text>
-        <input type="number" placeholder="0 - 100" value="{{score}}" bindinput="inputScore"/>
+        <input type="number" placeholder="留空则按维度平均" value="{{score}}" bindinput="inputScore"/>
+      </view>
+      <view class="field">
+        <text class="label">多维评分</text>
+        <view class="dimensions">
+          <view>准确率 <input type="number" placeholder="0-100" value="{{dimensions.accuracy}}" data-key="accuracy" bindinput="inputDimension" /></view>
+          <view>书写 <input type="number" placeholder="0-100" value="{{dimensions.writing}}" data-key="writing" bindinput="inputDimension" /></view>
+          <view>完成度 <input type="number" placeholder="0-100" value="{{dimensions.completion}}" data-key="completion" bindinput="inputDimension" /></view>
+        </view>
       </view>
       <view class="field">
         <text class="label">评语</text>
-        <textarea placeholder="写点评语，学生和家⻓都能看到" value="{{comment}}" bindinput="inputComment" maxlength="200"/>
+        <textarea placeholder="写点评语，学生和家长都能看到" value="{{comment}}" bindinput="inputComment" maxlength="200"/>
+      </view>
+      <view class="field">
+        <text class="label">语音点评</text>
+        <view class="voice" bindtap="chooseVoice">{{voiceComment ? '已选择语音，点此更换' : '选择语音文件'}}</view>
       </view>
       <view class="field row">
         <text class="label">设为优秀作业</text>
         <switch checked="{{excellent}}" color="#2F7CF6" bindchange="toggleExcellent"/>
+      </view>
+      <view class="sheet-actions">
+        <text class="return" bindtap="returnBack">打回重做</text>
+        <text class="save" bindtap="save">保存批改</text>
       </view>
     </view>
   </view>

@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="card hero">
+    <view class="title">桌面快捷入口</view>
+    <view class="desc">把班级小管家放到桌面或微信「我的小程序」，打开更快。</view>
+    <view class="platform">当前设备：{{platform}}</view>
+  </view>
+
+  <view class="card">
+    <view class="label">希望在桌面看到哪些提醒</view>
+    <view wx:for="{{items}}" wx:key="key" class="row">
+      <text>{{item.name}}</text>
+      <switch checked="{{prefs[item.key]}}" color="#2F7CF6" data-key="{{item.key}}" bindchange="toggle" />
+    </view>
+    <view class="tip">提醒偏好会保存在本机，真实桌面卡片需系统或 App 支持。</view>
+  </view>
+
+  <view class="card">
+    <view class="label">添加方式</view>
+    <view class="step"><text class="num">1</text><text>安卓：微信内打开小程序，点右上角「···」→「添加到桌面」</text></view>
+    <view class="step"><text class="num">2</text><text>iPhone：在微信首页下拉，从「我的小程序」快速打开</text></view>
+    <button class="primary-btn" bindtap="copyGuide">复制操作说明</button>
+  </view>
+</view>

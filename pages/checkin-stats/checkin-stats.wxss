@@ -1,0 +1,23 @@
+page{background:#F4F6F8}
+.page{padding:24rpx 24rpx 60rpx}
+.head{padding:10rpx 6rpx 20rpx}
+.title{font-size:34rpx;font-weight:600;color:#222}
+.sub{font-size:22rpx;color:#8B93A3;margin-top:8rpx}
+.summary{display:flex;background:#fff;border-radius:24rpx;padding:24rpx 10rpx}
+.sum-item{flex:1;display:flex;flex-direction:column;align-items:center}
+.sum-item .num{font-size:34rpx;font-weight:600;color:#2F7CF6}
+.sum-item .lab{font-size:20rpx;color:#8B93A3;margin-top:4rpx}
+.card{background:#fff;border-radius:24rpx;padding:24rpx;margin-top:18rpx}
+.row.between{display:flex;justify-content:space-between;align-items:center}
+.head-row{margin-bottom:12rpx}
+.label{font-size:26rpx;font-weight:600;color:#333}
+.export{font-size:22rpx;color:#2F7CF6;background:#EBF3FF;border-radius:20rpx;padding:8rpx 18rpx}
+.row-item{padding:18rpx 0;border-bottom:1rpx solid #F1F4F8}
+.row-item:last-child{border-bottom:0}
+.row-top{display:flex;justify-content:space-between;align-items:center}
+.name{font-size:25rpx;color:#3D4756;font-weight:500}
+.rate{font-size:21rpx;color:#8792A2}
+.bar{height:10rpx;background:#F0F4FA;border-radius:6rpx;margin:12rpx 0 10rpx;overflow:hidden}
+.bar view{height:100%;background:#2F7CF6;border-radius:6rpx}
+.row-foot{display:flex;gap:22rpx;font-size:20rpx;color:#A0A8B5}
+.empty{text-align:center;color:#A6AEBC;font-size:23rpx;padding:60rpx 0}

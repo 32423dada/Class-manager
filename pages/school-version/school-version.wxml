@@ -49,12 +49,12 @@
   <view class="card">
     <view class="card-title">校级管理功能</view>
     <view class="feature-grid">
-      <view wx:for="{{features}}" wx:key="title" class="feature" bindtap="openFeature" data-title="{{item.title}}">
+      <view wx:for="{{features}}" wx:key="title" class="feature" bindtap="openFeature" data-index="{{index}}">
         <view class="feature-icon">{{item.icon}}</view>
         <view class="feature-title">{{item.title}}</view>
         <view class="feature-desc">{{item.desc}}</view>
       </view>
     </view>
-    <view class="hint">学校版为独立产品线，校级管理功能正在建设中。</view>
+    <view class="hint">学校版为独立产品线，进入校级身份后可使用全校发布、数据汇总、班级授权与教职工考勤。</view>
   </view>
 </view>

@@ -1,18 +1,123 @@
 <view class="page">
-  <view class="title">{{pageTitle}}</view><view class="sub-title intro">填写内容后发布，家长和学生会在任务列表看到</view>
+  <view class="title">{{pageTitle}}</view>
+  <view class="sub-title intro">填写内容后发布，家长和学生会在任务列表看到</view>
+
   <view class="card form">
-    <view class="label">标题 <text class="required">*</text></view><input placeholder="请输入标题" value="{{title}}" bindinput="inputTitle"/>
+    <view class="label">标题 <text class="required">*</text></view>
+    <input placeholder="请输入标题" value="{{title}}" bindinput="inputTitle" />
+
     <view class="divider"></view>
-    <view class="label">学科</view><input placeholder="例如：语文 / 数学 / 英语（不填默认综合）" value="{{subject}}" bindinput="inputSubject"/>
+    <view class="label">学科</view>
+    <input placeholder="例如：语文 / 数学 / 英语（不填默认综合）" value="{{subject}}" bindinput="inputSubject" />
+
     <view class="divider"></view>
-    <view class="label">内容说明</view><textarea placeholder="请输入详细内容、要求或注意事项" value="{{content}}" bindinput="inputContent" maxlength="500"/>
+    <view class="label">内容说明</view>
+    <block wx:if="{{type==='notice'}}">
+      <view class="editor-tools">
+        <text data-name="bold" bindtap="format">B</text>
+        <text data-name="italic" bindtap="format">I</text>
+        <text data-name="underline" bindtap="format">U</text>
+        <text data-name="header" bindtap="format">标题</text>
+        <text data-name="list" bindtap="format">列表</text>
+        <text data-name="clear" bindtap="format">清空</text>
+      </view>
+      <editor id="noticeEditor" class="notice-editor" placeholder="输入通知正文，可使用上方工具加粗、标题或列表" bindinput="onEditorInput"></editor>
+    </block>
+    <textarea wx:else placeholder="可输入文字说明、要求或富文本内容" value="{{content}}" bindinput="inputContent" maxlength="1000" />
+
+    <block wx:if="{{type==='checkin'}}">
+      <view class="divider"></view>
+      <view class="label">打卡周期</view>
+      <view class="select" bindtap="chooseCheckinMode">{{checkinModeText}} <text>›</text></view>
+      <view wx:if="{{checkinMode==='weekly'}}" class="chips">
+        <text wx:for="{{weekdays}}" wx:key="v" class="chip {{checkinWeekdays.indexOf(item.v)>-1?'on':''}}" data-v="{{item.v}}" bindtap="toggleWeekday">周{{item.text}}</text>
+      </view>
+      <view wx:if="{{checkinMode==='dates'}}">
+        <view class="chips">
+          <text wx:for="{{checkinDates}}" wx:key="*this" class="chip on" data-index="{{index}}" bindtap="removeCheckinDate">{{item}} ×</text>
+        </view>
+        <picker mode="date" bindchange="addCheckinDate"><view class="select">＋ 添加指定日期</view></picker>
+      </view>
+      <view class="date-row">
+        <picker mode="date" value="{{checkinStart}}" bindchange="checkinStartChange"><view class="select">开始 {{checkinStart}}</view></picker>
+        <picker mode="date" value="{{checkinEnd}}" bindchange="checkinEndChange"><view class="select">结束 {{checkinEnd}}</view></picker>
+      </view>
+      <view class="divider"></view>
+      <view class="label">打卡主题</view>
+      <input placeholder="例如：21 天阅读习惯养成" value="{{checkinTheme}}" bindinput="inputCheckinTheme" />
+      <view class="divider"></view>
+      <view class="label">打卡小任务（每行一个）</view>
+      <textarea placeholder="每行一个，例如：阅读 20 分钟" value="{{checkinTasksText}}" bindinput="inputCheckinTasks" maxlength="500" />
+      <view class="divider"></view>
+      <view class="label">填表式打卡（每行：名称,类型,选项）</view>
+      <textarea placeholder="每行：名称,类型,选项；类型支持文本/数字/单选/多选/评分" value="{{checkinFormText}}" bindinput="inputCheckinForm" maxlength="800" />
+      <view class="switch-row"><text>允许补卡</text><switch checked="{{allowMakeup}}" bindchange="changeAllowMakeup" color="#2F7CF6" /></view>
+    </block>
+
+    <block wx:if="{{type==='exam'}}">
+      <view class="divider"></view>
+      <view class="label">测验试卷</view>
+      <view class="select" bindtap="chooseExamPaper">{{examPaperTitle || '选择题库中的试卷'}} <text>›</text></view>
+      <view class="links inline">
+        <text bindtap="openExamBank">题库 / 组卷 ›</text>
+      </view>
+    </block>
+
+    <block wx:if="{{type==='score'}}">
+      <view class="divider"></view>
+      <view class="label">满分</view>
+      <input type="number" placeholder="默认 100" value="{{fullScore}}" bindinput="inputFullScore" />
+    </block>
+
     <view class="divider"></view>
-    <view class="label">所属班级</view><view class="select" bindtap="chooseClass">{{className || '加载中…'}} <text>⌄</text></view>
+    <view class="label">发布对象</view>
+    <view class="select" bindtap="chooseScope">{{scopeText}} <text>›</text></view>
+    <view wx:if="{{scope==='part'}}" class="chips">
+      <text wx:for="{{students}}" wx:key="*this" class="chip {{targets.indexOf(item)>-1?'on':''}}" data-name="{{item}}" bindtap="toggleTarget">{{item}}</text>
+    </view>
+
     <view class="divider"></view>
-    <view class="label">截止时间</view><picker mode="date" bindchange="dateChange"><view class="select">{{date||'选择日期（可不填）'}} <text>›</text></view></picker>
+    <view class="label">所属班级</view>
+    <view class="select">{{className || '加载中…'}} <text>⌄</text></view>
+
     <view class="divider"></view>
-    <view class="label">附件与补充</view><view class="upload" bindtap="addAttachment">＋ 添加图片或文件</view>
+    <view class="label">截止时间</view>
+    <picker mode="date" bindchange="dateChange"><view class="select">{{date||'选择日期（可不填）'}} <text>›</text></view></picker>
+
+    <view class="divider"></view>
+    <view class="label">定时发布</view>
+    <picker mode="date" bindchange="scheduleChange"><view class="select">{{scheduledAt||'选择日期（立即发布）'}} <text>›</text></view></picker>
+
+    <view class="divider"></view>
+    <view class="label">附件与补充</view>
+    <view class="upload" bindtap="addAttachment">＋ 添加图片或文件</view>
+    <view wx:for="{{attachments}}" wx:key="path" class="attachment">
+      <image wx:if="{{item.type==='image'}}" src="{{item.path}}" mode="aspectFill" class="att-thumb" />
+      <text wx:else class="att-name">{{item.name}}</text>
+      <text class="del" data-index="{{index}}" bindtap="removeAttachment">移除</text>
+    </view>
+
+    <view class="divider"></view>
+    <view class="label">提交要求</view>
+    <view class="switch-row"><text>需要学生提交</text><switch checked="{{needSubmit}}" bindchange="changeNeedSubmit" color="#2F7CF6" /></view>
+    <view class="switch-row"><text>允许补交</text><switch checked="{{allowLate}}" bindchange="changeAllowLate" color="#2F7CF6" /></view>
+    <view class="switch-row"><text>允许修改后重新提交</text><switch checked="{{allowEdit}}" bindchange="changeAllowEdit" color="#2F7CF6" /></view>
+
+    <view class="divider"></view>
+    <view class="label">参考答案 / 解析</view>
+    <textarea placeholder="选填，学生提交后可查看" value="{{answer}}" bindinput="inputAnswer" maxlength="1000" />
   </view>
-  <view class="tips">提示：发布内容保存在本地缓存，可在「班级 / 作业与任务」中查看，老师可进入批改页打分。</view>
+
+  <view class="links">
+    <text bindtap="openDrafts">草稿箱 ›</text>
+    <text bindtap="openTemplates">模板库 ›</text>
+    <text bindtap="openWeekly">作业周报 ›</text>
+    <text bindtap="openScenes">情景化作业 ›</text>
+  </view>
+
+  <view class="tips">提示：内容保存在本地缓存；发布对象与附件会写入任务字段，真实跨班级下发与订阅消息推送需后端接入。</view>
+
   <button class="primary-btn submit" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">发布</button>
+  <view class="sub-btn" bindtap="saveDraft">保存草稿</view>
+  <button class="sub-btn share" open-type="share" disabled="{{!publishedTask}}">一键分享到微信群</button>
 </view>

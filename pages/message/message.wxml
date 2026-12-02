@@ -5,6 +5,10 @@
     </view>
     <view wx:if="{{unread}}" class="mark-all" bindtap="markAll">全部已读（{{unread}}）</view>
   </view>
+  <view wx:if="{{!subEnabled}}" class="sub-banner" bindtap="openSubscription">
+    <view class="sub-main"><text class="sub-title">开启订阅消息</text><text class="sub-desc">作业、通知、打卡、成绩提醒及时收到</text></view>
+    <text class="sub-action">去开启 ›</text>
+  </view>
   <view class="tabs"><text class="{{tab==='all'?'active':''}}" data-tab="all" bindtap="switchTab">全部</text><text class="{{tab==='task'?'active':''}}" data-tab="task" bindtap="switchTab">作业</text><text class="{{tab==='notice'?'active':''}}" data-tab="notice" bindtap="switchTab">通知</text><text class="{{tab==='system'?'active':''}}" data-tab="system" bindtap="switchTab">系统</text></view>
   <view class="message card" wx:for="{{shown}}" wx:key="id" data-id="{{item.id}}" bindtap="openMsg">
     <view class="msg-icon {{item.kind}}">{{item.icon}}</view>

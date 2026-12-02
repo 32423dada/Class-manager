@@ -1,0 +1,32 @@
+page { background: #F5F6F8; }
+.page { min-height: 100vh; padding: 32rpx 28rpx 60rpx; box-sizing: border-box; }
+.hero { background: #E9F7EF; border-radius: 32rpx; padding: 36rpx 32rpx; }
+.hero-title { font-size: 38rpx; font-weight: 700; color: #263B32; }
+.hero-desc { font-size: 24rpx; color: #6B8175; margin-top: 12rpx; }
+.hero-actions { display: flex; margin-top: 24rpx; }
+.hero-link { font-size: 25rpx; color: #258FF0; margin-right: 36rpx; }
+.stats { display: flex; flex-wrap: wrap; margin-top: 24rpx; }
+.stat { width: calc(50% - 10rpx); box-sizing: border-box; background: #fff; border-radius: 26rpx; padding: 28rpx 26rpx; margin: 0 20rpx 20rpx 0; }
+.stat:nth-child(2n) { margin-right: 0; }
+.stat-num { font-size: 42rpx; font-weight: 700; color: #258FF0; }
+.stat-label { font-size: 23rpx; color: #8B95A4; margin-top: 8rpx; }
+.card { background: #fff; border-radius: 30rpx; margin-top: 24rpx; padding: 32rpx 30rpx; }
+.card-title { font-size: 31rpx; font-weight: 700; color: #2C3545; margin-bottom: 24rpx; }
+.table-head, .table-row { display: flex; align-items: center; padding: 18rpx 0; border-bottom: 2rpx solid #F3F5F8; }
+.table-head { font-size: 22rpx; color: #99A3B1; }
+.table-row:last-child { border-bottom: none; }
+.col { font-size: 25rpx; color: #3C4757; }
+.col.name { flex: 1; min-width: 0; }
+.col.num { width: 82rpx; text-align: center; }
+.col.rate { width: 96rpx; text-align: right; color: #258FF0; }
+.row-name { font-size: 27rpx; font-weight: 600; color: #2C3545; }
+.row-sub { font-size: 22rpx; color: #99A3B1; margin-top: 6rpx; }
+.empty-text { font-size: 25rpx; color: #A2ACB9; text-align: center; padding: 34rpx 0; }
+.staff-line { display: flex; flex-wrap: wrap; font-size: 25rpx; color: #5F6B7A; }
+.staff-line text { margin: 0 26rpx 14rpx 0; }
+.staff-line .ok { color: #1F9D63; }
+.staff-line .warn { color: #E6A23C; }
+.staff-line .muted { color: #98A2B1; }
+.hint { font-size: 22rpx; color: #A2ACB9; line-height: 1.6; margin-top: 12rpx; }
+.primary { height: 88rpx; line-height: 88rpx; border-radius: 24rpx; font-size: 30rpx; font-weight: 600; background: #258FF0; color: #fff; border: none; margin-top: 30rpx; }
+.tip { font-size: 22rpx; color: #A2ACB9; text-align: center; margin-top: 18rpx; }

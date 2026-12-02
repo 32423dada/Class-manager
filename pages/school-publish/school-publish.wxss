@@ -1,0 +1,31 @@
+page { background: #F5F6F8; }
+.page { min-height: 100vh; padding: 32rpx 28rpx 60rpx; box-sizing: border-box; }
+.hero { background: #E9F7EF; border-radius: 32rpx; padding: 36rpx 32rpx; }
+.hero-title { font-size: 38rpx; font-weight: 700; color: #263B32; }
+.hero-desc { font-size: 24rpx; line-height: 1.6; color: #6B8175; margin-top: 12rpx; }
+.hero-actions { display: flex; margin-top: 24rpx; }
+.hero-link { font-size: 25rpx; color: #258FF0; margin-right: 36rpx; }
+.card { background: #fff; border-radius: 30rpx; margin-top: 24rpx; padding: 32rpx 30rpx; }
+.card-title { font-size: 31rpx; font-weight: 700; color: #2C3545; margin-bottom: 24rpx; }
+.field { min-height: 96rpx; display: flex; align-items: center; border-bottom: 2rpx solid #F0F2F6; }
+.field.column { align-items: flex-start; padding: 24rpx 0; }
+.label { font-size: 27rpx; color: #5F6B7A; width: 110rpx; flex: none; }
+.input, .value { flex: 1; font-size: 28rpx; color: #2C3545; }
+.value.placeholder { color: #A9B2BF; }
+.arrow { font-size: 38rpx; color: #B4BDC9; padding-left: 12rpx; }
+.textarea { flex: 1; height: 190rpx; font-size: 27rpx; line-height: 1.6; color: #2C3545; width: auto; }
+.clear-line { font-size: 23rpx; color: #258FF0; padding: 18rpx 0 0 110rpx; }
+.targets { margin-top: 28rpx; }
+.targets-title { font-size: 25rpx; color: #7A8797; margin-bottom: 16rpx; }
+.target-list { display: flex; flex-wrap: wrap; }
+.target { font-size: 23rpx; color: #8B95A4; background: #F3F5F8; border-radius: 22rpx; padding: 10rpx 20rpx; margin: 0 14rpx 14rpx 0; }
+.target.on { color: #1F7A4D; background: #E6F6EE; }
+.primary { height: 88rpx; line-height: 88rpx; border-radius: 24rpx; font-size: 30rpx; font-weight: 600; background: #258FF0; color: #fff; border: none; margin-top: 30rpx; }
+.hint { font-size: 22rpx; color: #A2ACB9; line-height: 1.6; margin-top: 18rpx; }
+.batch { display: flex; align-items: center; padding: 24rpx 0; border-bottom: 2rpx solid #F3F5F8; }
+.batch:last-child { border-bottom: none; }
+.batch-main { flex: 1; min-width: 0; }
+.batch-title { font-size: 28rpx; font-weight: 600; color: #2C3545; }
+.batch-meta { font-size: 23rpx; color: #98A2B1; margin-top: 10rpx; }
+.batch-tag { font-size: 21rpx; color: #258FF0; background: #EAF4FE; border-radius: 18rpx; padding: 6rpx 16rpx; }
+.empty-text { font-size: 25rpx; color: #A2ACB9; text-align: center; padding: 30rpx 0; }

@@ -1,5 +1,6 @@
 const {getNav}=require('../../utils/nav');
 const {label}=require('../../utils/identity-label');
+const cache=require('../../utils/services/cache');
 
 const TEACHER_ITEMS=[
  {name:'我的打印订单',icon:'▤',color:'blue'},
@@ -29,7 +30,7 @@ const COMMITTEE_ITEMS=[
 ].concat(TEACHER_ITEMS);
 
 Page({
- data:{topHeight:20,roleLabel:'老师',displayName:'老师',isStudent:false,items:TEACHER_ITEMS,version:'0.6.8',showAddGuide:false,showShareGuide:false},
+ data:{topHeight:20,roleLabel:'老师',displayName:'老师',isStudent:false,items:TEACHER_ITEMS,version:'0.7.3',showAddGuide:false,showShareGuide:false},
  onLoad(){const {statusBarHeight}=getNav();this.setData({topHeight:statusBarHeight});},
  onShow(){
    const u=getApp().globalData.user||{};
@@ -77,7 +78,7 @@ Page({
  if(n==='家庭成员'){wx.navigateTo({url:'/pages/family/family'});return;}
  if(n==='回收站'){wx.navigateTo({url:'/pages/recycle/recycle'});return;}
  if(n==='帮助与客服'){wx.navigateTo({url:'/pages/help/help'});return;}
- if(n==='清除缓存'){wx.showModal({title:'清除缓存',content:'确定清除本地临时缓存吗？',success:r=>{if(r.confirm)wx.showToast({title:'缓存已清理',icon:'success'});}});return;}
+ if(n==='清除缓存'){wx.showModal({title:'清理临时缓存',content:'只会清理搜索记录、草稿和临时文件，不会删除班级、任务与成绩数据。',success:r=>{if(r.confirm){const res=cache.clearTemporary();wx.showToast({title:'已清理 '+res.removed+' 项',icon:'success'});}}});return;}
  if(n==='我的打印订单'){wx.navigateTo({url:'/pages/print-orders/print-orders'});return;}
  if(n==='设置'){wx.navigateTo({url:'/pages/settings/settings'});return;}
  if(n==='打开作业反馈提醒'||n==='打开作业提醒'){wx.navigateTo({url:'/pages/reminder-settings/reminder-settings'});return;}

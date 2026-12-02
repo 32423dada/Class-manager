@@ -11,38 +11,132 @@
       <view class="muted small">{{task.creatorName || '老师'}}发布<text wx:if="{{className}}"> · {{className}}</text></view>
       <view class="divider"></view>
       <view class="label">内容与要求</view>
-      <view class="content">{{task.content || '暂无详细说明'}}</view>
-      <view class="meta">截止时间：{{task.deadlineText || '不限'}}</view>
-      <view class="meta" wx:if="{{task.type==='homework'}}">提交方式：文字（图片 / 文件后续接入）</view>
+      <view wx:if="{{task.contentHtml}}" class="content"><rich-text nodes="{{task.contentHtml}}"></rich-text></view>
+      <view wx:else class="content">{{task.content || '暂无详细说明'}}</view>
+      <view class="meta">发布范围：{{scopeText}} · 截止时间：{{task.deadlineText || '不限'}}</view>
+      <view wx:if="{{attachments.length}}" class="attachments">
+        <image wx:for="{{attachments}}" wx:for-item="file" wx:key="path" src="{{file.path}}" mode="aspectFill" class="thumb" />
+        <view class="muted small">共 {{attachments.length}} 个附件</view>
+      </view>
+      <view class="meta" wx:if="{{task.type==='homework'}}">提交方式：文字（图片 / 文件在提示区保留入口）</view>
     </view>
 
     <view wx:if="{{task.isDemo}}" class="card demo-tip">这是演示任务：提交、批改和统计从 0 开始记录。</view>
 
     <block wx:if="{{isTeacher}}">
       <view class="section-head">
-        <text class="name">提交情况</text>
-        <text class="more">{{stats.submitted}} 人已提交<text wx:if="{{totalStudents}}"> / 共 {{totalStudents}} 人</text></text>
+        <text class="name">{{task.type==='notice'?'阅读回执':(task.type==='exam'?'测验情况':(task.type==='score'?'成绩情况':(task.type==='survey'?'收集情况':'提交情况')))}}</text>
+        <text class="more" wx:if="{{task.type==='notice'}}">{{readCount}} 人已确认<text wx:if="{{totalStudents}}"> / 共 {{totalStudents}} 人</text></text>
+        <text class="more" wx:elif="{{task.type==='exam'}}">在线测验</text>
+        <text class="more" wx:elif="{{task.type==='score'}}">私密成绩</text>
+        <text class="more" wx:elif="{{task.type==='survey'}}">{{collectTotal}} 人已参与<text wx:if="{{totalStudents}}"> / 共 {{totalStudents}} 人</text></text>
+        <text class="more" wx:else>{{stats.submitted}} 人已提交<text wx:if="{{totalStudents}}"> / 共 {{totalStudents}} 人</text></text>
       </view>
-      <view class="card stats">
+      <view wx:if="{{task.type==='exam'}}" class="card stats">
+        <view class="stat-row"><text>测验试卷</text><text class="blue">{{task.examPaperId ? '已组卷' : '未选择试卷'}}</text></view>
+        <button class="primary-btn grade-btn" bindtap="openExamStats">测验统计 / 主观题批改</button>
+        <button class="plain-btn" bindtap="openExam">查看答题页</button>
+      </view>
+      <view wx:elif="{{task.type==='score'}}" class="card stats">
+        <view class="stat-row"><text>成绩满分</text><text class="blue">{{scoreFull}} 分</text></view>
+        <view class="stat-row"><text>私密查看</text><text class="green">家长仅可见自己孩子</text></view>
+        <button class="primary-btn grade-btn" bindtap="openScoreEntry">录入 / 导入成绩</button>
+        <button class="plain-btn" bindtap="openScoreReport">成绩单 / 分析 / 导出</button>
+      </view>
+      <view wx:elif="{{task.type==='checkin'}}" class="card stats">
+        <view class="stat-row"><text>打卡周期</text><text class="blue">{{task.checkinModeText}}</text></view>
+        <view class="stat-row"><text>打卡范围</text><text>{{task.checkinStart || '即日'}} 至 {{task.checkinEnd || '长期'}}</text></view>
+        <view class="stat-row" wx:if="{{task.checkinTheme}}"><text>打卡主题</text><text class="green">{{task.checkinTheme}}</text></view>
+        <button class="primary-btn grade-btn" bindtap="openCheckinStats">打卡统计 / 导出</button>
+        <button class="plain-btn" bindtap="remind">一键提醒未打卡家长</button>
+      </view>
+      <view wx:elif="{{task.type==='survey'}}" class="card stats">
+        <view class="stat-row"><text>收集类型</text><text class="blue">{{collectKindText || '未配置'}}</text></view>
+        <view class="stat-row"><text>已参与</text><text class="green">{{collectTotal}} 人</text></view>
+        <button wx:if="{{isCollect}}" class="primary-btn grade-btn" bindtap="openCollectStats">查看汇总 / 导出</button>
+        <button class="plain-btn" bindtap="openCollectEdit">{{isCollect ? '编辑收集设置' : '去配置收集内容'}}</button>
+        <button wx:if="{{isCollect}}" class="plain-btn" bindtap="remind">一键提醒未填写家长</button>
+      </view>
+      <view wx:elif="{{task.type==='notice'}}" class="card stats">
+        <view class="stat-row"><text>已读 / 已确认</text><text class="green">{{readCount}} 人</text></view>
+        <view class="stat-row"><text>未读</text><text class="orange">{{unreadCount}} 人</text></view>
+        <view wx:if="{{unreadText}}" class="unread-line">未读名单：{{unreadText}}</view>
+        <button class="plain-btn" bindtap="remind">一键提醒未读家长</button>
+      </view>
+      <view wx:else class="card stats">
         <view class="stat-row"><text>已提交</text><text class="green">{{stats.submitted}} 人</text></view>
         <view class="stat-row"><text>已批改</text><text class="blue">{{stats.graded}} 人</text></view>
         <view class="stat-row"><text>优秀作业</text><text class="orange">{{stats.excellent}} 人</text></view>
         <view class="bar" wx:if="{{totalStudents}}"><view style="width:{{submitRate}}%"></view></view>
         <button class="primary-btn grade-btn" bindtap="openGrade">去批改 / 查看统计</button>
+        <button class="plain-btn" bindtap="remind">一键提醒未完成家长</button>
+        <button class="plain-btn" bindtap="openShowcase">优秀作业展示</button>
       </view>
 
-      <view wx:if="{{subs.length}}" class="card sub-list">
-        <view class="label">提交名单（{{subs.length}}）</view>
-        <view class="sub-row" wx:for="{{subs}}" wx:key="id">
+      <view wx:if="{{subs.length && task.type!=='checkin' && task.type!=='exam' && task.type!=='score' && task.type!=='survey'}}" class="card sub-list">
+        <view class="label">{{task.type==='notice'?'回执名单':'提交名单'}}（{{subs.length}}）</view>
+        <view class="sub-row" wx:for="{{subs}}" wx:key="id" data-id="{{item.id}}" bindtap="openSub">
           <text class="sub-name">{{item.studentName}}</text>
-          <text class="sub-status {{item.status==='graded'?'done':''}}">{{item.statusText}}</text>
-          <text class="sub-score">{{item.scoreText}}</text>
+          <block wx:if="{{task.type==='notice'}}">
+            <text class="sub-status done">已确认</text>
+            <text class="sub-score">{{item.timeText}}</text>
+          </block>
+          <block wx:else>
+            <text class="sub-status {{item.status==='graded'?'done':''}}">{{item.statusText}}</text>
+            <text class="sub-score">{{item.scoreText}}</text>
+          </block>
         </view>
       </view>
-      <view wx:else class="card empty-small">还没有学生提交，把任务分享到群里提醒一下。</view>
+      <view wx:if="{{task.type==='notice' && receipts.length}}" class="card">
+        <view class="label">家长签名回执</view>
+        <view class="receipt-row" wx:for="{{receipts}}" wx:key="id">
+          <text class="receipt-name">{{item.studentName}}</text>
+          <image wx:if="{{item.signature}}" class="receipt-sign" src="{{item.signature}}" mode="aspectFit" data-src="{{item.signature}}" bindtap="previewReceipt" />
+          <text wx:else class="muted small">未签名</text>
+        </view>
+      </view>
+      <view wx:elif="{{task.type!=='checkin' && task.type!=='exam' && task.type!=='score' && task.type!=='survey'}}" class="card empty-small">还没有学生提交，把任务分享到群里提醒一下。</view>
     </block>
 
     <block wx:if="{{isStudent}}">
+      <view wx:if="{{task.type==='checkin'}}" class="card submit-box">
+        <view class="label">我的打卡</view>
+        <view class="muted small">{{task.checkinTheme || task.title}} · {{task.checkinModeText}}</view>
+        <button class="primary-btn" bindtap="openCheckin">进入打卡日历</button>
+      </view>
+      <view wx:if="{{task.type==='exam'}}" class="card submit-box">
+        <view class="label">在线测验</view>
+        <view class="muted small">{{task.examPaperId ? '限时答题，交卷后自动判分' : '老师尚未为本次测验选择试卷'}}</view>
+        <button wx:if="{{task.examPaperId}}" class="primary-btn" bindtap="openExam">{{examSession && examSession.status!=='doing'?'查看成绩 / 解析':'开始答题'}}</button>
+      </view>
+      <view wx:if="{{task.type==='score'}}" class="card submit-box">
+        <view class="label">我的成绩</view>
+        <block wx:if="{{myScore}}">
+          <view class="score-show"><text class="score-big">{{myScore.score == null ? '待录入' : myScore.score}}</text><text class="score-full"> / {{scoreFull}}</text></view>
+          <view wx:if="{{myScore.comment}}" class="teacher-comment">教师评语：{{myScore.comment}}</view>
+        </block>
+        <view wx:else class="muted small">老师还未录入你的成绩，请稍后查看。</view>
+      </view>
+      <view wx:if="{{task.type==='notice'}}" class="card submit-box">
+        <view class="label">通知回执</view>
+        <view wx:if="{{mySub}}" class="my-sub">
+          <view class="sub-row"><text>状态</text><text class="green">已确认收到</text></view>
+          <view wx:if="{{mySub.signature}}" class="sign-preview">
+            <image src="{{mySub.signature}}" mode="aspectFit" />
+            <text>家长签名</text>
+          </view>
+        </view>
+        <button wx:else class="primary-btn" bindtap="openReceipt">确认收到并签名</button>
+      </view>
+      <view wx:if="{{task.type==='survey'}}" class="card submit-box">
+        <view class="label">{{collectKindText || '收集'}}</view>
+        <view wx:if="{{!isCollect}}" class="muted small">老师还在配置收集内容，请稍后查看。</view>
+        <block wx:else>
+          <view class="muted small">{{collectMine ? '你已填写，老师开启修改后可再次提交。' : '请按老师要求填写，提交后可在本页查看。'}}</view>
+          <button class="primary-btn" bindtap="openCollectFill">{{collectMine ? '查看填写内容' : '去填写'}}</button>
+        </block>
+      </view>
+      <block wx:if="{{task.type!=='notice' && task.type!=='checkin' && task.type!=='exam' && task.type!=='score' && task.type!=='survey'}}">
       <view wx:if="{{children.length > 1}}" class="card child-card">
         <view class="label">为哪个孩子提交</view>
         <view class="chips">
@@ -60,14 +154,73 @@
           <view wx:if="{{mySub.hasScore}}" class="sub-row"><text>得分</text><text class="blue">{{mySub.scoreText}}</text></view>
           <view wx:if="{{mySub.comment}}" class="teacher-comment">老师评语：{{mySub.comment}}</view>
         </view>
+        <view wx:if="{{mySub && mySub.status==='returned'}}" class="return-tip">老师已打回，请修改后重新提交</view>
         <block wx:if="{{canSubmit}}">
           <textarea placeholder="{{submitPlaceholder}}" value="{{answer}}" bindinput="inputAnswer" maxlength="500"/>
+          <view class="media-row">
+            <view class="media-btn" data-kind="image" bindtap="chooseMedia">图片</view>
+            <view class="media-btn" data-kind="video" bindtap="chooseMedia">视频</view>
+            <view class="media-btn" data-kind="audio" bindtap="chooseMedia">录音</view>
+            <view class="media-btn" data-kind="file" bindtap="chooseMedia">文件</view>
+          </view>
+          <view wx:for="{{submitImages}}" wx:key="*this" class="media-item">
+            <image src="{{item}}" mode="aspectFill" />
+            <text class="media-del" data-kind="image" data-index="{{index}}" bindtap="removeMedia">移除</text>
+          </view>
+          <view wx:for="{{submitVideos}}" wx:key="*this" class="media-item">
+            <text>视频 {{index+1}}</text>
+            <text class="media-del" data-kind="video" data-index="{{index}}" bindtap="removeMedia">移除</text>
+          </view>
+          <view wx:for="{{submitAudios}}" wx:key="*this" class="media-item">
+            <text>录音 {{index+1}}</text>
+            <text class="media-del" data-kind="audio" data-index="{{index}}" bindtap="removeMedia">移除</text>
+          </view>
+          <view wx:for="{{submitFiles}}" wx:key="*this" class="media-item">
+            <text>文件 {{index+1}}</text>
+            <text class="media-del" data-kind="file" data-index="{{index}}" bindtap="removeMedia">移除</text>
+          </view>
+          <view wx:if="{{submitSignature}}" class="sign-preview" bindtap="toggleSign">
+            <image src="{{submitSignature}}" mode="aspectFit" />
+            <text>查看 / 重新签名</text>
+          </view>
+          <view wx:else class="sign-entry" bindtap="toggleSign">点击手写签名</view>
+          <view wx:if="{{showSign}}" class="sign-board">
+            <canvas type="2d" id="submitSignCanvas" class="sign-canvas" bindtouchstart="onSignStart" bindtouchmove="onSignMove" bindtouchend="onSignEnd"></canvas>
+            <view class="sign-actions">
+              <view class="mini-btn ghost" bindtap="clearSign">清空</view>
+              <view class="mini-btn ghost" bindtap="toggleSign">取消</view>
+              <view class="mini-btn" bindtap="saveSign">确认签名</view>
+            </view>
+          </view>
           <button class="primary-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">{{submitLabel}}</button>
         </block>
+        <view wx:elif="{{!needSubmit}}" class="muted small">该任务无需提交，查看内容即可。</view>
         <view wx:elif="{{mySub && mySub.status==='graded'}}" class="muted small">老师已批改，无需再次提交。</view>
         <view wx:elif="{{statusText==='已截止'}}" class="muted small">该任务已截止，无法提交。</view>
       </view>
+
+      <view wx:if="{{answer && (isTeacher || mySub)}}" class="card answer-card">
+        <view class="label">参考答案 / 解析</view>
+        <view class="content">{{answer}}</view>
+      </view>
+      </block>
     </block>
+
+    <view wx:if="{{task.type==='notice'}}" class="card comments">
+      <view class="section-head">
+        <text class="name">评论（{{comments.length}}）</text>
+        <text class="like" bindtap="toggleLike">{{liked?'已点赞':'点赞'}} {{likeCount}}</text>
+      </view>
+      <view wx:for="{{comments}}" wx:key="id" class="comment-item">
+        <view class="comment-head"><text class="comment-name">{{item.name}}</text><text class="comment-time">{{item.timeText}}</text></view>
+        <view class="comment-text">{{item.content}}</view>
+      </view>
+      <view wx:if="{{!comments.length}}" class="muted small">还没有评论，来说两句吧。</view>
+      <view class="comment-input">
+        <input placeholder="写评论…" value="{{commentInput}}" bindinput="inputComment" />
+        <text class="send" bindtap="sendComment">发送</text>
+      </view>
+    </view>
   </block>
 
   <view wx:else class="empty">

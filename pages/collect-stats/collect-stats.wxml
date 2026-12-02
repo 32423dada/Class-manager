@@ -1,0 +1,83 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+
+  <block wx:elif="{{task && stats}}">
+    <view class="card head">
+      <view class="head-top">
+        <text class="tag">{{stats.kindText}}</text>
+        <text class="total">{{stats.total}} 人已参与</text>
+      </view>
+      <view class="title">{{task.title}}</view>
+      <view class="meta">截止：{{task.deadlineText || '不限'}}<text wx:if="{{stats.kind === 'signup' && stats.limit}}"> · 名额 {{stats.limit}} 人</text></view>
+      <view class="head-actions">
+        <text class="link" bindtap="editConfig">编辑设置</text>
+        <text class="link" bindtap="openFill">预览填写</text>
+        <text class="link" bindtap="remind">提醒未填写</text>
+      </view>
+    </view>
+
+    <view wx:if="{{stats.kind === 'questionnaire'}}" class="card">
+      <view class="label">逐题统计</view>
+      <view class="q-block" wx:for="{{stats.questions}}" wx:key="id">
+        <view class="q-title">{{index + 1}}. {{item.title}}<text class="q-type">{{item.typeText}}</text></view>
+        <view class="q-count">已作答 {{item.count}} 人</view>
+
+        <block wx:if="{{item.type === 'single' || item.type === 'multi'}}">
+          <view class="opt-row" wx:for="{{item.options}}" wx:for-item="opt" wx:key="*this">
+            <view class="opt-top"><text>{{opt.text}}</text><text class="opt-num">{{opt.count}} 人 · {{opt.percent}}%</text></view>
+            <view class="bar"><view style="width:{{opt.percent}}%"></view></view>
+          </view>
+        </block>
+
+        <view wx:elif="{{item.type === 'rating'}}" class="avg">平均分：<text>{{item.average}}</text></view>
+
+        <view wx:elif="{{item.type === 'image'}}" class="images">
+          <image wx:for="{{item.images}}" wx:for-item="src" wx:key="*this" src="{{src}}" mode="aspectFill" data-src="{{src}}" bindtap="previewImage" />
+          <view wx:if="{{!item.images.length}}" class="muted">暂无图片</view>
+        </view>
+
+        <view wx:else class="texts">
+          <view class="text-item" wx:for="{{item.texts}}" wx:for-item="txt" wx:key="*this">{{txt}}</view>
+          <view wx:if="{{!item.texts.length}}" class="muted">暂无文字内容</view>
+        </view>
+      </view>
+      <view wx:if="{{!stats.questions.length}}" class="empty-small">还没有配置题目</view>
+    </view>
+
+    <view wx:elif="{{stats.kind === 'poll'}}" class="card">
+      <view class="label">{{stats.title}}</view>
+      <view class="opt-row" wx:for="{{stats.options}}" wx:key="*this">
+        <view class="opt-top"><text>{{item.text}}</text><text class="opt-num">{{item.count}} 票 · {{item.percent}}%</text></view>
+        <view class="bar"><view style="width:{{item.percent}}%"></view></view>
+      </view>
+      <view class="muted small">{{stats.multiple ? '多选投票' : '单选投票'}} · 共 {{stats.total}} 人参与</view>
+    </view>
+
+    <view wx:else class="card">
+      <view class="label">填写名单（{{stats.rows.length}}）</view>
+      <scroll-view scroll-x class="table-scroll">
+        <view class="table">
+          <view class="tr th">
+            <text class="td name">提交人</text>
+            <text class="td" wx:for="{{stats.columns}}" wx:key="id">{{item.name}}</text>
+          </view>
+          <view class="tr" wx:for="{{stats.rows}}" wx:key="id">
+            <text class="td name">{{item.studentName}}</text>
+            <text class="td" wx:for="{{item.cells}}" wx:for-item="cell" wx:for-index="ci">{{cell || '—'}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view wx:if="{{!stats.rows.length}}" class="empty-small">还没有人填写</view>
+    </view>
+
+    <view class="footer">
+      <button class="ghost-btn" bindtap="remind">提醒未填写</button>
+      <button class="primary-btn" loading="{{exporting}}" bindtap="exportCsv">导出结果</button>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <view>收集任务不存在或已被删除</view>
+    <button class="primary-btn back" bindtap="goBack">返回</button>
+  </view>
+</view>

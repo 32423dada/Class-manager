@@ -4,7 +4,11 @@
       <view class="title">作业与任务</view>
       <view class="sub-title intro">查看班级发布的作业、通知、打卡和学习任务</view>
     </view>
-    <text wx:if="{{isTeacher}}" class="publish" bindtap="goPublish">＋ 发布</text>
+    <view wx:if="{{isTeacher}}" class="header-actions">
+      <text bindtap="openDrafts">草稿</text>
+      <text bindtap="openWeekly">周报</text>
+      <text class="publish" bindtap="goPublish">＋ 发布</text>
+    </view>
   </view>
 
   <view class="filters">
@@ -33,7 +37,10 @@
       </view>
       <view class="row between bottom">
         <text>{{item.progressText}}</text>
-        <text class="link">{{item.myStatus || '查看详情 ›'}}</text>
+        <view class="bottom-links">
+          <text wx:if="{{isTeacher}}" class="manage" data-id="{{item.id}}" catchtap="manage">管理</text>
+          <text class="link">{{item.myStatus || '查看详情 ›'}}</text>
+        </view>
       </view>
     </view>
   </block>

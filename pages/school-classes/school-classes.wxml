@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">班级接入管理</view>
+    <view class="hero-desc">授权后该班级会接收全校发布，并计入全校汇总；新建班级自动授权。</view>
+    <view class="hero-actions">
+      <text class="hero-link" bindtap="openPublish">全校发布</text>
+      <text class="hero-link" bindtap="openSummary">数据汇总</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">学校班级</view>
+    <view class="class-row" wx:for="{{classes}}" wx:key="id">
+      <view class="class-main">
+        <view class="class-name">{{item.name}}</view>
+        <view class="class-meta">{{item.grade || '未分年级'}} · {{item.teacher || '未设置班主任'}} · {{item.studentCount || 0}} 人</view>
+      </view>
+      <switch checked="{{item.authorized}}" color="#258FF0" data-id="{{item.id}}" bindchange="toggleAuth" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">授权已有班级</view>
+    <view wx:if="{{available.length}}">
+      <picker mode="selector" range="{{available}}" range-key="name" value="{{bindIndex}}" bindchange="onBindChange">
+        <view class="field">
+          <text class="label">我的班级</text>
+          <text class="value">{{available[bindIndex].name}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+      <button class="ghost" bindtap="bindSelected">接入学校</button>
+    </view>
+    <view wx:else class="empty-text">「我的班级」都已接入学校</view>
+    <view class="hint">接入后可在上面列表里随时取消授权。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">新建班级</view>
+    <view wx:if="{{showForm}}">
+      <view class="field">
+        <text class="label">班级名称</text>
+        <input class="input" value="{{form.name}}" placeholder="如：六年级1班" data-key="name" bindinput="onFormInput" />
+      </view>
+      <view class="field">
+        <text class="label">年级</text>
+        <input class="input" value="{{form.grade}}" placeholder="如：六年级" data-key="grade" bindinput="onFormInput" />
+      </view>
+      <view class="field">
+        <text class="label">班主任</text>
+        <input class="input" value="{{form.teacher}}" placeholder="班主任姓名" data-key="teacher" bindinput="onFormInput" />
+      </view>
+      <view class="field">
+        <text class="label">学生数</text>
+        <input class="input" type="number" value="{{form.studentCount}}" placeholder="预计学生人数" data-key="studentCount" bindinput="onFormInput" />
+      </view>
+      <button class="primary" loading="{{submitting}}" bindtap="submitNew">创建并授权</button>
+    </view>
+    <button wx:else class="ghost" bindtap="toggleForm">+ 新建班级</button>
+  </view>
+</view>

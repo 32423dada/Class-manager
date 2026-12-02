@@ -1,0 +1,121 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">{{taskId ? '编辑收集设置' : '新建' + kindText}}</view>
+    <view class="hero-desc">{{kindDesc}} · 发布后家长在任务详情中填写，老师可查看汇总并导出。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">基本信息</view>
+    <picker mode="selector" range="{{kinds}}" range-key="name" value="{{kindIndex}}" bindchange="changeKind">
+      <view class="field">
+        <text class="label">类型</text>
+        <text class="value">{{kindText}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+    <view class="field">
+      <text class="label">标题</text>
+      <input class="input" value="{{title}}" placeholder="如：春游活动报名" maxlength="40" bindinput="inputTitle" />
+    </view>
+    <view class="field column">
+      <text class="label">说明</text>
+      <textarea class="textarea" value="{{content}}" placeholder="填写参与说明或注意事项" maxlength="500" bindinput="inputContent" />
+    </view>
+    <picker mode="date" value="{{deadline}}" bindchange="changeDeadline">
+      <view class="field">
+        <text class="label">截止</text>
+        <text class="value {{deadline ? '' : 'placeholder'}}">{{deadline || '不设置截止日期'}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+    <view wx:if="{{kindKey === 'signup'}}" class="field">
+      <text class="label">名额</text>
+      <input class="input" type="number" value="{{limit}}" placeholder="0 表示不限" bindinput="changeLimit" />
+    </view>
+    <view wx:if="{{kindKey === 'poll'}}" class="field">
+      <text class="label">多选</text>
+      <switch checked="{{multiple}}" color="#258FF0" bindchange="changeMultiple" />
+    </view>
+  </view>
+
+  <view wx:if="{{kindKey === 'questionnaire' || kindKey === 'poll'}}" class="card">
+    <view class="card-title">
+      {{kindKey === 'poll' ? '投票选项' : '问卷题目'}}
+      <text class="count">{{questions.length}}</text>
+    </view>
+
+    <view class="q-card" wx:for="{{questions}}" wx:key="id">
+      <view class="q-head">
+        <text class="q-index">第 {{index + 1}} 题</text>
+        <view class="q-actions">
+          <text class="q-action" data-index="{{index}}" data-dir="-1" bindtap="moveQuestion">上移</text>
+          <text class="q-action" data-index="{{index}}" data-dir="1" bindtap="moveQuestion">下移</text>
+          <text class="q-action danger" data-index="{{index}}" bindtap="removeQuestion">删除</text>
+        </view>
+      </view>
+      <input class="q-title" value="{{item.title}}" placeholder="请输入题目" maxlength="60" data-index="{{index}}" bindinput="inputQuestionTitle" />
+      <view class="q-row">
+        <picker mode="selector" range="{{questionTypes}}" range-key="text" value="{{item.typeIndex}}" data-index="{{index}}" bindchange="changeQuestionType">
+          <view class="q-pill">{{item.typeText}} ›</view>
+        </picker>
+        <view class="q-required">
+          <text>必填</text>
+          <switch checked="{{item.required}}" color="#258FF0" data-index="{{index}}" bindchange="toggleQuestionRequired" />
+        </view>
+      </view>
+
+      <view wx:if="{{item.type === 'single' || item.type === 'multi'}}" class="options">
+        <view class="option" wx:for="{{item.options}}" wx:for-item="opt" wx:for-index="oi" wx:key="*this">
+          <text class="option-dot">{{item.type === 'multi' ? '□' : '○'}}</text>
+          <input class="option-input" value="{{opt}}" data-index="{{index}}" data-oindex="{{oi}}" bindinput="inputOption" />
+          <text class="option-del" data-index="{{index}}" data-oindex="{{oi}}" bindtap="removeOption">删除</text>
+        </view>
+        <view class="add-option" data-index="{{index}}" bindtap="addOption">+ 添加选项</view>
+      </view>
+      <view wx:elif="{{item.type === 'rating'}}" class="q-tip">参与人可选择 1—5 分</view>
+      <view wx:elif="{{item.type === 'image'}}" class="q-tip">参与人可上传图片</view>
+      <view wx:else class="q-tip">参与人填写文字内容</view>
+    </view>
+
+    <button wx:if="{{kindKey !== 'poll' || questions.length < 1}}" class="ghost" bindtap="addQuestion">+ 添加题目</button>
+    <view wx:if="{{kindKey === 'poll'}}" class="hint">投票只保留一个题目，选项即候选内容。</view>
+  </view>
+
+  <view wx:if="{{kindKey === 'chain' || kindKey === 'signup' || kindKey === 'form'}}" class="card">
+    <view class="card-title">表单项<text class="count">{{fields.length}}</text></view>
+    <view class="f-card" wx:for="{{fields}}" wx:key="id">
+      <view class="f-head">
+        <text class="f-index">{{index + 1}}</text>
+        <input class="f-name" value="{{item.name}}" placeholder="项目名称" maxlength="20" data-index="{{index}}" bindinput="inputFieldName" />
+        <text class="q-action danger" data-index="{{index}}" bindtap="removeField">删除</text>
+      </view>
+      <view class="q-row">
+        <picker mode="selector" range="{{fieldTypes}}" range-key="text" value="{{item.typeIndex}}" data-index="{{index}}" bindchange="changeFieldType">
+          <view class="q-pill">{{item.typeText}} ›</view>
+        </picker>
+        <view class="q-required">
+          <text>必填</text>
+          <switch checked="{{item.required}}" color="#258FF0" data-index="{{index}}" bindchange="toggleFieldRequired" />
+        </view>
+        <view class="f-move">
+          <text class="q-action" data-index="{{index}}" data-dir="-1" bindtap="moveField">上移</text>
+          <text class="q-action" data-index="{{index}}" data-dir="1" bindtap="moveField">下移</text>
+        </view>
+      </view>
+      <view wx:if="{{item.type === 'single' || item.type === 'multi'}}" class="options">
+        <view class="option" wx:for="{{item.options}}" wx:for-item="opt" wx:for-index="oi" wx:key="*this">
+          <text class="option-dot">·</text>
+          <input class="option-input" value="{{opt}}" data-index="{{index}}" data-oindex="{{oi}}" bindinput="inputFieldOption" />
+        </view>
+        <view class="add-option" data-index="{{index}}" bindtap="addFieldOption">+ 添加选项</view>
+      </view>
+    </view>
+    <button class="ghost" bindtap="addField">+ 添加表单项</button>
+    <view class="hint">表单项顺序即填写顺序，可上下移动调整。</view>
+  </view>
+
+  <view class="footer">
+    <button class="ghost-btn" bindtap="cancel">取消</button>
+    <button class="primary-btn" loading="{{submitting}}" bindtap="submit">{{taskId ? '保存设置' : '发布收集'}}</button>
+  </view>
+</view>

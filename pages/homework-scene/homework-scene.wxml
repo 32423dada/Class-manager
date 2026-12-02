@@ -1,0 +1,12 @@
+<view class="page">
+  <view class="tip">选择一个生活场景，自动生成作业题目与要求，仍可继续编辑后发布。</view>
+  <view wx:for="{{scenes}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="use">
+    <view class="row between">
+      <text class="name">{{item.name}}</text>
+      <text class="subject">{{item.subject}}</text>
+    </view>
+    <view class="title">{{item.title}}</view>
+    <view class="desc">{{item.content}}</view>
+    <view class="use">用这个情景出题 ›</view>
+  </view>
+</view>

@@ -1,0 +1,53 @@
+<view class="page">
+  <view wx:if="{{task}}" class="head">
+    <view class="title">{{task.title}}</view>
+    <view class="sub">{{stats.paperTitle || '未组卷'}} · 已交 {{stats.total}} 人</view>
+  </view>
+
+  <view class="summary">
+    <view class="sum-item"><text class="num">{{stats.avg}}</text><text class="lab">平均分</text></view>
+    <view class="sum-item"><text class="num">{{stats.highest}}</text><text class="lab">最高分</text></view>
+    <view class="sum-item"><text class="num">{{stats.lowest}}</text><text class="lab">最低分</text></view>
+    <view class="sum-item"><text class="num">{{stats.pending}}</text><text class="lab">待批主观题</text></view>
+  </view>
+
+  <view wx:if="{{stats.questionStats.length}}" class="card">
+    <view class="label">逐题正确率</view>
+    <view wx:for="{{stats.questionStats}}" wx:key="id" class="q-row">
+      <view class="q-stem">{{index+1}}. {{item.stem}}</view>
+      <view class="q-meta"><text>{{item.typeText}} · {{item.correct}}/{{item.answered}} 正确</text><text class="rate">{{item.rate}}%</text></view>
+      <view class="bar"><view style="width:{{item.rate}}%"></view></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">答题记录</view>
+    <view wx:if="{{!records.length}}" class="empty-small">还没有学生交卷</view>
+    <view wx:for="{{records}}" wx:key="id" class="record" data-id="{{item.id}}" bindtap="selectRecord">
+      <view class="row between">
+        <text class="name">{{item.studentName}}</text>
+        <text class="score">{{item.scoreText}}</text>
+      </view>
+      <view class="record-sub">{{item.statusText}} · {{item.timeText}}<text class="grade-link">批改主观题 ›</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{selected}}" class="mask">
+    <view class="sheet">
+      <view class="row between">
+        <text class="sheet-title">{{selected.studentName}} 的主观题</text>
+        <text class="close" bindtap="closeGrade">关闭</text>
+      </view>
+      <view wx:if="{{!subjectiveRows.length}}" class="empty-small">本次测验没有主观题</view>
+      <view wx:for="{{subjectiveRows}}" wx:key="id" class="subjective">
+        <view class="sub-stem">{{index+1}}. {{item.stem}}（{{item.score}} 分）</view>
+        <view class="sub-answer">学生答案：{{selected.answers[item.id] || '未作答'}}</view>
+        <view class="score-row">
+          <input type="digit" placeholder="得分" value="{{scores[item.id]}}" data-qid="{{item.id}}" bindinput="inputScore" />
+          <input placeholder="评语（选填）" value="{{comments[item.id]}}" data-qid="{{item.id}}" bindinput="inputComment" />
+        </view>
+      </view>
+      <button class="primary-btn" loading="{{submitting}}" bindtap="saveGrade">保存批改</button>
+    </view>
+  </view>
+</view>
