@@ -67,7 +67,15 @@
     "pages/order-detail/order-detail",
     "pages/refund/refund",
     "pages/identity-switch/identity-switch",
-    "pages/tool/tool"
+    "pages/tool/tool",
+    "pages/family/family",
+    "pages/student-profile/student-profile",
+    "pages/privacy/privacy",
+    "pages/class-detail/class-detail",
+    "pages/class-manage/class-manage",
+    "pages/message-detail/message-detail",
+    "pages/module-center/module-center",
+    "pages/search/search"
   ],
   "window": {
     "navigationBarTitleText": "班级小管家",
