@@ -7,8 +7,9 @@ function label(user) {
     if (!name) return '老师';
     return /老师$/.test(name) ? name : name + '老师';
   }
-  if (role === '班委/家委') return (user.className || '') + '班委';
+  if (role === '班委/家委') return (name || user.className || '') + '班委';
   if (role === '家长/学生') return name + (user.relation || '');
-  return role || '';
+  if (role === '学校管理员') return name || '管理员';
+  return name || role || '';
 }
 module.exports = { label };

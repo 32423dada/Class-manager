@@ -46,7 +46,7 @@
 
     <view wx:if="{{unread>0}}" class="msg-bar" bindtap="openMessage"><view class="msg-dot"></view>{{unread}}条新消息 ›</view>
 
-    <view class="empty-task">{{isStudent?'没有任务':'您还没有发布过任务 '}}<text wx:if="{{!isStudent}}" bindtap="goPublish">去发布 ›</text></view>
+    <view class="empty-task">{{isStudent?'没有任务':(isCommittee?'暂无班级任务':'您还没有发布过任务 ')}}<text wx:if="{{!isStudent && !isCommittee}}" bindtap="goPublish">去发布 ›</text></view>
 
     <view class="welcome-card">
       <view class="wc-head">
@@ -69,7 +69,7 @@
       </view>
     </view>
 
-    <button wx:if="{{!isStudent}}" class="publish-btn" bindtap="toggleMode">＋ 发布</button>
+    <button wx:if="{{!isStudent && !isCommittee}}" class="publish-btn" bindtap="toggleMode">＋ 发布</button>
   </view>
 
   <view wx:if="{{!isStudent && !showTasks}}" class="mode-toggle" bindtap="toggleMode">×</view>

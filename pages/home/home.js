@@ -15,7 +15,7 @@ Page({
  data:{topHeight:20,capsuleWidth:0,keyword:'',showTasks:true,taskTab:'all',subjectItems,classItems,
  templates:['截图收集','照片收集','考试通知','每日作业打卡','志愿者招募报名','岗位实习日志打卡','姓名接龙','报名接龙','身份证号码统计','查看更多 ›'],
  hotItems:['作业反馈统计','学生表现记录','班级通知','班级相册'],
- isStudent:false,roleLabel:'老师',displayName:'林老师',identityLabel:'老师',avatarChar:'林',tipVisible:false,unread:0},
+ isStudent:false,isCommittee:false,roleLabel:'老师',displayName:'林老师',identityLabel:'老师',avatarChar:'林',tipVisible:false,unread:0},
  onLoad(){const {statusBarHeight,capsuleWidth}=getNav();this.setData({topHeight:statusBarHeight,capsuleWidth});},
  onShow(){
    const u=getApp().globalData.user||{};
@@ -30,6 +30,7 @@ Page({
    const isCommittee=role==='班委/家委';
    this.setData({
      isStudent,
+     isCommittee,
      roleLabel:role==='教师'?'老师':role,
      displayName:u.name||'用户',
      identityLabel:label(u)||'老师',
@@ -67,10 +68,10 @@ Page({
  onKeyword(e){this.setData({keyword:e.detail.value});},
  search(){wx.showToast({title:this.data.keyword?'搜索：'+this.data.keyword:'请输入搜索内容',icon:'none'});},
  openFeature(e){const name=e.currentTarget.dataset.name;wx.navigateTo({url:'/pages/feature/feature?name='+encodeURIComponent(name)});},
- openTemplate(e){const name=e.currentTarget.dataset.name;
+ openTemplate(e){if(this.data.isCommittee){wx.showToast({title:'班委/家委不能发布任务',icon:'none'});return;}const name=e.currentTarget.dataset.name;
    if(name.indexOf('查看更多')>=0){wx.navigateTo({url:'/pages/template-library/template-library'});return;}
    wx.navigateTo({url:'/pages/publish/publish?type=checkin&template='+encodeURIComponent(name)});},
- goPublish(){wx.navigateTo({url:'/pages/publish/publish?type=homework'});},
+ goPublish(){if(this.data.isCommittee){wx.showToast({title:'班委/家委不能发布任务',icon:'none'});return;}wx.navigateTo({url:'/pages/publish/publish?type=homework'});},
  openMessage(){wx.navigateTo({url:'/pages/message/message'});},
  openTasks(){wx.navigateTo({url:'/pages/task/task'});},
  openVideo(){wx.showToast({title:'快速入门视频待接入',icon:'none'});},
