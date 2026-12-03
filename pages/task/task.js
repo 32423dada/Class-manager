@@ -6,29 +6,9 @@ const scoreService = require('../../utils/services/score');
 const classService = require('../../utils/services/class');
 const studentService = require('../../utils/services/student');
 const userService = require('../../utils/services/user');
-const { tasks: DEMO_TASKS } = require('../../utils/data');
 
 function isTeacherRole(role) {
-  return ['教师', '老师', '普通老师', '学校管理员'].indexOf(role) > -1;
-}
-
-function demoTask(demo) {
-  return {
-    id: demo.id,
-    type: 'homework',
-    typeText: demo.type,
-    title: demo.title,
-    content: demo.detail,
-    subject: demo.subject,
-    deadline: '',
-    deadlineText: demo.deadline,
-    status: demo.status === '已完成' ? 'closed' : 'open',
-    statusText: demo.status,
-    creatorName: '林老师',
-    submitted: demo.done,
-    total: demo.total,
-    isDemo: true
-  };
+  return ['教师', '学校管理员'].indexOf(role) > -1;
 }
 
 Page({
@@ -57,16 +37,15 @@ Page({
       const identity = res[1] || {};
       const student = res[2] || null;
       const user = getApp().globalData.user || {};
-      const role = user.role || identity.role || '教师';
+      const role = user.role || (identity && identity.role) || '';
       const isTeacher = isTeacherRole(role);
       const isStudent = role === '家长/学生';
-      const studentName = (student && student.name) || identity.name || user.name || '学生用户';
+      const studentName = (student && student.name) || identity.name || user.name || '';
       const studentKey = (student && student.id) || identity.name || studentName;
       const classId = (joined && joined.id) || '';
 
       return taskService.listTasks(classId ? { classId } : {}).then(tasks => {
-        const list = tasks.length ? tasks : DEMO_TASKS.map(demoTask);
-        return Promise.all(list.map(t => this.decorateTask(t, studentKey, studentName, isTeacher)))
+        return Promise.all(tasks.map(t => this.decorateTask(t, studentKey, studentName, isTeacher)))
           .then(rows => rows.filter(Boolean));
       }).then(list => {
         this.allTasks = list;

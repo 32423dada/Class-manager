@@ -8,10 +8,9 @@ const classService = require('../../utils/services/class');
 const studentService = require('../../utils/services/student');
 const userService = require('../../utils/services/user');
 const auth = require('../../utils/services/auth');
-const { tasks: DEMO_TASKS } = require('../../utils/data');
 
 function isTeacherRole(role) {
-  return ['教师', '老师', '普通老师', '学校管理员'].indexOf(role) > -1;
+  return ['教师', '学校管理员'].indexOf(role) > -1;
 }
 
 const SUB_STATUS_TEXT = {
@@ -35,24 +34,6 @@ function countStudents(members) {
     if (name) names[name] = true;
   });
   return Object.keys(names).length;
-}
-
-function demoTask(demo) {
-  return {
-    id: demo.id,
-    classId: '',
-    type: 'homework',
-    typeText: demo.type,
-    title: demo.title,
-    content: demo.detail,
-    subject: demo.subject,
-    deadline: '',
-    deadlineText: demo.deadline,
-    creatorName: '林老师',
-    status: demo.status === '已完成' ? 'closed' : 'open',
-    statusText: demo.status,
-    isDemo: true
-  };
 }
 
 function submitLabel(type) {
@@ -140,7 +121,7 @@ Page({
       const student = res[1] || null;
       const joined = res[2] || null;
       const user = getApp().globalData.user || {};
-      const role = user.role || identity.role || '教师';
+      const role = user.role || (identity && identity.role) || '';
       const isTeacher = isTeacherRole(role);
       const isStudent = role === '家长/学生';
       const children = (res[3] || []).map(x => ({
@@ -263,11 +244,7 @@ Page({
   },
 
   loadTask(id) {
-    return taskService.getTask(id).then(task => {
-      if (task) return task;
-      const demo = DEMO_TASKS.find(x => String(x.id) === String(id));
-      return demo ? demoTask(demo) : null;
-    });
+    return taskService.getTask(id);
   },
 
   inputAnswer(e) {

@@ -15,7 +15,7 @@ Page({
       classId,
       className,
       owner,
-      banner: me + '刚刚加入了小管家，目前已加入3人'
+      banner: (me ? me + '，' : '') + '请选择入班身份'
     });
   },
   choose(e) {

@@ -1,6 +1,5 @@
 const { getNav } = require('../../utils/nav');
 const userService = require('../../utils/services/user');
-const classService = require('../../utils/services/class');
 const storage = require('../../utils/services/storage');
 const auth = require('../../utils/services/auth');
 Page({
@@ -25,26 +24,44 @@ Page({
   openPrivacy(){wx.navigateTo({url:'/pages/privacy/privacy'});},
   chooseRole(e){
     if(this.data.submitting)return;
-    const {role,name}=e.currentTarget.dataset;
+    const {role}=e.currentTarget.dataset;
     if(!storage.read('privacyAgreed',0)){
       wx.showModal({
         title:'隐私保护指引',
-        content:'创建身份前需要先阅读并同意《隐私保护指引》，我们只在本机保存你的身份与班级信息。',
+        content:'创建身份前需要先阅读并同意《隐私保护指引》，你的身份与班级信息将保存到服务端。',
         confirmText:'去查看',
         success:r=>{if(r.confirm)this.openPrivacy();}
       });
       return;
     }
+    // 家长/学生、班委/家委要先选具体身份，避免直接生成“家长”身份
+    if(role==='家长/学生'){
+      wx.showActionSheet({itemList:['学生','家长'],success:r=>this.doChoose(role,r.tapIndex===0?'学生':'家长')});
+      return;
+    }
+    if(role==='班委/家委'){
+      wx.showActionSheet({itemList:['班委','家委'],success:r=>this.doChoose(role,r.tapIndex===0?'班委':'家委')});
+      return;
+    }
+    this.doChoose(role,'');
+  },
+  doChoose(role,subRole){
     this.setData({submitting:true});
-    userService.saveIdentity({name,role,school:'向阳实验小学'}).then(identity=>{
+    userService.listIdentities().then(list=>{
+      const hit=(list||[]).find(i=>i.role===role && (role!=='家长/学生' || (i.subRole||'')===subRole) && (role!=='班委/家委' || (i.subRole||'')===subRole));
+      const patch={role};
+      if(subRole)patch.subRole=subRole;
+      if(hit){
+        patch.id=hit.id;
+        patch.name=hit.name;
+      }
+      return userService.saveIdentity(patch);
+    }).then(identity=>{
       getApp().applyIdentity(identity);
       this.setData({activeRole:identity.role,submitting:false});
-      // 老师和班委/家委走同一套：没有班级就创建，已有班级回首页；家长学生：先查找加入班级
+      // 老师/班委先回首页，是否创建班级由用户自己决定；家长学生：先查找加入班级
       if (identity.role === '教师' || identity.role === '班委/家委') {
-        classService.getJoined().then(joined=>{
-          if (joined) wx.switchTab({url:'/pages/home/home'});
-          else wx.navigateTo({url:'/pages/create-class/create-class'});
-        }).catch(()=>wx.navigateTo({url:'/pages/create-class/create-class'}));
+        wx.switchTab({url:'/pages/home/home'});
       } else if (identity.role === '家长/学生') {
         wx.navigateTo({url:'/pages/join-class/join-class'});
       } else {

@@ -197,3 +197,4 @@ function exportCsv(taskId) {
 }
 
 module.exports = { today, isRequired, requiredDates, list, find, save, calendar, streak, streakOf, stats, exportCsv };
+try { require('./remote').applyCheckin(module.exports); } catch (e) { console.warn('remote 未加载，使用本地数据', e && e.message); }

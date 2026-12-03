@@ -1,4 +1,4 @@
-// pages/collect-fill/collect-fill.js —— 参与接龙 / 问卷 / 投票 / 报名 / 填表
+﻿// pages/collect-fill/collect-fill.js —— 参与接龙 / 问卷 / 投票 / 报名 / 填表
 const collect = require('../../utils/services/collect');
 const taskService = require('../../utils/services/task');
 const userService = require('../../utils/services/user');
@@ -57,7 +57,7 @@ Page({
       const identity = res[1] || {};
       const student = res[2] || null;
       const user = getApp().globalData.user || {};
-      const role = user.role || identity.role || '教师';
+      const role = user.role || identity.role || '';
       const isTeacher = isTeacherRole(role);
       const studentName = (student && student.name) || identity.name || user.name || '学生用户';
       const studentKey = (student && student.id) || identity.name || studentName;

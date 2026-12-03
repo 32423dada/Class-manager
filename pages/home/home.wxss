@@ -21,6 +21,12 @@ page{background:#F4F6F8}
 .task-tabs text{font-size:27rpx;color:#999}.task-tabs .active{font-size:31rpx;color:#333;font-weight:700;border-bottom:7rpx solid #25C8F2;padding:15rpx 0}
 .task-tabs .filter{margin-left:auto}
 .empty-task{text-align:center;padding-top:42rpx;color:#777;font-size:24rpx}.empty-task text{color:#258FF5;margin-left:12rpx}
+.task-card{background:#fff;border-radius:22rpx;padding:22rpx 24rpx;margin:18rpx 0 0}
+.tc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10rpx}
+.tc-type{font-size:20rpx;color:#2F7CF6;background:#EAF3FF;padding:4rpx 12rpx;border-radius:18rpx}
+.tc-status{font-size:20rpx;color:#8B93A3}
+.tc-title{font-size:28rpx;font-weight:700;color:#222;line-height:1.5}
+.tc-meta{font-size:21rpx;color:#8B93A3;margin-top:8rpx}
 .publish-btn{position:fixed;bottom:calc(110rpx + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#218FF5;color:#fff;border-radius:50rpx;padding:0 42rpx;height:92rpx;line-height:92rpx;font-size:31rpx;box-shadow:0 10rpx 30rpx rgba(33,143,245,.25)}
 /* 致用户的一封信 */
 .welcome-card{background:#fff;border-radius:26rpx;padding:26rpx;margin:24rpx 0 0}
@@ -29,7 +35,7 @@ page{background:#F4F6F8}
 .wc-meta{flex:1}
 .wc-title{font-size:30rpx;font-weight:700;color:#222}
 .wc-sub{font-size:20rpx;color:#9AA3AF;margin-top:6rpx}
-.wc-more{color:#B7BEC8;font-size:28rpx}
+.wc-more{color:#B7BEC8;font-size:28rpx;padding:10rpx 6rpx;line-height:1}
 .wc-body{font-size:25rpx;line-height:1.8;color:#3A4250;margin:18rpx 0 24rpx}
 .wc-link{color:#2F7CF6}
 .wc-actions{display:flex;gap:18rpx}
@@ -42,6 +48,13 @@ page{background:#F4F6F8}
 .chip-name{font-size:26rpx;color:#222}
 .chip-badge{width:30rpx;height:30rpx;border-radius:50%;background:#EAF3FF;color:#2F7CF6;
             font-size:18rpx;display:flex;align-items:center;justify-content:center}
+/* 未加入班级提示 */
+.no-class{display:flex;align-items:center;gap:20rpx;background:#fff;border-radius:26rpx;
+          padding:24rpx 26rpx;margin-bottom:18rpx;box-shadow:0 5rpx 18rpx rgba(30,50,80,.025)}
+.nc-info{flex:1}
+.nc-title{font-size:27rpx;font-weight:700;color:#222}
+.nc-desc{font-size:21rpx;color:#8B93A3;margin-top:8rpx}
+.nc-btn{background:#258FF5;color:#fff;font-size:24rpx;padding:14rpx 28rpx;border-radius:30rpx}
 /* 家长/学生首页 */
 .student-head{position:relative;height:96rpx;display:flex;align-items:center}
 .avatar{width:76rpx;height:76rpx;border-radius:50%;background:#EAF3FF;color:#2F7CF6;

@@ -45,7 +45,7 @@ Page({
       isParent: role === 'parent',
       className,
       owner,
-      banner: me + '刚刚加入了小管家，目前已加入3人'
+      banner: (me ? me + '，' : '') + '正在填写入班信息'
     });
   },
   onName(e) {
@@ -81,21 +81,36 @@ Page({
       owner: this.data.owner || ''
     };
     this.setData({ saving: true });
-    userService.saveIdentity({
-      name,
-      role: ROLE_MAP[this.data.role] || '家长/学生',
-      school: this.data.school || '未填写',
-      relation: this.data.relation || '',
-      className: cls.name
+    const targetRole = ROLE_MAP[this.data.role] || '家长/学生';
+    const subRole = this.data.role === 'student' ? '学生' : (this.data.role === 'parent' ? '家长' : '');
+    userService.listIdentities().then(list => {
+      // 同角色同子类型已有身份时复用，避免每次入班都新增一个身份
+      const hit = (list || []).find(i => i.role === targetRole &&
+        (targetRole !== '家长/学生' || (i.subRole || '') === subRole));
+      const patch = {
+        name,
+        role: targetRole,
+        subRole,
+        school: this.data.school || '未填写',
+        relation: this.data.relation || '',
+        className: cls.name
+      };
+      if (hit) patch.id = hit.id;
+      return userService.saveIdentity(patch);
     }).then(identity => {
       storage.write('phone', phone);
       getApp().applyIdentity(identity);
-      // 老师直接入班；家长/学生提交申请，等老师审核
+      // 老师凭口令直接入班，不再走审核
       if (identity.role === '教师') {
-        const done = cls.id ? classService.join(cls) : Promise.resolve(null);
-        return done.then(() => {
+        if (!cls.id) {
           this.setData({ saving: false });
           wx.navigateTo({ url: '/pages/teach-range/teach-range' });
+          return;
+        }
+        return classService.requestJoin(cls, { student: '', role: 'teacher', phone }).then(() => {
+          this.setData({ saving: false });
+          wx.showToast({ title: '已加入班级', icon: 'success' });
+          setTimeout(() => wx.navigateTo({ url: '/pages/teach-range/teach-range' }), 600);
         });
       }
       if (!cls.id) {
@@ -106,11 +121,16 @@ Page({
       return classService.requestJoin(cls, {
         student: name,
         relation: this.data.relation,
-        phone
-      }).then(() => {
+        phone,
+        role: this.data.role
+      }).then(res => {
         this.setData({ saving: false });
-        wx.showToast({ title: '已提交申请，等待老师同意', icon: 'none' });
-        setTimeout(() => wx.switchTab({ url: '/pages/home/home' }), 800);
+        const approved = res && res.status === 'approved';
+        wx.showToast({
+          title: approved ? '已加入班级' : '已提交申请，等待老师同意',
+          icon: approved ? 'success' : 'none'
+        });
+        setTimeout(() => wx.switchTab({ url: '/pages/home/home' }), approved ? 600 : 800);
       });
     }).catch(err => {
       this.setData({ saving: false });

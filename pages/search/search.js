@@ -1,5 +1,5 @@
 const { features } = require('../../utils/data');
-const taskService = require('../../utils/services/tasks');
+const taskService = require('../../utils/services/task');
 function safeDecode(value) { try { return decodeURIComponent(value || ''); } catch (e) { return value || ''; } }
 const ROUTE_ITEMS = [
   { name: '班级详情', desc: '查看当前班级资料', url: '/pages/class-detail/class-detail' },
@@ -18,8 +18,8 @@ Page({
     const results = [];
     features.forEach(x => { if ((x.name + x.desc).indexOf(key) >= 0) results.push({ name: x.name, desc: x.desc, type: 'feature', id: x.id }); });
     ROUTE_ITEMS.forEach(x => { if ((x.name + x.desc).indexOf(key) >= 0) results.push({ name: x.name, desc: x.desc, type: 'route', url: x.url }); });
-    taskService.list().then(items => {
-      (items || []).forEach(x => { if ((x.title + (x.detail || '') + (x.subject || '') + (x.type || '')).indexOf(key) >= 0) results.push({ name: x.title, desc: x.detail || x.type || '班级任务', type: 'task', id: x.id }); });
+    taskService.listTasks({}).then(items => {
+      (items || []).forEach(x => { if ((x.title + (x.content || '') + (x.subject || '') + (x.typeText || '')).indexOf(key) >= 0) results.push({ name: x.title, desc: x.content || x.typeText || '班级任务', type: 'task', id: x.id }); });
       this.setData({ results, searched: true });
     }).catch(() => this.setData({ results, searched: true }));
   },

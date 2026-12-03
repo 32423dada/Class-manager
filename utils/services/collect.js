@@ -336,3 +336,4 @@ module.exports = {
   listCollectTasks,
   defaults
 };
+try { require('./remote').applyCollect(module.exports); } catch (e) { console.warn('remote 未加载，使用本地数据', e && e.message); }

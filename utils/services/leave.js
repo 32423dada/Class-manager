@@ -52,6 +52,8 @@ const SEED = [
 ];
 
 function seed() {
+  // 演示数据已停用：数据以后端为准
+  return;
   const current = storage.read(KEY, null);
   if (current && Array.isArray(current)) return current;
   storage.write(KEY, SEED);
@@ -89,3 +91,4 @@ function update(id, patch) {
 }
 
 module.exports = { KEY, list, add, update };
+try { require('./remote').applyLeave(module.exports); } catch (e) { console.warn('remote 未加载，使用本地数据', e && e.message); }

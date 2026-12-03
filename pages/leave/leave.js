@@ -1,4 +1,4 @@
-const leaveService = require('../../utils/services/leave');
+﻿const leaveService = require('../../utils/services/leave');
 
 const STATUS_TEXT = {
   pending: '待审批',
@@ -59,7 +59,7 @@ Page({
 
   refreshRole() {
     const u = getApp().globalData.user || {};
-    const role = u.role || '教师';
+    const role = u.role || '';
     const isTeacher = TEACHER_ROLES.indexOf(role) > -1;
     const isStudent = role === '家长/学生';
     this.setData({

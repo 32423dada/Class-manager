@@ -1,4 +1,4 @@
-﻿// utils/services/task.js —— 任务与提交：先存本地，接后端时只改这一层
+// utils/services/task.js —— 任务与提交：先存本地，接后端时只改这一层
 const storage = require('./storage');
 const KEY_TASKS = 'tasks';
 const KEY_SUBS = 'submissions';
@@ -46,8 +46,27 @@ function isVisible(t) {
 
 function deadlineTime(text) {
   if (!text) return 0;
-  const t = new Date(String(text).replace(/-/g, '/')).getTime();
+  const raw = String(text).replace(/-/g, '/');
+  // 只给日期时按当天 23:59:59 截止，和详情页显示口径保持一致
+  const t = new Date(raw.length <= 10 ? raw + ' 23:59:59' : raw).getTime();
   return isNaN(t) ? 0 : t;
+}
+
+// 定时发布到点自动开闸：scheduled -> open（读列表/详情时顺带检查）
+function publishDue() {
+  const arr = rawTasks();
+  let changed = false;
+  const now = Date.now();
+  arr.forEach(t => {
+    if (t.status !== 'scheduled') return;
+    const at = deadlineTime(t.scheduledAt || t.publishAt || '');
+    if (at && at <= now) {
+      t.status = 'open';
+      changed = true;
+    }
+  });
+  if (changed) saveTasks(arr);
+  return changed;
 }
 
 function decorate(task) {
@@ -85,6 +104,7 @@ function saveTasks(arr) {
 }
 
 function listTasks(filter) {
+  publishDue();
   const f = filter || {};
   let arr = f.all ? rawTasks() : rawTasks().filter(isVisible);
   if (f.classId) arr = arr.filter(t => t.classId === f.classId);
@@ -151,11 +171,13 @@ function saveDraft(payload) {
 }
 
 function getTask(id) {
+  publishDue();
   const task = rawTasks().find(t => t.id === id) || null;
   return Promise.resolve(task ? decorate(task) : null);
 }
 
 function getRawTask(id) {
+  publishDue();
   return rawTasks().find(t => t.id === id) || null;
 }
 
@@ -260,12 +282,21 @@ function grade(submissionId, patch) {
   let score = p.score;
   const dimensions = p.dimensions || null;
   if (dimensions && (score === '' || score == null)) {
-    const values = Object.keys(dimensions).map(k => Number(dimensions[k])).filter(n => !isNaN(n));
+    // 只统计真正填了数字的维度，空串不能当 0 分参与平均
+    const values = Object.keys(dimensions)
+      .map(k => dimensions[k])
+      .filter(v => v !== '' && v !== null && v !== undefined && !isNaN(Number(v)))
+      .map(Number);
     if (values.length) score = Math.round(values.reduce((a, b) => a + b, 0) / values.length);
+  }
+  const hasScore = score !== '' && score !== null && score !== undefined;
+  const hasComment = !!(p.comment || '').trim();
+  if (!hasScore && !hasComment && !dimensions) {
+    return Promise.reject(new Error('请填写分数或评语'));
   }
   Object.assign(item, {
     status: p.status === 'returned' ? 'returned' : 'graded',
-    score: score === '' || score == null ? null : Number(score),
+    score: hasScore ? Number(score) : null,
     comment: p.comment || '',
     dimensions: dimensions || null,
     voiceComment: p.voiceComment || '',

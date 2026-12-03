@@ -1,4 +1,4 @@
-const taskService = require('../../utils/services/task');
+﻿const taskService = require('../../utils/services/task');
 const examService = require('../../utils/services/exam');
 const classService = require('../../utils/services/class');
 const messageService = require('../../utils/services/message');
@@ -84,7 +84,7 @@ Page({
   },
 
   onLoad(o) {
-    const role = (getApp().globalData.user || {}).role || '教师';
+    const role = (getApp().globalData.user || {}).role || '';
     if (!isTeacherRole(role)) {
       wx.showToast({ title: '只有老师可以发布', icon: 'none' });
       setTimeout(() => wx.navigateBack(), 600);

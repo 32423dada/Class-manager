@@ -11,12 +11,21 @@ const STATUS_TEXT = { open: '进行中', closed: '已截止', draft: '草稿', s
 
 function enabled() {
   const token = storage.read('token', '');
-  // local- 是本机兜底令牌，后端不认，必须直接走本地实现，避免每次调用都 401
-  return !!(cfg.useRemote && token && token.indexOf('local-') !== 0);
+  return !!(cfg.useRemote && token);
 }
 
 function networkErr(err) {
   return err && err.network;
+}
+
+// 与 class.js 使用同一套「身份作用域」键，避免远程/本地两套缓存分叉
+function identityScope() {
+  const id = storage.read('identity', null);
+  return id && id.role ? ((id.name || '') + '|' + id.role) : 'guest';
+}
+
+function scopedKey(key) {
+  return key + '@' + identityScope();
 }
 
 function ts(value) {
@@ -48,12 +57,8 @@ function wrap(svc, name, impl) {
     const args = arguments;
     const auth = require('./auth');
     return auth.ensureLogin().then(() => {
-      if (!enabled()) return original.apply(svc, args);
-      return impl.apply(null, args).catch(err => {
-        // 后端不可达时退回本地实现，避免整页报错
-        if (err && err.network) return original.apply(svc, args);
-        throw err;
-      });
+      if (!enabled()) throw new Error('未连接到服务器，请检查网络后重试');
+      return impl.apply(null, args);
     });
   };
 }
@@ -106,10 +111,33 @@ function mapTask(t) {
     studentCount: t.studentCount,
     attachments: [],
     targets: [],
-    collect: null,
-    checkinMode: 'daily',
-    checkinForm: [],
+    collect: t.collect || null,
+    checkinMode: (t.checkin && t.checkin.mode) || 'daily',
+    checkinWeekdays: (t.checkin && t.checkin.weekdays) || [1, 2, 3, 4, 5],
+    checkinDates: (t.checkin && t.checkin.dates) || [],
+    checkinStart: (t.checkin && t.checkin.start) || '',
+    checkinEnd: (t.checkin && t.checkin.end) || '',
+    checkinTheme: (t.checkin && t.checkin.theme) || '',
+    checkinTasks: (t.checkin && t.checkin.tasks) || [],
+    checkinForm: (t.checkin && t.checkin.form) || [],
+    checkinModeText: '',
+    allowMakeup: t.checkin ? t.checkin.allowMakeup !== false : true,
     needSubmitText: t.needSubmit === false ? '无需提交' : '需提交'
+  };
+}
+
+/** 前端打卡配置 → 后端 checkin_config */
+function checkinConfigOf(p) {
+  return {
+    mode: p.checkinMode || 'daily',
+    weekdays: p.checkinWeekdays || [1, 2, 3, 4, 5],
+    dates: p.checkinDates || [],
+    start: p.checkinStart || '',
+    end: p.checkinEnd || '',
+    theme: p.checkinTheme || '',
+    tasks: p.checkinTasks || [],
+    form: p.checkinForm || [],
+    allowMakeup: p.allowMakeup !== false
   };
 }
 
@@ -142,12 +170,14 @@ function applyUser(svc) {
       const list = res.identities || [];
       const cur = list.find(i => i.isCurrent) || list[0];
       if (!cur) return null;
+      const cached = storage.read('identity', {}) || {};
       const identity = {
         name: cur.name,
         role: cur.role,
-        className: classNameOf(cur.classId),
+        subRole: cur.subRole || '',
+        className: classNameOf(cur.classId) || cached.className || '',
         relation: cur.relation || '',
-        school: '',
+        school: cached.school || '',
         createTime: ts(cur.createdAt),
         id: cur.id
       };
@@ -158,11 +188,19 @@ function applyUser(svc) {
 
   wrap(svc, 'saveIdentity', function (patch) {
     const p = patch || {};
+    const current = storage.read('identity', {}) || {};
+    // 只改姓名/学校时不能把角色降级成家长，先沿用当前身份
+    const role = p.role || current.role;
+    if (!role) return Promise.reject(new Error('请选择身份'));
     const body = {
-      role: p.role || '家长/学生',
-      name: p.name || '',
-      relation: p.relation || ''
+      role: role,
+      // 新建身份不传姓名时交给后端默认（老师/学生/家长），不要沿用当前身份的名字
+      name: p.name !== undefined ? p.name : (p.id ? (current.name || '') : ''),
+      relation: p.relation !== undefined ? p.relation : (current.relation || '')
     };
+    if (p.subRole !== undefined) body.subRole = p.subRole;
+    // 带 id 表示修改已有身份，后端按 id 原地更新
+    if (p.id) body.id = p.id;
     return Promise.resolve(resolveClassId(p.className)).then(classId => {
       if (classId) body.classId = classId;
       return request.post('user/saveIdentity', body);
@@ -170,7 +208,38 @@ function applyUser(svc) {
       const identity = {
         name: cur.name,
         role: cur.role,
-        className: classNameOf(cur.classId) || p.className || '',
+        subRole: cur.subRole || p.subRole || '',
+        className: classNameOf(cur.classId) || p.className || current.className || '',
+        relation: cur.relation || '',
+        // 学校目前只在本地保存（后端没有 users.school 字段）
+        school: p.school !== undefined ? p.school : (current.school || ''),
+        createTime: ts(cur.createdAt),
+        id: cur.id
+      };
+      storage.write('identity', identity);
+      return identity;
+    });
+  });
+
+  wrap(svc, 'listIdentities', function () {
+    return request.post('user/identities', {}).then(list => (list || []).map(i => ({
+      id: i.id,
+      name: i.name,
+      role: i.role,
+      subRole: i.subRole || '',
+      className: classNameOf(i.classId) || '',
+      relation: i.relation || '',
+      isCurrent: !!i.isCurrent
+    })));
+  });
+
+  wrap(svc, 'setCurrentIdentity', function (id) {
+    return request.post('user/setCurrentIdentity', { id: id }).then(cur => {
+      const identity = {
+        name: cur.name,
+        role: cur.role,
+        subRole: cur.subRole || '',
+        className: classNameOf(cur.classId) || '',
         relation: cur.relation || '',
         school: '',
         createTime: ts(cur.createdAt),
@@ -179,6 +248,20 @@ function applyUser(svc) {
       storage.write('identity', identity);
       return identity;
     });
+  });
+
+  wrap(svc, 'removeIdentity', function (id, options) {
+    const o = options || {};
+    const body = { id: id };
+    if (o.ownedClassAction) body.ownedClassAction = o.ownedClassAction;
+    if (o.transferTo) body.transferTo = o.transferTo;
+    // 本地缓存的 id 可能过期，带上姓名+角色让后端兜底匹配
+    const cur = storage.read('identity', {}) || {};
+    if (cur.name && cur.role) {
+      body.name = cur.name;
+      body.role = cur.role;
+    }
+    return request.post('user/removeIdentity', body).then(res => res || true);
   });
 
   wrap(svc, 'clearIdentity', function () {
@@ -220,15 +303,17 @@ function mapClass(c) {
 }
 
 function currentClassId() {
-  return storage.read('currentClassId', '');
+  return storage.read(scopedKey('currentClassId'), '');
 }
 
 function applyClass(svc) {
   wrap(svc, 'getMyClasses', function () {
-    return request.post('class/list', {}).then(list => {
-      const mapped = (list || []).map(mapClass);
+    return request.post('class/list', {}).then(res => {
+      // 兼容后端返回裸数组或 { list: [] } 两种结构
+      const list = Array.isArray(res) ? res : ((res && (res.list || res.items || res.rows)) || []);
+      const mapped = list.map(mapClass);
       rememberClassNames(mapped);
-      storage.write('myClasses', mapped);
+      storage.write(scopedKey('myClasses'), mapped);
       const curId = currentClassId();
       return mapped.map(c => Object.assign({}, c, { current: !!curId && c.id === curId }));
     });
@@ -238,13 +323,13 @@ function applyClass(svc) {
     const classService = require('./class');
     return classService.getMyClasses().then(list => {
       if (!list.length) {
-        storage.remove('joinedClass');
+        storage.remove(scopedKey('joinedClass'));
         return null;
       }
       const id = currentClassId();
       const cls = list.find(c => c.id === id) || list[0];
-      storage.write('currentClassId', cls.id);
-      storage.write('joinedClass', cls);
+      storage.write(scopedKey('currentClassId'), cls.id);
+      storage.write(scopedKey('joinedClass'), cls);
       return cls;
     });
   });
@@ -254,8 +339,8 @@ function applyClass(svc) {
     return classService.getMyClasses().then(list => {
       const cls = list.find(c => String(c.id) === String(classId));
       if (!cls) throw new Error('还没有加入该班级');
-      storage.write('currentClassId', cls.id);
-      storage.write('joinedClass', cls);
+      storage.write(scopedKey('currentClassId'), cls.id);
+      storage.write(scopedKey('joinedClass'), cls);
       return cls;
     });
   });
@@ -284,7 +369,7 @@ function applyClass(svc) {
     const code = (cls && cls.code) || cached.code || '';
     return request.post('class/join', {
       code: code,
-      role: 'parent',
+      role: i.role || 'parent',
       name: i.name || '',
       relation: i.relation || '',
       studentName: i.student || '',
@@ -314,7 +399,7 @@ function applyClass(svc) {
       studentName: ''
     }).then(res => {
       if (res.classId) {
-        storage.write('currentClassId', res.classId);
+        storage.write(scopedKey('currentClassId'), res.classId);
       }
       return res;
     });
@@ -357,9 +442,9 @@ function applyClass(svc) {
       needApprove: p.needApprove !== false
     }).then(c => {
       rememberClassNames([c]);
-      storage.write('currentClassId', c.id);
+      storage.write(scopedKey('currentClassId'), c.id);
       const mapped = mapClass(c);
-      storage.write('joinedClass', mapped);
+      storage.write(scopedKey('joinedClass'), mapped);
       return mapped;
     });
   });
@@ -459,7 +544,7 @@ function applyClass(svc) {
 
   wrap(svc, 'dissolve', function () {
     return request.post('class/remove', { id: currentClassId() }).then(() => {
-      storage.remove('currentClassId');
+      storage.remove(scopedKey('currentClassId'));
       return true;
     });
   });
@@ -488,7 +573,9 @@ function applyTask(svc) {
       return run(classId);
     }).then(data => {
       if (!data) return [];
-      return (data.list || []).map(mapTask);
+      // 后端可能直接返回数组，也可能返回 { list, total }，两种都要兼容
+      const arr = Array.isArray(data) ? data : (data.list || data.items || data.rows || []);
+      return arr.map(mapTask);
     });
   });
 
@@ -508,6 +595,8 @@ function applyTask(svc) {
       fullScore: p.fullScore || 100,
       answer: p.answer || '',
       template: p.template || '',
+      checkin: p.type === 'checkin' ? checkinConfigOf(p) : null,
+      collect: p.collect || null,
       studentIds: p.targets || []
     })).then(mapTask);
   });
@@ -531,6 +620,9 @@ function applyTask(svc) {
     if (p.subject !== undefined) body.subject = p.subject;
     if (p.deadline !== undefined) body.deadline = p.deadline;
     if (p.status !== undefined) body.status = p.status;
+    if (p.collect !== undefined) body.collect = p.collect;
+    const checkinKeys = ['checkinMode', 'checkinWeekdays', 'checkinDates', 'checkinStart', 'checkinEnd', 'checkinTheme', 'checkinTasks', 'checkinForm', 'allowMakeup'];
+    if (checkinKeys.some(k => p[k] !== undefined)) body.checkin = checkinConfigOf(p);
     return request.post('task/update', body).then(mapTask);
   });
 
@@ -740,11 +832,512 @@ function applyMessage(svc) {
   });
 }
 
+// ---------- 成绩 ----------
+
+function classIdOf(classId) {
+  if (classId) return Promise.resolve(classId);
+  const classService = require('./class');
+  return classService.getJoined().then(c => {
+    if (!c || !c.id) throw new Error('请先选择班级');
+    return c.id;
+  });
+}
+
+function csvCell(v) {
+  return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+}
+
+function applyScore(svc) {
+  wrap(svc, 'list', function (taskId) {
+    return request.post('score/list', { taskId: taskId }).then(rows => (rows || []).map(r => ({
+      id: r.id,
+      taskId: taskId,
+      studentId: r.studentId,
+      studentName: r.studentName,
+      score: r.score,
+      comment: r.comment,
+      updatedAt: ts(r.updatedAt)
+    })));
+  });
+
+  wrap(svc, 'saveScores', function (taskId, rows) {
+    if (!taskId) throw new Error('缺少成绩任务');
+    const items = (rows || []).filter(r => r && r.studentId).map(r => ({
+      studentId: r.studentId,
+      score: r.score === '' || r.score == null ? '' : Number(r.score),
+      comment: r.comment || ''
+    }));
+    if (!items.length) throw new Error('没有可保存的成绩');
+    return request.post('score/save', { taskId: taskId, items: items }).then(() => true);
+  });
+
+  wrap(svc, 'getMy', function (taskId, studentId, studentName) {
+    return svc.list(taskId).then(rows => (rows || []).find(r =>
+      (studentId && r.studentId === studentId) || r.studentName === studentName
+    ) || null);
+  });
+
+  wrap(svc, 'analysis', function (taskId) {
+    return request.post('score/analysis', { taskId: taskId }).then(d => ({
+      task: d.task,
+      fullScore: d.fullScore,
+      count: d.count,
+      avg: d.avg,
+      max: d.max,
+      min: d.min,
+      excellentRate: d.excellentRate,
+      passRate: d.passRate,
+      buckets: d.buckets
+    }));
+  });
+
+  wrap(svc, 'report', function (classId) {
+    return classIdOf(classId).then(id => request.post('score/report', { classId: id }));
+  });
+
+  wrap(svc, 'trend', function (classId) {
+    return classIdOf(classId).then(id => request.post('score/trend', { classId: id }));
+  });
+
+  wrap(svc, 'exportTaskCsv', function (taskId) {
+    return Promise.all([request.post('task/detail', { id: taskId }), svc.list(taskId)]).then(res => {
+      const task = res[0];
+      const rows = (res[1] || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
+      const lines = ['学生姓名,分数,满分,教师评语,更新时间'];
+      rows.forEach(r => lines.push([
+        csvCell(r.studentName),
+        csvCell(r.score == null ? '' : r.score),
+        csvCell(task ? (task.fullScore || 100) : 100),
+        csvCell(r.comment),
+        csvCell(new Date(r.updatedAt).toLocaleString('zh-CN'))
+      ].join(',')));
+      return { title: (task ? task.title : '成绩') + '-成绩明细', csv: lines.join('\r\n') };
+    });
+  });
+
+  wrap(svc, 'exportReportCsv', function (classId) {
+    return svc.report(classId).then(data => {
+      const head = ['学生'].concat((data.subjects || []).map(s => s.subject + '(' + s.fullScore + ')'), ['总分', '排名', '评语']);
+      const lines = [head.join(',')];
+      (data.rows || []).forEach(r => {
+        lines.push([csvCell(r.name)]
+          .concat(r.scores.map(s => csvCell(s.score == null ? '' : s.score)), [csvCell(r.total), csvCell(r.rank), csvCell(r.comment)])
+          .join(','));
+      });
+      return { title: '班级成绩单', csv: lines.join('\r\n') };
+    });
+  });
+}
+
+// ---------- 请假 ----------
+
+function leaveRow(r) {
+  return {
+    id: r.id,
+    studentName: r.studentName,
+    studentNo: r.studentNo || '',
+    type: r.type,
+    startDate: r.startDate,
+    endDate: r.endDate,
+    reason: r.reason,
+    status: r.status,
+    applicantName: r.applicantName || '',
+    approver: r.approverName || '',
+    comment: r.comment || '',
+    createdAt: ts(r.createdAt),
+    decidedAt: ts(r.decidedAt)
+  };
+}
+
+function applyLeave(svc) {
+  function currentClass() {
+    const classService = require('./class');
+    return classService.getJoined().then(c => {
+      if (!c || !c.id) throw new Error('请先选择班级');
+      return c;
+    });
+  }
+
+  function studentIdOf(classId, name) {
+    return request.post('class/myStudents', { classId: classId }).then(list => {
+      const hit = (list || []).find(s => s.name === name);
+      if (hit) return hit.id;
+      return request.post('class/students', { id: classId }).then(rows => {
+        const stu = (rows || []).find(s => s.name === name);
+        if (!stu) throw new Error('班级里没有找到学生：' + name);
+        return stu.id;
+      });
+    });
+  }
+
+  wrap(svc, 'list', function () {
+    return currentClass()
+      .then(c => request.post('leave/list', { classId: c.id }))
+      .then(rows => (rows || []).map(leaveRow));
+  });
+
+  wrap(svc, 'add', function (payload) {
+    const p = payload || {};
+    return currentClass().then(c =>
+      studentIdOf(c.id, p.studentName).then(studentId =>
+        request.post('leave/create', {
+          classId: c.id,
+          studentId: studentId,
+          type: p.type || 'sick',
+          startDate: p.startDate,
+          endDate: p.endDate,
+          reason: p.reason || ''
+        })
+      )
+    ).then(res => ({ id: res.id, status: res.status }));
+  });
+
+  wrap(svc, 'update', function (id, patch) {
+    const p = patch || {};
+    if (!p.status) throw new Error('缺少状态');
+    return request.post('leave/approve', {
+      id: id,
+      status: p.status,
+      comment: p.comment || ''
+    }).then(() => true);
+  });
+}
+
+// ---------- 打卡 ----------
+
+function applyCheckin(svc) {
+  function p2(n) { return n < 10 ? '0' + n : String(n); }
+
+  function mapRecord(r) {
+    return {
+      id: r.id,
+      taskId: r.taskId,
+      studentId: r.studentId,
+      studentName: r.studentName,
+      date: r.date,
+      content: r.content || '',
+      images: (r.images || []).map(x => x.url || x),
+      videos: [],
+      audios: [],
+      formData: r.formData || {},
+      tasksDone: r.tasksDone || [],
+      makeup: !!r.makeup,
+      createdAt: ts(r.createdAt)
+    };
+  }
+
+  wrap(svc, 'list', function (taskId, studentId) {
+    return request.post('checkin/list', { taskId: taskId }).then(rows =>
+      (rows || []).map(mapRecord).filter(r => !studentId || String(r.studentId) === String(studentId))
+    );
+  });
+
+  wrap(svc, 'find', function (taskId, studentId, date) {
+    return svc.list(taskId, studentId).then(rows => rows.find(r => r.date === date) || null);
+  });
+
+  wrap(svc, 'save', function (taskId, payload) {
+    const p = payload || {};
+    if (!p.studentId) return Promise.reject(new Error('缺少打卡人'));
+    const uploads = (p.images || []).map(path => {
+      if (String(path).indexOf('http') === 0) return Promise.resolve(null);
+      return request.upload('file/upload', path, { bizType: 'checkin' })
+        .then(file => file.id)
+        .catch(() => null);
+    });
+    return Promise.all(uploads).then(ids => request.post('checkin/save', {
+      taskId: taskId,
+      studentId: p.studentId,
+      date: p.date || svc.today(),
+      content: p.content || '',
+      formData: p.formData || null,
+      tasksDone: p.tasksDone || null,
+      makeup: !!p.makeup,
+      imageIds: ids.filter(Boolean)
+    })).then(res => mapRecord({
+      id: res.id,
+      taskId: taskId,
+      studentId: p.studentId,
+      studentName: p.studentName || '',
+      date: res.date,
+      content: p.content || '',
+      images: res.images || [],
+      formData: p.formData || {},
+      tasksDone: p.tasksDone || [],
+      makeup: !!p.makeup,
+      createdAt: new Date().toISOString()
+    }));
+  });
+
+  wrap(svc, 'calendar', function (taskId, studentId, month) {
+    const m = month || svc.today().slice(0, 7);
+    const y = Number(m.slice(0, 4));
+    const mo = Number(m.slice(5, 7));
+    const last = new Date(y, mo, 0).getDate();
+    const start = m + '-01';
+    const end = m + '-' + p2(last);
+    return Promise.all([svc.getTask(taskId), svc.list(taskId, studentId)]).then(res => {
+      const task = res[0];
+      const records = res[1] || [];
+      const now = svc.today();
+      const days = [];
+      let d = new Date(y, mo - 1, 1);
+      while (p2(d.getMonth() + 1) <= p2(mo) && d.getFullYear() === y) {
+        const date = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+        if (date > end) break;
+        const rec = records.find(r => r.date === date);
+        const required = svc.isRequired(task, date);
+        let status = 'off';
+        if (required) {
+          if (rec) status = rec.makeup ? 'makeup' : 'done';
+          else if (date > now) status = 'future';
+          else if (date === now) status = 'today';
+          else status = 'missed';
+        }
+        days.push({ date: date, day: Number(date.slice(-2)), required: required, done: !!rec, status: status });
+        d.setDate(d.getDate() + 1);
+      }
+      return days;
+    });
+  });
+
+  wrap(svc, 'streak', function (taskId, studentId) {
+    return svc.list(taskId, studentId).then(records => svc.streakOf(records));
+  });
+
+  wrap(svc, 'stats', function (taskId, members) {
+    return Promise.all([svc.getTask(taskId), svc.list(taskId)]).then(res => {
+      const task = res[0];
+      if (!task) throw new Error('打卡任务不存在');
+      const records = res[1] || [];
+      const names = (members || []).map(m => typeof m === 'string' ? m : (m.studentName || m.name)).filter(Boolean);
+      const unique = [];
+      names.forEach(n => { if (unique.indexOf(n) < 0) unique.push(n); });
+
+      const start = task.checkinStart || svc.today();
+      const end = svc.today() < (task.checkinEnd || svc.today()) ? svc.today() : (task.checkinEnd || svc.today());
+      const required = svc.requiredDates(task, start, end);
+
+      const rows = unique.map(name => {
+        const mine = records.filter(r => r.studentName === name);
+        const done = mine.length;
+        const rate = required.length ? Math.min(100, Math.round(done / required.length * 100)) : 0;
+        const last = mine.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+        return {
+          name: name,
+          done: done,
+          required: required.length,
+          rate: rate,
+          streak: svc.streakOf(mine),
+          lastDate: last ? last.date : '',
+          makeup: mine.filter(r => r.makeup).length
+        };
+      });
+
+      return {
+        rows: rows,
+        studentCount: rows.length,
+        participants: rows.filter(r => r.done > 0).length,
+        totalDone: records.length,
+        avgRate: rows.length ? Math.round(rows.reduce((s, r) => s + r.rate, 0) / rows.length) : 0,
+        requiredCount: required.length,
+        start: task.checkinStart || '',
+        end: task.checkinEnd || ''
+      };
+    });
+  });
+
+  wrap(svc, 'exportCsv', function (taskId) {
+    return Promise.all([svc.getTask(taskId), svc.list(taskId)]).then(res => {
+      const task = res[0];
+      const records = (res[1] || []).slice().sort((a, b) =>
+        String(a.date).localeCompare(String(b.date)) || String(a.studentName).localeCompare(String(b.studentName))
+      );
+      const lines = ['学生姓名,日期,打卡内容,图片,视频,录音,表单内容,完成小任务,补卡,提交时间'];
+      records.forEach(r => lines.push([
+        csvCell(r.studentName), csvCell(r.date), csvCell(r.content),
+        csvCell((r.images || []).join(' ')), '', '',
+        csvCell(JSON.stringify(r.formData || {})), csvCell((r.tasksDone || []).join('/')),
+        csvCell(r.makeup ? '是' : '否'),
+        csvCell(new Date(r.createdAt).toLocaleString('zh-CN'))
+      ].join(',')));
+      return { title: task ? task.title + ' 打卡明细' : '打卡明细', csv: lines.join('\r\n') };
+    });
+  });
+}
+
+// ---------- 接龙 / 问卷 / 填表 ----------
+
+function applyCollect(svc) {
+  function mapResponse(r) {
+    return {
+      id: r.id,
+      taskId: r.taskId,
+      studentId: r.studentId,
+      studentName: r.studentName,
+      answers: r.answers || {},
+      fields: r.fields || {},
+      submittedBy: r.submittedBy,
+      createdAt: ts(r.createdAt),
+      updatedAt: ts(r.updatedAt) || ts(r.createdAt)
+    };
+  }
+
+  wrap(svc, 'listResponses', function (taskId) {
+    return request.post('collect/list', { taskId: taskId }).then(rows => (rows || []).map(mapResponse));
+  });
+
+  wrap(svc, 'myResponse', function (taskId, studentId, studentName) {
+    return svc.listResponses(taskId).then(list => list.find(r =>
+      (studentId && String(r.studentId) === String(studentId)) ||
+      (studentName && r.studentName === studentName)
+    ) || null);
+  });
+
+  wrap(svc, 'submit', function (taskId, payload) {
+    const p = payload || {};
+    if (!p.studentId) return Promise.reject(new Error('请先选择学生'));
+    return request.post('collect/save', {
+      taskId: taskId,
+      studentId: p.studentId,
+      answers: p.answers || {},
+      fields: p.fields || {}
+    }).then(res => mapResponse({
+      id: res.id,
+      taskId: taskId,
+      studentId: p.studentId,
+      studentName: p.studentName,
+      answers: res.answers,
+      fields: res.fields,
+      createdAt: res.updatedAt,
+      updatedAt: res.updatedAt
+    }));
+  });
+
+  wrap(svc, 'stats', function (taskId) {
+    return Promise.all([svc.getTask(taskId), svc.listResponses(taskId)]).then(res => {
+      const task = res[0];
+      const responses = res[1] || [];
+      const cfg = svc.normalizeCollect(task) || { kind: 'questionnaire', questions: [], fields: [], limit: 0 };
+      const base = {
+        kind: cfg.kind,
+        kindText: svc.KIND_TEXT[cfg.kind] || '收集',
+        total: responses.length,
+        limit: cfg.limit,
+        responses: responses
+      };
+      const isEmpty = v => Array.isArray(v) ? v.length === 0 : String(v == null ? '' : v).trim() === '';
+
+      if (cfg.kind === 'questionnaire') {
+        base.questions = cfg.questions.map(q => {
+          const values = responses.map(r => (r.answers || {})[q.id]).filter(v => !isEmpty(v));
+          const item = {
+            id: q.id,
+            title: q.title,
+            type: q.type,
+            typeText: svc.QUESTION_TYPES[q.type] || '填空',
+            count: values.length
+          };
+          if (q.type === 'single' || q.type === 'multi') {
+            item.options = q.options.map(o => ({
+              text: o,
+              count: values.filter(v => (Array.isArray(v) ? v.indexOf(o) > -1 : v === o)).length
+            })).map(o => Object.assign({}, o, {
+              percent: values.length ? Math.round(o.count / values.length * 100) : 0
+            }));
+          } else if (q.type === 'rating') {
+            const nums = values.map(Number).filter(n => !isNaN(n));
+            item.average = nums.length ? (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1) : '—';
+          } else if (q.type === 'image') {
+            item.images = values.reduce((arr, v) => arr.concat(Array.isArray(v) ? v : [v]), []).filter(Boolean);
+          } else {
+            item.texts = values.map(v => String(v));
+          }
+          return item;
+        });
+      } else if (cfg.kind === 'poll') {
+        const q = cfg.questions[0] || { id: 'poll', title: '投票', options: [] };
+        const values = responses.map(r => (r.answers || {})[q.id]).filter(v => !isEmpty(v));
+        base.title = q.title || '投票';
+        base.multiple = cfg.multiple;
+        base.options = (q.options || []).map(o => ({
+          text: o,
+          count: values.filter(v => (Array.isArray(v) ? v.indexOf(o) > -1 : v === o)).length
+        })).map(o => Object.assign({}, o, {
+          percent: values.length ? Math.round(o.count / values.length * 100) : 0
+        }));
+      } else {
+        base.columns = (cfg.fields || []).map(f => ({ id: f.id, name: f.name, type: f.type, typeText: svc.FIELD_TYPES[f.type] || '文本' }));
+        base.rows = responses.map(r => ({
+          id: r.id,
+          studentName: r.studentName,
+          timeText: r.updatedAt ? new Date(r.updatedAt).toLocaleString('zh-CN') : '',
+          cells: (cfg.fields || []).map(f => {
+            const v = (r.fields || {})[f.id];
+            return Array.isArray(v) ? v.join('、') : (v == null ? '' : String(v));
+          })
+        }));
+      }
+      return base;
+    });
+  });
+
+  wrap(svc, 'exportCsv', function (taskId) {
+    return Promise.all([svc.getTask(taskId), svc.stats(taskId)]).then(res => {
+      const task = res[0];
+      const s = res[1];
+      const lines = [];
+      if (s.kind === 'questionnaire') {
+        lines.push(['提交人', '提交时间'].concat((s.questions || []).map(q => q.title)).map(csvCell).join(','));
+        (s.responses || []).forEach(r => {
+          const cells = (s.questions || []).map(q => {
+            const v = (r.answers || {})[q.id];
+            return Array.isArray(v) ? v.join('、') : (v == null ? '' : v);
+          });
+          const time = r.updatedAt ? new Date(r.updatedAt).toLocaleString('zh-CN') : '';
+          lines.push([r.studentName, time].concat(cells).map(csvCell).join(','));
+        });
+      } else if (s.kind === 'poll') {
+        lines.push(['提交人', '提交时间', s.title || '投票'].map(csvCell).join(','));
+        (s.responses || []).forEach(r => {
+          const q = ((task && task.collect && task.collect.questions) || [])[0] || {};
+          const v = (r.answers || {})[q.id];
+          lines.push([r.studentName, r.updatedAt ? new Date(r.updatedAt).toLocaleString('zh-CN') : '', Array.isArray(v) ? v.join('、') : (v || '')].map(csvCell).join(','));
+        });
+      } else {
+        lines.push(['提交人'].concat((s.columns || []).map(c => c.name)).map(csvCell).join(','));
+        (s.rows || []).forEach(row => {
+          lines.push([row.studentName].concat(row.cells).map(csvCell).join(','));
+        });
+      }
+      const name = (task && task.title) || '收集结果';
+      return { title: name, csv: lines.join('\r\n'), filename: name + '-结果.csv' };
+    });
+  });
+
+  wrap(svc, 'listCollectTasks', function () {
+    return request.post('task/list', { type: 'survey', pageSize: 100 }).then(res => {
+      const tasks = ((res && res.list) || []).map(mapTask);
+      return Promise.all(tasks.map(t => svc.listResponses(t.id)
+        .then(rows => Object.assign({}, t, {
+          kind: t.collect ? t.collect.kind : '',
+          kindText: t.collect ? (svc.KIND_TEXT[t.collect.kind] || '收集') : '未配置',
+          responseCount: rows.length
+        }))
+        .catch(() => Object.assign({}, t, { kind: '', kindText: '未配置', responseCount: 0 }))));
+    });
+  });
+}
+
 module.exports = {
   enabled,
   applyUser,
   applyClass,
   applyTask,
   applyStudent,
-  applyMessage
+  applyMessage,
+  applyScore,
+  applyLeave,
+  applyCheckin,
+  applyCollect
 };

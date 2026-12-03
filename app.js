@@ -4,32 +4,54 @@ const messageService = require('./utils/services/message');
 
 App({
   globalData: {
-    user: { name: '林老师', role: '教师', school: '向阳实验小学' },
-    currentClass: '三年级（2）班',
+    // 身份与班级全部来自后端，未取到之前一律为空，不再放模拟数据
+    user: null,
+    currentClass: '',
     hasIdentity: false,
     userReady: null,
+    loginReady: null,
     uid: ''
   },
   onLaunch() {
-    // 本地模拟登录：先落地设备用户 id，家长绑定据此区分不同家长
+    // 登录只负责拿后端会话，失败就保持未登录，不再生成本地兜底身份
     this.globalData.loginReady = auth.ensureLogin().then(res => {
       this.globalData.uid = (res && res.uid) || '';
       return res;
-    }).catch(() => null);
-    // 冷启动从身份服务恢复身份，避免每次启动丢失身份
-    this.globalData.userReady = userService.getIdentity().then(identity => {
-      this.applyIdentity(identity);
-      return this.globalData.user;
-    }).catch(() => this.globalData.user);
+    }).catch(() => {
+      this.globalData.uid = '';
+      return null;
+    });
+    // 身份以后端为准：登录后拉取当前身份，取不到就视为未选择身份
+    this.globalData.userReady = this.globalData.loginReady
+      .then(() => userService.getIdentity())
+      .then(identity => {
+        this.applyIdentity(identity);
+        return this.globalData.user;
+      })
+      .catch(() => {
+        this.applyIdentity(null);
+        return null;
+      });
   },
   onShow() {
     messageService.syncTabBadge();
   },
-  // 页面保存身份后统一回写全局，页面不再直接改 globalData.user
+  // 页面保存/切换身份后统一回写全局；identity 为空表示没有身份
   applyIdentity(identity) {
-    if (!identity || !identity.role) return;
-    this.globalData.user = { name: identity.name, role: identity.role, school: identity.school, relation: identity.relation || '', className: identity.className || '' };
-    this.globalData.currentClass = identity.className || this.globalData.currentClass;
+    if (!identity || !identity.role) {
+      this.globalData.user = null;
+      this.globalData.currentClass = '';
+      this.globalData.hasIdentity = false;
+      return;
+    }
+    this.globalData.user = {
+      name: identity.name || '',
+      role: identity.role,
+      school: identity.school || '',
+      relation: identity.relation || '',
+      className: identity.className || ''
+    };
+    this.globalData.currentClass = identity.className || '';
     this.globalData.hasIdentity = true;
   }
 });

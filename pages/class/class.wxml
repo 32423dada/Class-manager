@@ -128,9 +128,6 @@
         <view class="sheet-option blue-option" bindtap="createClass"><text class="sheet-icon">✚</text><view><view class="opt-title">创建班级</view><view class="opt-desc">新建一个班级</view></view><text class="opt-arrow">›</text></view>
         <view class="sheet-option yellow-option" bindtap="joinClass"><text class="sheet-icon">➜</text><view><view class="opt-title">加入班级</view><view class="opt-desc">用班级口令加入</view></view><text class="opt-arrow">›</text></view>
       </block>
-      <view wx:if="{{sheet==='role'}}" class="role-options">
-        <view bindtap="setRole" data-role="老师">我是老师</view><view bindtap="setRole" data-role="班委/家委">我是班委/家委</view>
-      </view>
     </view>
   </view>
 

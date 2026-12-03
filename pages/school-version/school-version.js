@@ -13,8 +13,8 @@ Page({
   data: {
     positions: POSITIONS,
     positionIndex: 0,
-    name: '校管理员',
-    school: '向阳实验小学',
+    name: '',
+    school: '',
     agreed: false,
     submitting: false,
     identity: null,
@@ -35,8 +35,8 @@ Page({
       const idx = POSITIONS.indexOf(identity.relation);
       this.setData({
         identity,
-        name: identity.name || '校管理员',
-        school: identity.school || '向阳实验小学',
+        name: identity.name || '',
+        school: identity.school || '',
         positionIndex: idx < 0 ? POSITIONS.length - 1 : idx
       });
     }).catch(() => {});
@@ -70,14 +70,16 @@ Page({
     if (!this.data.agreed) {
       wx.showModal({
         title: '隐私保护指引',
-        content: '创建校级身份前需要先阅读并同意《隐私保护指引》，我们只在本机保存你的身份与班级信息。',
+        content: '创建校级身份前需要先阅读并同意《隐私保护指引》，你的身份信息将保存到服务端。',
         confirmText: '去查看',
         success: r => { if (r.confirm) this.openPrivacy(); }
       });
       return;
     }
-    const name = (this.data.name || '').trim() || '校管理员';
-    const school = (this.data.school || '').trim() || '向阳实验小学';
+    const name = (this.data.name || '').trim();
+    const school = (this.data.school || '').trim();
+    if (!name) return wx.showToast({ title: '请填写您的姓名', icon: 'none' });
+    if (!school) return wx.showToast({ title: '请填写学校名称', icon: 'none' });
     const relation = POSITIONS[this.data.positionIndex] || POSITIONS[0];
     this.setData({ submitting: true });
     userService.saveIdentity({ name, role: '学校管理员', school, relation, className: '' }).then(identity => {

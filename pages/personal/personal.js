@@ -2,6 +2,7 @@
 const userService = require('../../utils/services/user');
 const storage = require('../../utils/services/storage');
 const auth = require('../../utils/services/auth');
+const classService = require('../../utils/services/class');
 
 Page({
   data: {
@@ -123,7 +124,9 @@ Page({
   },
 
   saveName(v) {
-    userService.saveIdentity({ name: v }).then(identity => {
+    userService.getIdentity().then(cur =>
+      userService.saveIdentity({ id: cur && cur.id, name: v })
+    ).then(identity => {
       getApp().applyIdentity(identity);
       this.setData({ name: v });
       wx.showToast({ title: '已保存', icon: 'success' });
@@ -161,12 +164,71 @@ Page({
       confirmColor: '#F04438',
       success: r => {
         if (!r.confirm) return;
-        userService.clearIdentity().then(() => {
-          const app = getApp();
-          app.globalData.hasIdentity = false;
-          wx.reLaunch({ url: '/pages/identity/identity' });
+        this.doDeleteIdentity().catch(err => {
+          wx.showToast({ title: (err && err.message) || '删除失败', icon: 'none' });
         });
       }
+    });
+  },
+
+  doDeleteIdentity() {
+    return userService.getIdentity().then(cur => {
+      if (!cur || !cur.id) return userService.clearIdentity();
+      return userService.removeIdentity(cur.id).then(res => {
+        // 老师名下还有班级：先让用户选择删除还是转让
+        if (res && res.needDecision) {
+          return this.decideOwnedClasses(cur, res.classes || []);
+        }
+        return true;
+      });
+    }).then(() => this.finishDeleteIdentity());
+  },
+
+  decideOwnedClasses(cur, classes) {
+    return new Promise((resolve, reject) => {
+      wx.showActionSheet({
+        itemList: [
+          '删除名下的 ' + classes.length + ' 个班级后删除身份',
+          '转让给班级其他老师后删除身份'
+        ],
+        success: r => {
+          if (r.tapIndex === 0) {
+            userService.removeIdentity(cur.id, { ownedClassAction: 'delete' }).then(resolve).catch(reject);
+            return;
+          }
+          const cls = classes[0];
+          classService.getMembers(cls.id).then(members => {
+            const uid = String(getApp().globalData.uid || '');
+            const cands = (members || []).filter(m =>
+              (m.role === 'teacher' || m.role === 'committee') && String(m.openid) !== uid
+            );
+            if (!cands.length) {
+              return reject(new Error('班级里没有其他老师，无法转让'));
+            }
+            wx.showActionSheet({
+              itemList: cands.slice(0, 5).map(m => m.name || '老师'),
+              success: rr => {
+                const target = cands[rr.tapIndex];
+                userService.removeIdentity(cur.id, {
+                  ownedClassAction: 'transfer',
+                  transferTo: Number(target.openid)
+                }).then(resolve).catch(reject);
+              },
+              fail: () => reject(new Error('已取消'))
+            });
+          }).catch(reject);
+        },
+        fail: () => reject(new Error('已取消'))
+      });
+    });
+  },
+
+  finishDeleteIdentity() {
+    return userService.clearIdentity().then(() => {
+      const app = getApp();
+      app.applyIdentity(null);
+      app.globalData.hasIdentity = false;
+      wx.reLaunch({ url: '/pages/identity/identity' });
     });
   },
 

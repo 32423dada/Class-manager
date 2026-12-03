@@ -119,8 +119,8 @@ Page({
         desc: x[1],
         icon: x[2]
       })),
-      recentTitle: configured ? (id === 'homework' ? '数学练习册第 32 页' : '最近一次班级活动') : '暂无记录',
-      recentDesc: configured ? '演示数据 · 三年级（2）班' : '该功能尚未接入演示数据。'
+      recentTitle: '暂无记录',
+      recentDesc: '最近数据由后端提供'
     })
   },
   openEntry(e) {

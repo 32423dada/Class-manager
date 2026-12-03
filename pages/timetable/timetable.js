@@ -1,4 +1,4 @@
-const timetableService = require('../../utils/services/timetable');
+﻿const timetableService = require('../../utils/services/timetable');
 
 const DAYS = timetableService.DAYS;
 const PERIODS = timetableService.PERIODS;
@@ -38,7 +38,7 @@ Page({
 
   refreshRole() {
     const u = getApp().globalData.user || {};
-    const role = u.role || '教师';
+    const role = u.role || '';
     const isTeacher = TEACHER_ROLES.indexOf(role) > -1;
     const todayIndex = getTodayIndex();
     this.setData({

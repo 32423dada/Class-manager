@@ -28,12 +28,9 @@ function read(key, fallback) {
 }
 
 function ensureQuestions() {
-  let list = read(KEY_Q, null);
-  if (!Array.isArray(list) || !list.length) {
-    list = SEED.slice();
-    storage.write(KEY_Q, list);
-  }
-  return list;
+  // 演示题库已停用：题库以后端为准，本地不再写入种子数据
+  const list = read(KEY_Q, []);
+  return Array.isArray(list) ? list : [];
 }
 
 function newId(prefix) {

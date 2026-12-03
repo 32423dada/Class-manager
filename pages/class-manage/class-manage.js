@@ -30,6 +30,13 @@ Page({
 
   load() {
     classService.getManageInfo().then(info => {
+      // 权限门禁：非管理员直接退回，避免家长/家委打开页面就能审批、改资料
+      if (!classService.isClassAdmin(info.cls)) {
+        this.setData({ loading: false });
+        wx.showToast({ title: '只有班级管理员可以进入', icon: 'none' });
+        setTimeout(() => wx.navigateBack(), 600);
+        return;
+      }
       this.setData({
         loading: false,
         cls: info.cls,

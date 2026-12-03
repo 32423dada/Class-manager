@@ -50,16 +50,20 @@ Page({
       const records = res[1] || [];
       const members = (res[2] || {}).members || [];
       const names = [];
+      const idByName = {};
       members.forEach(m => {
         if (m.role === 'teacher') return;
         const n = m.studentName || m.name;
-        if (n && names.indexOf(n) < 0) names.push(n);
+        if (n && !idByName[n]) {
+          idByName[n] = m.id || '';
+          names.push(n);
+        }
       });
       records.forEach(r => { if (names.indexOf(r.studentName) < 0) names.push(r.studentName); });
       const rows = names.map(name => {
-        const r = records.find(x => x.studentName === name) || {};
+        const r = records.find(x => (idByName[name] && x.studentId === idByName[name]) || x.studentName === name) || {};
         return {
-          studentId: r.studentId || '',
+          studentId: idByName[name] || r.studentId || '',
           studentName: name,
           score: r.score == null ? '' : String(r.score),
           comment: r.comment || ''

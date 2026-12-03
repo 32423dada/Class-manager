@@ -13,8 +13,12 @@ function saveScores(taskId, rows) {
   if (!taskId) return Promise.reject(new Error('缺少成绩任务'));
   const list = readAll();
   (rows || []).forEach(r => {
-    if (!r || !r.studentName) return;
-    const idx = list.findIndex(x => x.taskId === taskId && (x.studentId === r.studentId || x.studentName === r.studentName));
+    if (!r || (!r.studentName && !r.studentId)) return;
+    // 有 studentId 才按 id 匹配；否则按姓名匹配，避免 '' === '' 把所有人当成同一条
+    const idx = list.findIndex(x => x.taskId === taskId && (
+      (r.studentId && x.studentId === r.studentId) ||
+      (!r.studentId && x.studentName === r.studentName)
+    ));
     const item = {
       id: idx > -1 ? list[idx].id : 'sc-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
       taskId,
@@ -161,3 +165,4 @@ function exportReportCsv(classId) {
 }
 
 module.exports = { saveScores, list, getMy, analysis, report, trend, exportTaskCsv, exportReportCsv };
+try { require('./remote').applyScore(module.exports); } catch (e) { console.warn('remote 未加载，使用本地数据', e && e.message); }

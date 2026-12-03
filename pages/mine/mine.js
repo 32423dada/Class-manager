@@ -30,18 +30,22 @@ const COMMITTEE_ITEMS=[
 ].concat(TEACHER_ITEMS);
 
 Page({
- data:{topHeight:20,roleLabel:'老师',displayName:'老师',isStudent:false,items:TEACHER_ITEMS,version:'0.7.3',showAddGuide:false,showShareGuide:false},
+ data:{topHeight:20,roleLabel:'',displayName:'',isStudent:false,items:TEACHER_ITEMS,version:'0.7.3',showAddGuide:false,showShareGuide:false},
  onLoad(){const {statusBarHeight}=getNav();this.setData({topHeight:statusBarHeight});},
  onShow(){
-   const u=getApp().globalData.user||{};
-   const isStudent=u.role==='家长/学生';
-   const isCommittee=u.role==='班委/家委';
-   const teacherLabel=u.role==='教师'?'老师':(u.role||'老师');
-   this.setData({
-     isStudent,
-     roleLabel:teacherLabel,
-     displayName:label(u)||teacherLabel,
-     items:isStudent?STUDENT_ITEMS:(isCommittee?COMMITTEE_ITEMS:TEACHER_ITEMS)
+   const app=getApp();
+   (app.globalData.userReady||Promise.resolve()).then(()=>{
+     const u=app.globalData.user;
+     if(!u||!u.role) return wx.reLaunch({url:'/pages/identity/identity'});
+     const isStudent=u.role==='家长/学生';
+     const isCommittee=u.role==='班委/家委';
+     const roleLabel=u.role==='教师'?'老师':u.role;
+     this.setData({
+       isStudent,
+       roleLabel,
+       displayName:label(u)||roleLabel,
+       items:isStudent?STUDENT_ITEMS:(isCommittee?COMMITTEE_ITEMS:TEACHER_ITEMS)
+     });
    });
  },
  openProfile(){wx.navigateTo({url:'/pages/personal/personal'});},

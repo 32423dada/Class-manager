@@ -14,9 +14,4 @@ const features = [
   {id:'duty',name:'值日表',icon:'🧹',color:'#E8F7F0',desc:'值日安排、轮换记录、完成情况'},
   {id:'payment',name:'班级缴费',icon:'💳',color:'#FDEFE8',desc:'费用项目、缴费登记与统计'}
 ];
-const tasks = [
-  {id:1,title:'数学练习册第 32 页',subject:'数学',type:'作业',deadline:'今天 20:00',status:'待提交',detail:'完成练习册第 32 页第 1—8 题，拍照上传作业。',done:26,total:42},
-  {id:2,title:'英语 Unit 4 单词跟读',subject:'英语',type:'跟读',deadline:'明天 18:00',status:'进行中',detail:'完成 Unit 4 单词跟读，提交一段朗读录音。',done:31,total:42},
-  {id:3,title:'周末阅读打卡',subject:'语文',type:'打卡',deadline:'周日 21:00',status:'进行中',detail:'阅读课外书 20 分钟，上传阅读照片并写一句感受。',done:18,total:42}
-];
-module.exports={features,tasks};
+module.exports={features};

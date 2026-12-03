@@ -10,19 +10,19 @@
   <view class="content">
     <view class="identity-card">
       <view class="choose-title">选择身份</view>
-      <view class="role-row teacher {{activeRole==='教师'?'active':''}}" bindtap="chooseRole" data-role="教师" data-name="林老师">
+      <view class="role-row teacher {{activeRole==='教师'?'active':''}}" bindtap="chooseRole" data-role="教师">
         <image class="role-avatar" src="/assets/avatar-teacher.png" mode="aspectFit"></image>
         <text class="role-name">老师</text>
         <text wx:if="{{activeRole==='教师'}}" class="current-tag">当前</text>
         <view class="chevron"><view></view></view>
       </view>
-      <view class="role-row parent {{activeRole==='家长/学生'?'active':''}}" bindtap="chooseRole" data-role="家长/学生" data-name="学生用户">
+      <view class="role-row parent {{activeRole==='家长/学生'?'active':''}}" bindtap="chooseRole" data-role="家长/学生">
         <image class="role-avatar" src="/assets/avatar-student.png" mode="aspectFit"></image>
         <text class="role-name">家长/学生</text>
         <text wx:if="{{activeRole==='家长/学生'}}" class="current-tag">当前</text>
         <view class="chevron"><view></view></view>
       </view>
-      <view class="role-row committee {{activeRole==='班委/家委'?'active':''}}" bindtap="chooseRole" data-role="班委/家委" data-name="班级管理员">
+      <view class="role-row committee {{activeRole==='班委/家委'?'active':''}}" bindtap="chooseRole" data-role="班委/家委">
         <image class="role-avatar" src="/assets/avatar-committee.png" mode="aspectFit"></image>
         <text class="role-name">班委/家委</text>
         <text wx:if="{{activeRole==='班委/家委'}}" class="current-tag">当前</text>

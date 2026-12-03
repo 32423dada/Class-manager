@@ -1,4 +1,4 @@
-// utils/services/timetable.js —— 班级课程表：本地演示数据层
+﻿// utils/services/timetable.js —— 班级课程表：本地演示数据层
 const storage = require('./storage');
 
 const KEY = 'timetable';
@@ -55,6 +55,8 @@ function seedRows() {
 }
 
 function seed() {
+  // 演示数据已停用：数据以后端为准
+  return;
   const current = storage.read(KEY, null);
   if (current && Array.isArray(current)) return current;
   const rows = seedRows();

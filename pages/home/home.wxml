@@ -8,6 +8,15 @@
     <view wx:if="{{tipVisible}}" class="identity-tip">这里可以切换身份</view>
   </view>
 
+  <!-- 老师/班委还没有班级：创建与否由用户自己决定 -->
+  <view wx:if="{{!isStudent && !hasClass}}" class="no-class">
+    <view class="nc-info">
+      <view class="nc-title">你还没有班级</view>
+      <view class="nc-desc">创建班级后即可发布作业、通知和打卡</view>
+    </view>
+    <view class="nc-btn" bindtap="createClass">创建班级</view>
+  </view>
+
   <view wx:if="{{!showTasks && !isStudent}}" class="searchbar">
     <input placeholder="输入想要发布的内容" value="{{keyword}}" bindinput="onKeyword"/>
     <button bindtap="search">搜索</button>
@@ -46,16 +55,25 @@
 
     <view wx:if="{{unread>0}}" class="msg-bar" bindtap="openMessage"><view class="msg-dot"></view>{{unread}}条新消息 ›</view>
 
-    <view class="empty-task">{{isStudent?'没有任务':'您还没有发布过任务 '}}<text wx:if="{{!isStudent}}" bindtap="goPublish">去发布 ›</text></view>
+    <view wx:for="{{taskList}}" wx:key="id" class="task-card" data-id="{{item.id}}" bindtap="openTask">
+      <view class="tc-head">
+        <text class="tc-type">{{item.typeText}}</text>
+        <text class="tc-status">{{item.statusText}}</text>
+      </view>
+      <view class="tc-title">{{item.title}}</view>
+      <view class="tc-meta">{{item.subject}}<text wx:if="{{item.deadlineText}}"> · {{item.deadlineText}}</text><text wx:if="{{item.total}}"> · 已提交 {{item.submitted}}/{{item.total}}</text></view>
+    </view>
 
-    <view class="welcome-card">
+    <view wx:if="{{!taskList.length}}" class="empty-task">{{isStudent?'没有任务':'您还没有发布过任务 '}}<text wx:if="{{!isStudent}}" bindtap="goPublish">去发布 ›</text></view>
+
+    <view wx:if="{{letterVisible}}" class="welcome-card">
       <view class="wc-head">
         <view class="wc-avatar">☺</view>
         <view class="wc-meta">
           <view class="wc-title">致用户的一封信</view>
           <view class="wc-sub">小管家团队发布</view>
         </view>
-        <text class="wc-more">···</text>
+        <text class="wc-more" catchtap="moreLetter">···</text>
       </view>
       <view wx:if="{{isStudent}}" class="wc-body">您好！欢迎使用小管家！如何开启作业打卡提醒，如何提交作业、打卡、填表以及查看成绩等功能点击这里。</view>
       <view wx:else class="wc-body">老师您好，很高兴您选择使用班级小管家。初次使用的老师/家委，小管家强烈建议您，先点击观看下方的<text class="wc-link">【快速入门视频】</text>，可以让您最快最直观的了解到小管家能为您和家长带来的便捷服务。</view>

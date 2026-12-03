@@ -1,4 +1,4 @@
-const taskService = require('../../utils/services/task');
+﻿const taskService = require('../../utils/services/task');
 const examService = require('../../utils/services/exam');
 const studentService = require('../../utils/services/student');
 const userService = require('../../utils/services/user');
@@ -45,7 +45,7 @@ Page({
       const task = res[0];
       if (!task) return this.setData({ loading: false });
       const user = getApp().globalData.user || {};
-      const role = user.role || (res[2] || {}).role || '教师';
+      const role = user.role || (res[2] || {}).role || '';
       const student = res[1] || {};
       const identity = res[2] || {};
       const name = student.name || identity.name || user.name || '学生';

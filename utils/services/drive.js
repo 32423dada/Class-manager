@@ -1,4 +1,4 @@
-// utils/services/drive.js —— 班级相册/网盘：本地演示数据层
+﻿// utils/services/drive.js —— 班级相册/网盘：本地演示数据层
 const storage = require('./storage');
 
 const KEY = 'driveFiles';
@@ -15,6 +15,8 @@ function seedRows() {
 }
 
 function seed() {
+  // 演示数据已停用：数据以后端为准
+  return;
   const current = storage.read(KEY, null);
   if (current && Array.isArray(current)) return current;
   const rows = seedRows();

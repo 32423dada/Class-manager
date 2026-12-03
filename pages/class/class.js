@@ -3,7 +3,6 @@ const classService = require('../../utils/services/class');
 const taskService = require('../../utils/services/task');
 const { label } = require('../../utils/identity-label');
 const fmt = require('../../utils/format');
-const { tasks: DEMO_TASKS } = require('../../utils/data');
 
 const TOOL_ROUTES = {
   album: '/pages/drive/drive',
@@ -115,18 +114,6 @@ function taskRate(done, total) {
   return Math.min(100, Math.round((Number(done) || 0) / Number(total) * 100));
 }
 
-function demoCards() {
-  return DEMO_TASKS.map(t => Object.assign({}, t, {
-    isDemo: true,
-    typeText: t.type,
-    statusText: t.status,
-    deadlineText: t.deadline,
-    content: t.detail,
-    submitted: t.done,
-    total: t.total
-  }));
-}
-
 function buildTaskCards(list, fallbackTotal) {
   return (list || []).map(t => {
     const total = Number(t.total) || Number(fallbackTotal) || 0;
@@ -147,13 +134,8 @@ function buildTaskCards(list, fallbackTotal) {
 }
 
 function buildStaticOverview() {
-  const checkin = DEMO_TASKS.find(t => t.type === '打卡') || DEMO_TASKS[0];
-  return {
-    studentCount: 0,
-    teacherCount: 0,
-    pending: DEMO_TASKS.filter(t => t.status !== '已完成').length,
-    checkinRate: checkin ? taskRate(checkin.done, checkin.total) : 0
-  };
+  // 概览全部来自真实数据，没有数据时保持 0，不读演示任务
+  return { studentCount: 0, teacherCount: 0, pending: 0, checkinRate: 0 };
 }
 
 Page({
@@ -179,10 +161,10 @@ Page({
     pendingJoin: '',
     collapsed: false,
     overview: buildStaticOverview(),
-    taskCards: buildTaskCards(demoCards(), 0),
+    taskCards: [],
     tools: TOOLS_STUDENT,
-    roleLabel: '老师',
-    identityLabel: '老师',
+    roleLabel: '',
+    identityLabel: '',
     showCreateCards: true,
     showMgr: false,
     canPublish: false,
@@ -196,14 +178,23 @@ Page({
   },
 
   onShow() {
-    const u = getApp().globalData.user || {};
-    const role = u.role || '教师';
+    const app = getApp();
+    // 身份以后端为准，未取到身份时回身份页，不再按默认老师渲染
+    (app.globalData.userReady || Promise.resolve()).then(() => {
+      const u = app.globalData.user;
+      if (!u || !u.role) return wx.reLaunch({ url: '/pages/identity/identity' });
+      this.refresh(u);
+    });
+  },
+
+  refresh(u) {
+    const role = u.role;
     const isStudent = role === '家长/学生';
-    const isTeacher = role === '教师' || role === '老师' || role === '普通老师' || role === '学校管理员';
+    const isTeacher = role === '教师' || role === '学校管理员';
     const isCommittee = role === '班委/家委';
     this.setData({
       roleLabel: isTeacher ? '老师' : role,
-      identityLabel: label(u) || '老师',
+      identityLabel: label(u) || role,
       tools: isStudent ? TOOLS_STUDENT : (isTeacher ? TOOLS_MANAGER : TOOLS_COMMITTEE),
       showCreateCards: isTeacher,
       showMgr: isTeacher || isCommittee,
@@ -219,7 +210,7 @@ Page({
       .then(joined => {
         this.setData({ joined: joined || null });
         if (joined) return this.loadDetail(joined);
-        this.setData({ taskCards: buildTaskCards(demoCards(), 0), pendingJoin: '' });
+        this.setData({ taskCards: [], pendingJoin: '' });
         return this.checkJoinStatus();
       })
       .catch(() => {});
@@ -330,10 +321,7 @@ Page({
     try {
       const tasks = await taskService.listTasks(classId ? { classId } : {});
       if (!tasks.length) {
-        this.setData({
-          taskCards: buildTaskCards(demoCards(), total),
-          'overview.pending': DEMO_TASKS.filter(t => t.status !== '已完成').length
-        });
+        this.setData({ taskCards: [], 'overview.pending': 0 });
         return;
       }
       const withStats = await Promise.all(tasks.map(async t => {
@@ -347,7 +335,7 @@ Page({
         'overview.checkinRate': checkin ? taskRate(checkin.submitted, total) : this.data.overview.checkinRate
       });
     } catch (e) {
-      this.setData({ taskCards: buildTaskCards(demoCards(), total) });
+      this.setData({ taskCards: [] });
     }
   },
 
@@ -428,25 +416,6 @@ Page({
     wx.navigateTo({ url: '/pages/join-class/join-class' });
   },
 
-  setRole(e) {
-    const role = e.currentTarget.dataset.role;
-    getApp().globalData.user = { name: role, role, school: '向阳实验小学' };
-    const isTeacher = role === '教师' || role === '老师' || role === '普通老师' || role === '学校管理员';
-    const isCommittee = role === '班委/家委';
-    this.setData({
-      sheet: '',
-      roleLabel: role,
-      identityLabel: label(getApp().globalData.user) || role,
-      tools: isTeacher ? TOOLS_MANAGER : (isCommittee ? TOOLS_COMMITTEE : TOOLS_STUDENT),
-      showCreateCards: isTeacher,
-      showMgr: isTeacher || isCommittee,
-      canPublish: isTeacher,
-      canManageClass: isTeacher,
-      canViewPhone: isTeacher
-    });
-    wx.showToast({ title: '已选择' + role, icon: 'success' });
-    this.loadDetail();
-  },
 
   startEditInfo() {
     if (!this.data.canManageClass) {

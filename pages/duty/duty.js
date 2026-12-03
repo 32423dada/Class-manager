@@ -1,4 +1,4 @@
-const dutyService = require('../../utils/services/duty');
+﻿const dutyService = require('../../utils/services/duty');
 
 const DAYS = dutyService.DAYS;
 const TEACHER_ROLES = ['教师', '老师', '普通老师', '学校管理员'];
@@ -42,7 +42,7 @@ Page({
 
   refreshRole() {
     const u = getApp().globalData.user || {};
-    const role = u.role || '教师';
+    const role = u.role || '';
     const isTeacher = TEACHER_ROLES.indexOf(role) > -1;
     this.setData({ roleLabel: isTeacher ? '老师' : role, canManage: isTeacher });
   },
